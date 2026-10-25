@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="660" viewBox="0 0 1100 660" role="img" aria-labelledby="title desc">
+<title id="title">Q-Pix: a continuous charge loop with timed decisions</title>
+<desc id="desc">One receiver integrates negative detector charge on Cf. A preamplified dynamic comparator and static latch request a positive replenishment packet. EN steers a continuous source between SUM and a dummy return. Four such receivers share clock and bias support.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#147d82"/></marker><marker id="logic" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#6b5b92"/></marker><style>text{font-family:system-ui,sans-serif;fill:#172c3b;font-size:17px}.small{font-size:14px;fill:#526674}.label{font-size:14px;fill:#147d82;font-weight:650}.wire{fill:none;stroke:#147d82;stroke-width:2.3}.digital{fill:none;stroke:#6b5b92;stroke-width:2.1}.block{fill:#f4f8f8;stroke:#6b919b;stroke-width:1.6}.title{font-size:24px;font-family:Georgia,serif}</style></defs>
+<rect width="1100" height="660" fill="white"/>
+<text x="28" y="35" class="title">One continuous charge loop per sensor</text>
+<rect x="28" y="55" width="1044" height="445" rx="12" fill="none" stroke="#b7cbd0" stroke-dasharray="6 5"/>
+<text x="51" y="84" class="small">Repeated × 4 · functional explanation, not transistor wiring</text>
+<!-- Integrator, conventional amplifier symbol and feedback capacitor -->
+<path class="wire" d="M104 226H273M386 247H478V226H520M202 226V127H322M337 127H458V247"/>
+<circle cx="202" cy="226" r="4" fill="#147d82"/><circle cx="458" cy="247" r="4" fill="#147d82"/>
+<path d="M273 190 273 302 386 247Z" fill="#f4f8f8" stroke="#147d82" stroke-width="2.3"/>
+<text x="282" y="232">−</text><text x="282" y="282">+</text><text x="308" y="254" font-size="19">CSA</text>
+<path class="wire" d="M322 111V143M337 111V143M235 278H273"/>
+<text x="320" y="103">C<tspan baseline-shift="sub" font-size="12">f</tspan> ≈ 50 fF</text>
+<text x="242" y="322" class="small">quiet reference</text>
+<text x="422" y="278" class="small">V<tspan baseline-shift="sub" font-size="10">CSA</tspan></text>
+<text x="115" y="201" class="label">SUM</text>
+<path class="wire" d="M124 226V302M111 302H137M111 315H137M124 315V346M106 346H142M112 353H136M119 360H129"/>
+<text x="58" y="389" class="small">C<tspan baseline-shift="sub" font-size="10">det</tspan> = 3 pF</text>
+<path class="wire" d="M73 151V214" marker-end="url(#arrow)"/>
+<text x="52" y="120" class="small">Collected</text><text x="52" y="141" class="small">negative charge</text>
+<!-- Comparator and decision storage -->
+<path d="M520 190 520 302 616 247Z" fill="#f4f8f8" stroke="#147d82" stroke-width="2.3"/>
+<path class="wire" d="M497 278H520"/>
+<text x="529" y="232">+</text><text x="529" y="282">−</text>
+<text x="545" y="255" font-size="16">CMP</text><text x="487" y="322" class="small">V<tspan baseline-shift="sub" font-size="10">TH</tspan></text>
+<text x="493" y="172" class="small">Preamplifier + latch</text>
+<path class="digital" d="M616 247H671" marker-end="url(#logic)"/>
+<rect x="671" y="204" width="138" height="86" rx="6" class="block"/>
+<text x="695" y="237">Static capture</text><text x="711" y="264" class="small">HELD</text>
+<path class="digital" d="M809 247H853" marker-end="url(#logic)"/>
+<rect x="853" y="204" width="170" height="86" rx="6" class="block"/>
+<text x="877" y="237">Qualify request</text><text x="875" y="264" class="small">EVENT ∧ PHASE</text>
+<text x="869" y="184" class="small">FORCE / INHIBIT / RESET</text>
+<!-- Return path. Kept away from the feedback capacitor. -->
+<rect x="294" y="367" width="297" height="93" rx="6" fill="#eff8f6" stroke="#147d82" stroke-width="1.6"/>
+<text x="318" y="393">Biased current source + steering</text><text x="317" y="418" class="small">Isolation + edge-cancellation devices</text>
+<text x="335" y="443" class="small">EN=1 → SUM · EN=0 → dummy</text>
+<path class="wire" d="M294 407H202V240" marker-end="url(#arrow)"/>
+<text x="215" y="348" class="label">+q return</text>
+<path class="wire" d="M591 422H672" marker-end="url(#arrow)"/>
+<text x="684" y="422" class="small">Buffered dummy return</text>
+<path class="digital" d="M1023 247H1040V477H481V460" marker-end="url(#logic)"/>
+<text x="947" y="457" fill="#6b5b92">EN</text>
+<!-- Shared support blocks and separate labelled timing connections -->
+<rect x="52" y="544" width="469" height="85" rx="6" class="block"/>
+<text x="73" y="575">One CLK → shared programmable pulse generator</text>
+<text x="74" y="601" class="small">EVAL → comparator · CAPTURE → storage · PHASE → gating</text>
+<rect x="574" y="544" width="470" height="85" rx="6" class="block"/>
+<text x="594" y="575">Shared bias / quiet references / dummy reservoir</text>
+<text x="595" y="601" class="small">3 external master currents + 2 voltage references</text>
+<path class="digital" d="M286 544V515" marker-end="url(#logic)"/>
+<path class="wire" d="M808 544V515" marker-end="url(#arrow)"/>
+<text x="323" y="524" class="small">Distributed to all four physical receivers</text>
+</svg>

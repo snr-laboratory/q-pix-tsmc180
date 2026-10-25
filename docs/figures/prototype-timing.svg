@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="610" viewBox="0 0 1120 610" role="img" aria-labelledby="title desc">
+<title id="title">One clock creates six ordered edges</title>
+<desc id="desc">Six successive programmable delay sections A through F create three pulses. EVAL spans A to D, CAPTURE spans B to C, PHASE spans E to F. Saving the decision at C precedes comparator precharge at D and replenishment at E.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10z" fill="#527986"/></marker><style>text{font-family:system-ui,sans-serif;fill:#172c3b;font-size:17px}.small{font-size:14px;fill:#526674}.box{fill:#f1f7f7;stroke:#739ba6;stroke-width:1.5}.link{stroke:#527986;stroke-width:2;fill:none;marker-end:url(#arrow)}.grid{stroke:#b9cbd0;stroke-dasharray:4 4;stroke-width:1}.wave{fill:none;stroke-width:3;stroke-linejoin:round}.title{font-size:24px;font-family:Georgia,serif}</style></defs>
+<rect width="1120" height="610" fill="white"/>
+<text x="25" y="35" class="title">Launch once. Evaluate, save, precharge, replenish.</text>
+<rect x="25" y="64" width="135" height="66" rx="6" class="box"/>
+<text x="49" y="91">One CLK ↑</text><text x="43" y="115" class="small">held launch</text>
+<g class="box"><rect x="199" y="64" width="105" height="66" rx="5"/><rect x="352" y="64" width="105" height="66" rx="5"/><rect x="505" y="64" width="105" height="66" rx="5"/><rect x="658" y="64" width="105" height="66" rx="5"/><rect x="811" y="64" width="105" height="66" rx="5"/><rect x="964" y="64" width="105" height="66" rx="5"/></g>
+<g text-anchor="middle"><text x="251" y="91">Delay A</text><text x="404" y="91">Delay B</text><text x="557" y="91">Delay C</text><text x="710" y="91">Delay D</text><text x="863" y="91">Delay E</text><text x="1016" y="91">Delay F</text>
+<text x="251" y="115" class="small">10 trim bits</text><text x="404" y="115" class="small">10 trim bits</text><text x="557" y="115" class="small">10 trim bits</text><text x="710" y="115" class="small">10 trim bits</text><text x="863" y="115" class="small">10 trim bits</text><text x="1016" y="115" class="small">10 trim bits</text></g>
+<path class="link" d="M160 96H196"/><path class="link" d="M304 96H349"/><path class="link" d="M457 96H502"/><path class="link" d="M610 96H655"/><path class="link" d="M763 96H808"/><path class="link" d="M916 96H961"/>
+<text x="26" y="166" class="small">Successive intervals · switched capacitors + resistor ranges + Schmitt restoration · not to scale</text>
+<g class="grid"><path d="M240 204V475"/><path d="M370 204V475"/><path d="M500 204V475"/><path d="M630 204V475"/><path d="M760 204V475"/><path d="M890 204V475"/></g>
+<g text-anchor="middle" font-weight="700"><text x="240" y="200">A</text><text x="370" y="200">B</text><text x="500" y="200">C</text><text x="630" y="200">D</text><text x="760" y="200">E</text><text x="890" y="200">F</text></g>
+<text x="34" y="259">EVAL</text><text x="34" y="339">CAPTURE</text><text x="34" y="419">PHASE</text>
+<path d="M180 275H240V235H630V275H1050" class="wave" stroke="#147d82"/>
+<path d="M180 355H370V315H500V355H1050" class="wave" stroke="#6b5b92"/>
+<path d="M180 435H760V395H890V435H1050" class="wave" stroke="#c87536"/>
+<text x="329" y="258" class="small">regenerate / evaluate</text><text x="677" y="258" class="small">comparator precharge</text>
+<text x="538" y="338" class="small">decision retained as HELD →</text>
+<text x="916" y="418" class="small">return to dummy</text>
+<path d="M630 465H760" stroke="#527986" stroke-width="2"/>
+<path d="M630 459V471M760 459V471" stroke="#527986" stroke-width="2"/>
+<text x="658" y="491" class="small">guard</text>
+<rect x="29" y="523" width="1062" height="61" rx="6" fill="#f6f8f9" stroke="#d5e1e4"/>
+<text x="50" y="548">C: save decision → D: precharge comparator → E: begin requested return → F: end return</text>
+<text x="50" y="571" class="small">EN is PHASE only when the locally retained, qualified request is high. Other channels may make a different decision.</text>
+</svg>

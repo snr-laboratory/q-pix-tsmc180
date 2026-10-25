@@ -59,9 +59,10 @@ document.addEventListener('DOMContentLoaded',async()=>{
  if(r.clock_dc_controls)document.getElementById('clock-coverage').textContent+=' Subsequent DC-only pivot and free measured-starting-guess controls still loosened reltol to 0.005. Strict cold initialization and trim qualification remain open; the completed cold transient is a retained diagnostic.';
  function phase(real,imag){let prior=null,offset=0;return real.map((v,i)=>{const angle=Math.atan2(imag[i],v)*180/Math.PI;if(prior!==null){if(angle-prior>180)offset-=360;else if(angle-prior< -180)offset+=360;}prior=angle;return angle+offset})}
  const loops=r.bias_opac.rows.filter(row=>row.kind==='pex'&&row.analysis==='loop');
+ const biasCurves=(await window.QPIX_PLOTS.load(d.bias_loop_curves)).curves;
  await selector('loop-case',loops,row=>`${label(row)} · ${row.load_case}`,async row=>{
   const suffix=row.name.replace(/^pex-/,'');
-  const curves=r.bias_curves.filter(c=>c.name===row.name||c.name==='schematic-'+suffix);
+  const curves=biasCurves.filter(c=>c.name===row.name||c.name==='schematic-'+suffix);
   const data=curves.flatMap(c=>{
    const pex=c.name.startsWith('pex-'),name=pex?'Full PEX':'Native source',line={color:colors[pex?0:1],dash:pex?'solid':'dot'};
    return [{x:c.frequency_hz,y:c.gain_real.map((v,i)=>20*Math.log10(Math.hypot(v,c.gain_imag[i]))),type:'scatter',mode:'lines',name,line,xaxis:'x',yaxis:'y'},{x:c.frequency_hz,y:phase(c.gain_real,c.gain_imag),type:'scatter',mode:'lines',name,line,xaxis:'x2',yaxis:'y2',showlegend:false}];
@@ -80,7 +81,7 @@ document.addEventListener('DOMContentLoaded',async()=>{
  document.getElementById('power-limitation').textContent=`Cold four-load peak DUMMY error is ${fmt(cold.maximum_reference_errors_v.DUMMY*1e3,4)} mV, versus ${fmt(old.maximum_reference_errors_v.DUMMY*1e3,4)} mV with eight reservoir units. The provisional instantaneous ±2-mV screen remains a recorded miss. Quiet-reference movement stays below ${fmt(Math.max(cold.maximum_reference_errors_v.VCM_QUIET,cold.maximum_reference_errors_v.VTH_QUIET)*1e6,3)} µV. This deterministic load excursion is switching response, not random noise.`;
  const powerScopes=scopes.filter(s=>s.group==='power'||s.group==='reference');
  await selector('power-case',powerScopes,s=>`${s.group==='reference'?'Retained 8-unit':'Current 10-unit'} · ${s.name}`,async s=>{
-  document.getElementById('power-note').textContent=`${s.group==='reference'?'Retained eight-unit reservoir':'Ten-unit reservoir'}: complete 5-µs noise-off port-load record. Every signal has a separate aligned time axis in this fixed overview.`;
+  document.getElementById('power-note').textContent=`${s.group==='reference'?'Retained eight-unit reservoir':'Ten-unit reservoir'}: complete 5-µs noise-off port-load record. Every signal has a separate aligned time axis in this compact overview.`;
   await scopePlot('power-scope',s);
  },Math.max(0,powerScopes.findIndex(s=>s.group==='power'&&s.name==='pex-77K-4ch')));
  const four=r.four_channel_source;
@@ -102,7 +103,7 @@ document.addEventListener('DOMContentLoaded',async()=>{
    [`PHASE_AT_CH${i}`,'PHASE at receiver (V)'],[`EN_${i}`,'EN (V)'],[`VCM_QUIET_AT_CH${i}`,'VCM quiet (V)'],
    [`VTH_QUIET_AT_CH${i}`,'VTH quiet (V)'],[`DUMMY_AT_CH${i}`,'Dummy return (V)'],[`VSS_AT_CH${i}`,'Local VSS (V)'],
    [`DVDD_AT_CH${i}`,'Local DVDD (V)'],['AVDD','AVDD (V)'],['DVDD','DVDD (V)']];
-  return wanted.filter(([key])=>s.signals[key]).map(([key,name])=>({name,...s.signals[key]}));
+  return wanted.filter(([key])=>s.signals[key]).map(([key,name])=>({name:s.logic?.[key]?name.replace(' (V)',' logic (0/1)'):name,...s.signals[key],logicEdges:s.logic?.[key]}));
  }
  const caseSelect=document.getElementById('four-channel-case'),channelSelect=document.getElementById('four-channel-channel');
  for(const button of document.querySelectorAll('[data-rate-case]'))button.addEventListener('click',()=>{caseSelect.value=button.dataset.rateCase;caseSelect.dispatchEvent(new Event('change'))});
@@ -141,16 +142,26 @@ document.addEventListener('DOMContentLoaded',async()=>{
  const calibrated=r.four_channel_ground_warm_calibration;
  const coldCalibrated=r.four_channel_ground_cold_calibration;
  const warm10Calibrated=r.four_channel_ground_warm10_calibration;
+ const warm20Calibrated=r.four_channel_ground_warm20_calibration;
+ const warm5Calibrated=r.four_channel_ground_warm5_calibration;
+ const cold10Calibrated=r.four_channel_ground_cold10_calibration;
+ const cold5Calibrated=r.four_channel_ground_cold5_calibration;
+ const cold20Calibrated=r.four_channel_ground_cold20_calibration;
  if(calibrated){
-  const calibrations=[calibrated,coldCalibrated,warm10Calibrated].filter(Boolean);
+  const calibrations=[calibrated,coldCalibrated,warm10Calibrated,warm20Calibrated,warm5Calibrated,cold10Calibrated,cold5Calibrated,cold20Calibrated].filter(Boolean);
   document.getElementById('four-calibration-results').innerHTML=calibrations.flatMap(record=>record.channels.map(ch=>`<tr><td>${fmt(record.temperature_k,2)} K</td><td>${fmt(record.frequency_hz/1e6,0)}</td><td>${ch.channel}</td><td>${fmt(ch.frozen_constants.effective_feedback_f*1e15,4)}</td><td>${fmt(ch.frozen_constants.packet_charge_c*1e15,6)}</td><td>${fmt(ch.frozen_constants.packet_charge_c/1.602176634e-19,2)}</td><td>${fmt(ch.holdout_errors.input_charge_c*1e15,6)} / ${fmt(ch.holdout_errors.return_charge_c*1e15,6)}</td><td>${ch.accepted_calibration?'Pass':'Outside bounds'}</td></tr>`)).join('');
   document.getElementById('four-calibration-note').textContent=calibrations.map(record=>`${fmt(record.temperature_k,2)} K, ${fmt(record.frequency_hz/1e6,0)} MHz: all four training-only endpoint calibrations and untouched input/forced-return holdouts pass. ${record.protocol.clock_cycles} continuous clocks; ${fmt(record.source_energy.total_fixture_power_w*1e6,2)} µW whole fixture over ${record.source_energy.complete_clock_cycles} complete power periods, or ${fmt(record.source_energy.total_per_actual_channel_power_w*1e6,2)} µW per actual channel including shared overhead. Requested / observed threads: ${record.requested_execution.requested_threads} / ${record.actual_threads}. ${record.native_timing.join(' ')}`).join(' ')+` The 50-MHz room calibration uses the accepted matching full/HPA control. Room 10-MHz and cold calibrations use the complete unreduced extraction. The two inherited cold junction warnings remain in provenance. The independent room/cold simultaneous automatic transfers follow below; detector/noise and other-rate qualification remain open.`;
   const select=document.getElementById('four-calibration-channel'),temperature=document.getElementById('four-calibration-temperature'),details=document.getElementById('four-calibration-waveforms');
   temperature.querySelector('option[value="cold"]').disabled=!coldCalibrated;
   temperature.querySelector('option[value="warm10"]').disabled=!warm10Calibrated;
+  temperature.querySelector('option[value="warm20"]').disabled=!warm20Calibrated;
+  temperature.querySelector('option[value="warm5"]').disabled=!warm5Calibrated;
+  temperature.querySelector('option[value="cold10"]').disabled=!cold10Calibrated;
+  temperature.querySelector('option[value="cold5"]').disabled=!cold5Calibrated;
+  temperature.querySelector('option[value="cold20"]').disabled=!cold20Calibrated;
   for(let i=0;i<4;i++){const o=document.createElement('option');o.value=String(i);o.textContent=`Channel ${i}`;select.appendChild(o)}
   async function drawCalibration(){
-   const mode=temperature.value,s=await window.QPIX_PLOTS.load(mode==='cold'?d.cold_calibration_scope:mode==='warm10'?d.warm10_calibration_scope:d.calibration_scope),i=Number(select.value);
+   const mode=temperature.value,s=await window.QPIX_PLOTS.load(mode==='warm'?d.calibration_scope:d[mode+'_calibration_scope']),i=Number(select.value);
    await scopePlot('four-calibration-scope',{...s,dataset:`${mode}-four-channel-calibration`,name:`${mode} channel ${i}`,signals:receiverSignals(s,i)});
    window.MIM_CALIBRATION_VIEW={mode,channel:i,window:s.window_us};
   }
@@ -161,9 +172,20 @@ document.addEventListener('DOMContentLoaded',async()=>{
  const coldAutomatic=r.four_channel_ground_cold_automatic;
  const warm10Automatic=r.four_channel_ground_warm10_automatic;
  const warm10NormalAutomatic=r.four_channel_ground_warm10normal_automatic;
+ const coldStaggerAutomatic=r.four_channel_ground_coldstagger_automatic;
+ const warm20Automatic=r.four_channel_ground_warm20_automatic;
+ const warm20NormalAutomatic=r.four_channel_ground_warm20normal_automatic;
+ const warm5Automatic=r.four_channel_ground_warm5_automatic;
+ const warm5NormalAutomatic=r.four_channel_ground_warm5normal_automatic;
+ const cold10Automatic=r.four_channel_ground_cold10_automatic;
+ const cold10NormalAutomatic=r.four_channel_ground_cold10normal_automatic;
+ const cold5Automatic=r.four_channel_ground_cold5_automatic;
+ const cold5NormalAutomatic=r.four_channel_ground_cold5normal_automatic;
+ const cold20Automatic=r.four_channel_ground_cold20_automatic;
+ const cold20NormalAutomatic=r.four_channel_ground_cold20normal_automatic;
  if(automatic){
-  const transfers=[automatic,coldAutomatic,warm10Automatic,warm10NormalAutomatic].filter(Boolean);
-  const protocol=record=>record===warm10NormalAutomatic?'Staggered · normal scale':record===warm10Automatic?'Simultaneous · forced scale':'Simultaneous';
+  const transfers=[automatic,coldAutomatic,warm10Automatic,warm10NormalAutomatic,coldStaggerAutomatic,warm20Automatic,warm20NormalAutomatic,warm5Automatic,warm5NormalAutomatic,cold10Automatic,cold10NormalAutomatic,cold5Automatic,cold5NormalAutomatic,cold20Automatic,cold20NormalAutomatic].filter(Boolean);
+  const protocol=record=>record.normal_scale?'Staggered · normal scale':record===coldStaggerAutomatic?'Staggered':[warm10Automatic,warm20Automatic,warm5Automatic,cold10Automatic,cold5Automatic,cold20Automatic].includes(record)?'Simultaneous · forced scale':'Simultaneous';
   document.getElementById('four-automatic-results').innerHTML=transfers.flatMap(record=>record.channels.map(ch=>`<tr><td>${fmt(record.temperature_k,2)} K</td><td>${fmt(record.frequency_hz/1e6,0)}</td><td>${protocol(record)}</td><td>${ch.channel}</td><td>${fmt(ch.frozen_constants.packet_charge_c*1e15,6)}</td><td>${fmt(ch.ledger.known_input_charge_c*1e15,4)}</td><td>${ch.ledger.operations}</td><td>${fmt(ch.ledger.count_only_charge_c*1e15,6)}</td><td>${fmt(ch.ledger.analog_residual_charge_c*1e15,6)}</td><td>${fmt(ch.ledger.closure_error_c*1e15,6)}</td><td>${ch.accepted_automatic_transfer?'Pass':'Outside bounds'}</td></tr>`)).join('');
   document.getElementById('four-automatic-note').textContent=transfers.map(record=>`${fmt(record.temperature_k,2)} K, ${fmt(record.frequency_hz/1e6,0)} MHz, ${protocol(record)}: ${record.accepted_automatic_transfer?"all four transfers pass the declared checks":"the retained fixed-scale holdout misses charge closure while timing/capture/gating/settling pass"} with frozen independent calibration. No gain or quantum is refitted to this holdout. ${fmt(record.source_energy.total_fixture_power_w*1e6,2)} µW whole fixture over ${record.source_energy.complete_clock_cycles} complete periods, or ${fmt(record.source_energy.total_per_actual_channel_power_w*1e6,2)} µW per actual channel including shared overhead. Requested / observed threads: ${record.requested_execution.requested_threads} / ${record.actual_threads}. ${record.native_timing.join(' ')}`).join(' ');
   if(warm10NormalAutomatic){
@@ -177,6 +199,8 @@ document.addEventListener('DOMContentLoaded',async()=>{
   temperature.querySelector('option[value="cold"]').disabled=!coldAutomatic;
   temperature.querySelector('option[value="warm10"]').disabled=!warm10Automatic;
   temperature.querySelector('option[value="warm10normal"]').disabled=!warm10NormalAutomatic;
+  temperature.querySelector('option[value="coldstagger"]').disabled=!coldStaggerAutomatic;
+  for(const [key,record] of [['warm20',warm20Automatic],['warm20normal',warm20NormalAutomatic],['warm5',warm5Automatic],['warm5normal',warm5NormalAutomatic],['cold10',cold10Automatic],['cold10normal',cold10NormalAutomatic],['cold5',cold5Automatic],['cold5normal',cold5NormalAutomatic],['cold20',cold20Automatic],['cold20normal',cold20NormalAutomatic]])temperature.querySelector(`option[value="${key}"]`).disabled=!record;
   for(let i=0;i<4;i++){const o=document.createElement('option');o.value=String(i);o.textContent=`Channel ${i}`;select.appendChild(o)}
   async function drawAutomatic(){
    const mode=temperature.value,s=await window.QPIX_PLOTS.load(mode==='warm'?d.automatic_scope:d[mode+'_automatic_scope']),i=Number(select.value);
@@ -186,6 +210,32 @@ document.addEventListener('DOMContentLoaded',async()=>{
   const redraw=()=>drawAutomatic().catch(e=>window.MIM_ERRORS.push(String(e)));
   details.addEventListener('toggle',()=>{if(details.open)redraw()});select.addEventListener('change',redraw);temperature.addEventListener('change',redraw);
  }
+ const sharingPairs=d.sharing_pairs||[];
+ if(sharingPairs.length){
+  const modelLabel=p=>`${fmt(p.record.temperature_k,2)} K · ${fmt(p.record.frequency_hz/1e6,0)} MHz`;
+  document.getElementById('sharing-results').innerHTML=sharingPairs.flatMap(p=>p.record.channels.map(ch=>{
+   const delta=ch.active_minus_quiet,refs=['VCM_QUIET','VTH_QUIET'].map(n=>delta[`${n}_AT_CH${ch.channel}`].maximum_absolute_delta_v*1e6);
+   return `<tr><td>${modelLabel(p)}</td><td>${ch.channel}</td><td>${ch.active_channel?'Driven':'Quiet'}</td><td>${fmt(delta['CSA_OUT_'+ch.channel].maximum_absolute_delta_v*1e6,3)}</td><td>${refs.map(v=>fmt(v,3)).join(' / ')}</td><td>${ch.active_enable_count} / ${ch.quiet_enable_count}</td><td>${ch.active_channel?'—':ch.count_difference}</td><td>${ch.active_channel?'Input response':ch.provisional_quiet_analogue_screen_passed?'Pass':'Outside bounds'}</td></tr>`;
+  })).join('');
+  document.getElementById('sharing-power').innerHTML=sharingPairs.flatMap(p=>['active','quiet'].map(kind=>{
+   const e=p.record[kind+'_source_energy'];
+   return `<tr><td>${modelLabel(p)}</td><td>${kind==='active'?'One active / three quiet':'All-quiet reference'}</td><td>${e.complete_clock_cycles}</td><td>${fmt(e.upstream_rail_power_w.AVDD*1e6,3)}</td><td>${fmt(e.upstream_rail_power_w.DVDD*1e6,3)}</td><td>${fmt(e.total_fixture_power_w*1e6,3)}</td><td>${fmt(e.total_per_actual_channel_power_w*1e6,3)}</td></tr>`;
+  })).join('');
+  document.getElementById('sharing-note').textContent=sharingPairs.map(p=>`${modelLabel(p)}: ${p.record.all_quiet_paired_analogue_screens_passed?'all three quiet paired analogue screens pass':'a quiet paired analogue screen is outside bounds'}; ${p.record.all_quiet_enable_counts_unchanged?'quiet replenishment counts are unchanged':'quiet replenishment counts differ'}. Source/model/solver/full initial-state correspondence and both native producer receipts are verified. ${p.record.native_runs.map(v=>v.native_timing.join(' ')).join(' ')}`).join(' ');
+  const select=document.getElementById('sharing-case'),fixture=document.getElementById('sharing-fixture'),channel=document.getElementById('sharing-channel'),details=document.getElementById('sharing-waveforms');
+  sharingPairs.forEach((p,i)=>{const o=document.createElement('option');o.value=String(i);o.textContent=modelLabel(p);select.appendChild(o)});
+  for(let i=0;i<4;i++){const o=document.createElement('option');o.value=String(i);o.textContent=`Receiver ${i}`;channel.appendChild(o)}channel.value='1';
+  async function drawSharing(){
+   const pair=sharingPairs[Number(select.value)],i=Number(channel.value),kind=fixture.value;
+   const s=scopes.find(s=>s.group==='sharing_'+kind&&s.dataset===pair.id);
+   const delta=scopes.find(s=>s.group==='sharing_difference'&&s.dataset===pair.id);
+   await scopePlot('sharing-difference',{...delta,signals:Array.from({length:4},(_,j)=>({name:`CH${j} active − quiet (µV)`,...delta.signals['CSA_ACTIVE_MINUS_QUIET_UV_'+j]}))});
+   await scopePlot('sharing-scope',{...s,signals:receiverSignals(s,i)});
+   window.MIM_SHARING_VIEW={id:pair.id,fixture:kind,channel:i,window:s.window_us};
+  }
+  const redraw=()=>drawSharing().catch(e=>window.MIM_ERRORS.push(String(e)));
+  details.addEventListener('toggle',()=>{if(details.open)redraw()});select.addEventListener('change',redraw);fixture.addEventListener('change',redraw);channel.addEventListener('change',redraw);
+ }else document.getElementById('sharing-note').textContent='Completed V2 matched sharing pairs will appear here as each operating point is qualified. Room and cold one-active/three-quiet pairs and cold staggered replenishment take priority over the remaining rate/noisy-event work.';
  const noisePilots=d.noise_pilots||[];
  if(noisePilots.length){
   const observations=noisePilots.flatMap(p=>p.record.rows.map(row=>({pilot:p,row})));
@@ -213,6 +263,6 @@ document.addEventListener('DOMContentLoaded',async()=>{
   const redraw=()=>drawNoise().catch(e=>window.MIM_ERRORS.push(String(e)));
   details.addEventListener('toggle',()=>{if(details.open)redraw()});cases.addEventListener('change',redraw);channels.addEventListener('change',redraw);
  }else document.getElementById('four-noise-note').textContent='The four-receiver noise pair is not yet published. Original single-core noise pilots remain separate evidence; they do not qualify this coupled assembly.';
- document.getElementById('provenance').textContent=JSON.stringify({native:{clock:r.clock_native,bias:r.bias_native},formal:{clock:r.clock_formal,bias:r.bias_formal},clock:d.clock,coldDcInitializationLimit:r.clock_dc_failure,coldDcControls:r.clock_dc_controls,biasOpac:r.bias_opac,biasStartup:r.bias_startup,biasPower:r.bias_power,fourChannel:{source:four,placement:r.four_channel_floorplan,inventory:r.four_channel_inventory,routing:r.four_channel_routing,physical:fourPhysical,workingFormal,workingFormalMasks:r.four_channel_ground_formal_masks,warmCalibration:calibrated,coldCalibration:coldCalibrated,warm10Calibration:warm10Calibrated,warmAutomatic:automatic,coldAutomatic:coldAutomatic,warm10Automatic:warm10Automatic,warm10NormalAutomatic:warm10NormalAutomatic,noisePilots,coldNumerical:r.four_channel_ground_cold_numerical},files:d.provenance},null,2);
+ document.getElementById('provenance').textContent=JSON.stringify({native:{clock:r.clock_native,bias:r.bias_native},formal:{clock:r.clock_formal,bias:r.bias_formal},clock:d.clock,coldDcInitializationLimit:r.clock_dc_failure,coldDcControls:r.clock_dc_controls,biasOpac:r.bias_opac,biasStartup:r.bias_startup,biasPower:r.bias_power,fourChannel:{source:four,placement:r.four_channel_floorplan,inventory:r.four_channel_inventory,routing:r.four_channel_routing,physical:fourPhysical,workingFormal,workingFormalMasks:r.four_channel_ground_formal_masks,warmCalibration:calibrated,coldCalibration:coldCalibrated,warm10Calibration:warm10Calibrated,warmAutomatic:automatic,coldAutomatic:coldAutomatic,warm10Automatic:warm10Automatic,warm10NormalAutomatic:warm10NormalAutomatic,sharingPairs,noisePilots,coldNumerical:r.four_channel_ground_cold_numerical},files:d.provenance},null,2);
  window.MIM_STATUS={ready:true,errors:window.MIM_ERRORS,views,clockObservations:d.clock.length,opacCases:r.bias_opac.rows.length,startupCases:r.bias_startup.rows.length,powerCases:powers.length,fourChannelCases:fourCases.length};
 });

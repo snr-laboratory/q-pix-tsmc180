@@ -10,7 +10,7 @@
 <header><p><a href="index.html">Architecture and detector replay</a> · <a href="comparator-v1.html">Physical comparator</a> · <a href="replenisher-v1.html">Physical replenisher</a> · <a href="clock-flat-v3.html">Single-clock generator</a></p>
 <h1>Physical capture and replenishment controller</h1><p class="lead" id="status">Loading pinned native evidence…</p>
 <p><code>Modules/CAPTURE_CONTROL_STD_V1</code> uses six unchanged STD-cell instances in two compact rows, plus five well/substrate taps and a contacted guard. The complete module is 20 × 14 µm. All 45 MOS channels and the original master masks are independently checked.</p>
-<p id="physical"></p><p class="plot-policy">Compact overview plots; zoom is disabled. Displayed samples preserve time-bin extrema. Numerical results use full native data retained locally.</p></header>
+<p id="physical"></p><p class="plot-policy">Interactive compact overviews with zoom, pan and SVG export. Zoom uses displayed samples, which preserve time-bin extrema; it does not recover omitted detail. Numerical results use full native data retained locally.</p></header>
 <section><h2>Capture once; replenish on every qualified PHASE</h2>
 <p>The high-level latch follows D while CAPTURE is high. CAPTURE falling retains the comparator decision as HELD. OR selection, NOR validity and two AND gates generate EVENT and EN. Digital RESET clears/inhibits this path and has no connection across the CSA feedback capacitor.</p>
 <div class="equation">\[\mathrm{EVENT}=(\mathrm{HELD}\lor\mathrm{FORCE})\land\neg(\mathrm{INHIBIT}\lor\mathrm{RESET}),\qquad\mathrm{EN}=\mathrm{EVENT}\land\mathrm{PHASE}.\]</div>

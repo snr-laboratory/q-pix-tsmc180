@@ -1,5 +1,20 @@
 [
   {
+    "path": "T018/build/channel-mim4-v1-20261021/modes-v2/warm_10m-noise-pilot-v1/intent.json",
+    "sha256": "e2598af8b301c42b807448726bdaf7356a3dbd734286289be7e9e00180e3704d",
+    "bytes": 100406
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/modes-v2/warm_10m-noise-complete-analysis-v2/measurements.json",
+    "sha256": "c67959cef7b831a4f870044ba4a8dca6d7acd17b5995fc9145a2ced951f8aef8",
+    "bytes": 1841778
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/modes-v2/warm_10m-noise-complete-analysis-v2/scope-data.json",
+    "sha256": "c2ae2c961b296bad00beaf32eee193a47374bad845d8c70947b431be4d38be70",
+    "bytes": 3413762
+  },
+  {
     "path": "T018/build/channel-mim4-v1-20261021/formal-v2-proof-v1/formal.json",
     "sha256": "c3c70c969ce03ed7ae9973b8e95e48674908f1da193024f797edb633e3b345cf",
     "bytes": 10157
@@ -308,6 +323,186 @@
     "path": "T018/build/channel-mim4-v1-20261021/modes-v2/warm_10m-normal-scale-staggered-8fc-analysis-v1/scope-data.json",
     "sha256": "f4569261c97069e9f42b891b11599363dd427175998225c5b7f018763f3bb071",
     "bytes": 101677915
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/sharing-cold50-staggered-v1/intent.json",
+    "sha256": "bdd455d47192016facef6f2a4123673198e645a3ae93c2083491bd2695abc6d6",
+    "bytes": 49735
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/sharing-cold50-staggered-analysis-v1/measurements.json",
+    "sha256": "cd7d48a4a6edfbfe8af7d58f0b1708185304178feddbe0870096ef49f848db1f",
+    "bytes": 359777
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/sharing-cold50-staggered-analysis-v1/scope-data.json",
+    "sha256": "96c0be49cd258973fd2be6c821e844da4b3979d12636f8924abf5e7acaf35fb3",
+    "bytes": 172007781
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/modes-v2/warm_20m-calibration-full-v1/intent.json",
+    "sha256": "f729be12e08a80f7c08aa607e79332da20584e956c297a73e215bbfaf711355f",
+    "bytes": 70714
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/modes-v2/warm_20m-calibration-full-analysis-v1/measurements.json",
+    "sha256": "dbdff0612a8e5aa3a1b8f6c1aeee96296f444f1c1e27ce6f8ebe66fd4745f097",
+    "bytes": 210555
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/modes-v2/warm_20m-calibration-full-analysis-v1/scope-data.json",
+    "sha256": "a8df05ac740f18e01da3762c1a0f5e3bc6da915c50a2b583b5b23f1f81f4e238",
+    "bytes": 102799620
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/modes-v2/warm_5m-physical-calibration-full-v1/intent.json",
+    "sha256": "9e06298fd901c38afda7b68610b73aea2ddaf0bf5995ca5e5a316b3f26001635",
+    "bytes": 70332
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/modes-v2/warm_5m-calibration-full-analysis-v1/measurements.json",
+    "sha256": "d3c10252a942b673ac32bb23e0bb88cfdac9d9015961a71d6ce2b024e62dac5b",
+    "bytes": 204370
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/modes-v2/warm_5m-calibration-full-analysis-v1/scope-data.json",
+    "sha256": "d23e443c7a9ceea2648cec8660945107d70d4490759c0f7ff4379cb001c3db78",
+    "bytes": 101452786
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/modes-v2/warm_20m-automatic-v1/intent.json",
+    "sha256": "eefc84d077459c11a26250dbf03312f0ab81e2803bbc495f990fcdee2ff8f733",
+    "bytes": 49854
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/modes-v2/warm_20m-automatic-analysis-v1/measurements.json",
+    "sha256": "04a2e791767d3e057c5a8cc08016e7d5d258fc20fb797ff52d100c9dbc511c1b",
+    "bytes": 305427
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/modes-v2/warm_20m-automatic-analysis-v1/scope-data.json",
+    "sha256": "f9578b98a90888922e2523cabd38e94613ca7aa4e91fe221d101bad904476982",
+    "bytes": 63021452
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/modes-v2/warm_5m-automatic-v1/intent.json",
+    "sha256": "781cab167c7f4c4c8dfa89969b5289577c50f9ed2d81b4827d1f0281a65d1254",
+    "bytes": 49917
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/modes-v2/warm_5m-automatic-analysis-v1/measurements.json",
+    "sha256": "cd039a6a45cc063a981333ba3bdd0bf8fa4b29676888c0cc70745c44dcf32130",
+    "bytes": 304338
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/modes-v2/warm_5m-automatic-analysis-v1/scope-data.json",
+    "sha256": "26bbe25671af3c87163f8688bd2ca9f3ee64b6dda6217d6a258d6e69ad9ca25a",
+    "bytes": 63169191
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/modes-v2/warm_20m-normal-scale-holdout-v1/intent.json",
+    "sha256": "401860a525e04e44c5ecbda9c6f1ff4b9986e69da91f095a7bb4f9d8bf292c09",
+    "bytes": 52352
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/modes-v2/warm_20m-normal-scale-holdout-analysis-v1/measurements.json",
+    "sha256": "c3d7dceb1d711e52647ab3348b8e6ee37b10298197eb09f5633da54ae248e11e",
+    "bytes": 474292
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/modes-v2/warm_20m-normal-scale-holdout-analysis-v1/scope-data.json",
+    "sha256": "11cbc52f03e930467f4d5de20b351ac59f027c972b08894bc03d9be9546d3726",
+    "bytes": 100732842
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/modes-v2/cold_10m-calibration-full-v1/intent.json",
+    "sha256": "5db5a0c19775d3aef1210fb3c337a4efead0fdda29bf571af919189394283275",
+    "bytes": 71438
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/modes-v2/cold_10m-calibration-full-analysis-v1/measurements.json",
+    "sha256": "8c8d3b25995e79e876228bff647c4e9619f1fc508f45ead81f99ed452459f621",
+    "bytes": 211207
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/modes-v2/cold_10m-calibration-full-analysis-v1/scope-data.json",
+    "sha256": "0dabe923eba7420cd5002fb422850cfefbb6c15d9c8967fa1b509ee905b719be",
+    "bytes": 242339295
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/modes-v2/cold_10m-automatic-v1/intent.json",
+    "sha256": "abf5963b7fd92e10a5adc3af1200339d4d42cebb2bb6c6fa5a9720ae2b1108ff",
+    "bytes": 50133
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/modes-v2/cold_10m-automatic-analysis-v1/measurements.json",
+    "sha256": "6924eaf2fd909c1191b542ad9eb83d38a4ad50f3848f77442b62ed573cf35891",
+    "bytes": 470552
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/modes-v2/cold_10m-automatic-analysis-v1/scope-data.json",
+    "sha256": "5d61102fa4dc4c88dc38528fc3b2210dc281f66f9b6b74868981577666f857d0",
+    "bytes": 231253369
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/modes-v2/cold_5m-calibration-full-v1/intent.json",
+    "sha256": "b8766420abda57287f6809b366787f918d282a8cfdb3ab27750bf134da2dc8fc",
+    "bytes": 70595
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/modes-v2/cold_5m-calibration-full-analysis-v1/measurements.json",
+    "sha256": "fa591eef2464cacb2dd7e4f8689a3fb6b4a4487f416594081b5b37441f482335",
+    "bytes": 205079
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/modes-v2/cold_5m-calibration-full-analysis-v1/scope-data.json",
+    "sha256": "2183d815cc3fe7b83354ccfdff4d487baac557a326cc4ac0b06a9e2b52f0ee13",
+    "bytes": 227218319
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/modes-v2/cold_5m-automatic-v1/intent.json",
+    "sha256": "a0a45d3526ab26cf2f5f89f65ea39cf93f8da1958475ec757cba1978c90f7261",
+    "bytes": 50200
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/modes-v2/cold_5m-automatic-analysis-v1/measurements.json",
+    "sha256": "7a365611e51a97064cd57be07560b4a6e36a5e0e96397ed845a787bb667ff43e",
+    "bytes": 305053
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/modes-v2/cold_5m-automatic-analysis-v1/scope-data.json",
+    "sha256": "b21972aa9ec8c07133381c13b8e2bf8283dc8dea981c3e3aecdf537d29ca09fa",
+    "bytes": 140796766
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/modes-v2/cold_20m-calibration-full-v1/intent.json",
+    "sha256": "5e1733b8fb7201f2caeb2a191984354d2741175a673646f60c7d594ba3e943cd",
+    "bytes": 70986
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/modes-v2/cold_20m-calibration-full-analysis-v1/measurements.json",
+    "sha256": "b2e190de2b932245377cbdfdd0f57c22f57762b566836706ae6d0a868195e4a2",
+    "bytes": 211251
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/modes-v2/cold_20m-calibration-full-analysis-v1/scope-data.json",
+    "sha256": "e59e34e433de8a0c150c1ce0a75e36dab9a2732ce65e01bfee57b7bd20a8dea2",
+    "bytes": 242525225
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/modes-v2/cold_20m-automatic-v1/intent.json",
+    "sha256": "e0f35ef38ed346123622f2e90061ffc3e2db35db77cec7372a8870ecc4d73156",
+    "bytes": 50126
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/modes-v2/cold_20m-automatic-analysis-v1/measurements.json",
+    "sha256": "603d9a788dc7e9f74b0a1859a1f1bcb7ea9931a2c64cfff87ee656fad47bb417",
+    "bytes": 306597
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/modes-v2/cold_20m-automatic-analysis-v1/scope-data.json",
+    "sha256": "74d5934563d70b1ab4ea8743fb96d8bf8d9eb8834e0b20a728a01da1762edf00",
+    "bytes": 146651280
   },
   {
     "path": "Modules/QPIX_ANALOG_CORE_MIM4_V1/schematic/data.dm",
@@ -845,6 +1040,146 @@
     "bytes": 4677602
   },
   {
+    "path": "T018/build/channel-mim4-v1-20261021/modes-v2/cold_10m-response-v1/intent.json",
+    "sha256": "d8cc9ce34a9c8f20b1925836dbc0a33bfa04402d9834d4051c08e0ee4e1bc735",
+    "bytes": 48286
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/modes-v2/cold_10m-response-analysis-v1/measurements.json",
+    "sha256": "a008794d31e49dd8bccfecd458eb1520c9e2e90e75a6e184961ba7623dbf5496",
+    "bytes": 96977
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/modes-v2/cold_10m-response-analysis-v1/scope-data.json",
+    "sha256": "854a91ff9c5df9749b5299eb26933cd35e83520bc7cf1ac7d03a208673567a67",
+    "bytes": 21298113
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/modes-v2/cold_10m-response-v1/pex-77K-10MHz/inputs/bench.scs",
+    "sha256": "281d6c37bb790d137cced0332ffe9b4ef37c2eb8204d2177df2ceea867c9522a",
+    "bytes": 518703
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/modes-v2/cold_10m-response-v1/pex-77K-10MHz/inputs/circuit.sp",
+    "sha256": "24d41ef3f5dd6002cd95f593486a0a1f03a88a8b761bc6c88f3dc6d0833cd784",
+    "bytes": 5805
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/modes-v2/cold_10m-response-v1/pex-77K-10MHz/inputs/core-extracted.sp",
+    "sha256": "7daecadb3ad351db5c0faeb76c8540168a3ae20e7d30728dbd85bf09a1d3601f",
+    "bytes": 11919519
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/modes-v2/cold_10m-response-v1/pex-77K-10MHz/inputs/initial-state.ns",
+    "sha256": "37987f5e28dad4124b6284605a581f309197612488d2f463f1abb6dd956cb67a",
+    "bytes": 4682248
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/modes-v2/cold_20m-response-v1/intent.json",
+    "sha256": "65cd76394596845bbcbdb09a4c891ba242a430db654e284f87eadc6bf599aa6c",
+    "bytes": 48298
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/modes-v2/cold_20m-response-analysis-v1/measurements.json",
+    "sha256": "5d47d31f3fd69ec341a7833a8308e83ffc98d514dd951e04d91f7b99afef35cf",
+    "bytes": 96957
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/modes-v2/cold_20m-response-analysis-v1/scope-data.json",
+    "sha256": "4e8c7ac03793116a7d03666bea2b30542650285bc40b73b33f16adea7356ea69",
+    "bytes": 21344390
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/modes-v2/cold_20m-response-v1/pex-77K-20MHz/inputs/bench.scs",
+    "sha256": "0627ab19e71deeb68f464fee593ba2b9f8d7f8a16931c4db0bd69058aadaf4f3",
+    "bytes": 518688
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/modes-v2/cold_20m-response-v1/pex-77K-20MHz/inputs/circuit.sp",
+    "sha256": "aa0f51d3ddec8929566391b207b64e47b8530fef53009e86603ed50971b9aa5e",
+    "bytes": 5584
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/modes-v2/cold_20m-response-v1/pex-77K-20MHz/inputs/core-extracted.sp",
+    "sha256": "7daecadb3ad351db5c0faeb76c8540168a3ae20e7d30728dbd85bf09a1d3601f",
+    "bytes": 11919519
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/modes-v2/cold_20m-response-v1/pex-77K-20MHz/inputs/initial-state.ns",
+    "sha256": "6ac6caee107848ddb212cab1e58bef6e5768348e182a0be78984397763739411",
+    "bytes": 4669356
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/modes-v2/clock-cold-core-mid-v1/f297-response-v1/intent.json",
+    "sha256": "f4c5bdd8dcc18d1893ad7884616094c1df83912646aa933aff833b5a61b323fa",
+    "bytes": 48387
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/modes-v2/clock-cold-core-mid-v1/f297-response-analysis-v1/measurements.json",
+    "sha256": "5762a6931c1d3d131bedd8de3e7942ec20fddfea373cb7ac2678ec8069bf3bab",
+    "bytes": 97061
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/modes-v2/clock-cold-core-mid-v1/f297-response-analysis-v1/scope-data.json",
+    "sha256": "1260b5d5b95d824841a9538693cb818297e4de34d6ab7082b308fef19dc73763",
+    "bytes": 20907957
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/modes-v2/clock-cold-core-mid-v1/f297-response-v1/pex-77K-5MHz/inputs/bench.scs",
+    "sha256": "433f7f0d4b9fc8101ed3ca8d70b8b282ff3ea28d33a5b9d40e93b22dc9dd653f",
+    "bytes": 518703
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/modes-v2/clock-cold-core-mid-v1/f297-response-v1/pex-77K-5MHz/inputs/circuit.sp",
+    "sha256": "e97663d4b09d4b595d21ec79beb4cefb7072761dece36d61e913f1120d726f74",
+    "bytes": 5761
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/modes-v2/clock-cold-core-mid-v1/f297-response-v1/pex-77K-5MHz/inputs/core-extracted.sp",
+    "sha256": "7daecadb3ad351db5c0faeb76c8540168a3ae20e7d30728dbd85bf09a1d3601f",
+    "bytes": 11919519
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/modes-v2/clock-cold-core-mid-v1/f297-response-v1/pex-77K-5MHz/inputs/initial-state.ns",
+    "sha256": "d812608ecd2b3c58f00cfb812908c71c7edc28231515c487d8781ff7201fa65b",
+    "bytes": 4687608
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/modes-v2/clock-cold-core-mid-v1/f291-response-v1/intent.json",
+    "sha256": "b02635aa2d90b513f01f73134acb67a05cea563daffd1839a346273b6d2fe396",
+    "bytes": 48391
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/modes-v2/clock-cold-core-mid-v1/f291-response-analysis-v1/measurements.json",
+    "sha256": "4c30bdd14ffb9e3cbae79a0157f7e1696bb06c188c31a68f857183b40976663b",
+    "bytes": 96988
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/modes-v2/clock-cold-core-mid-v1/f291-response-analysis-v1/scope-data.json",
+    "sha256": "b15c0ec06c433f0e177c2a09db36731f2962ee670fa6009304c00fb71827b2f0",
+    "bytes": 20889301
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/modes-v2/clock-cold-core-mid-v1/f291-response-v1/pex-77K-5MHz/inputs/bench.scs",
+    "sha256": "433f7f0d4b9fc8101ed3ca8d70b8b282ff3ea28d33a5b9d40e93b22dc9dd653f",
+    "bytes": 518703
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/modes-v2/clock-cold-core-mid-v1/f291-response-v1/pex-77K-5MHz/inputs/circuit.sp",
+    "sha256": "15d9d17508cae1c5b0976bbc313d17768a5bfa7d831a744612820c198e0e24e7",
+    "bytes": 5761
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/modes-v2/clock-cold-core-mid-v1/f291-response-v1/pex-77K-5MHz/inputs/core-extracted.sp",
+    "sha256": "7daecadb3ad351db5c0faeb76c8540168a3ae20e7d30728dbd85bf09a1d3601f",
+    "bytes": 11919519
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/modes-v2/clock-cold-core-mid-v1/f291-response-v1/pex-77K-5MHz/inputs/initial-state.ns",
+    "sha256": "c3c179c195a55f5f85695dc28583871c934504523d8186b903180f719a04f6a4",
+    "bytes": 4685553
+  },
+  {
     "path": "T018/build/channel-mim4-v1-20261021/star-v3-cold50-short-hpa-v1/pex-77K-50MHz/inputs/bench.scs",
     "sha256": "7715009af362718d38f36cc6396496e21df9b24a5112a6880c80ebcea9b1f426",
     "bytes": 539464
@@ -930,6 +1265,106 @@
     "bytes": 7356
   },
   {
+    "path": "T018/build/channel-mim4-v1-20261021/modes-v2/warm_20m-calibration-full-v1/pex-298.15K-20MHz/inputs/bench.scs",
+    "sha256": "462bf41c81fca1c8f58144df89b5a5d774286f794f257eac726514d0ddde0853",
+    "bytes": 7356
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/modes-v2/warm_20m-calibration-full-v1/pex-298.15K-20MHz/inputs/circuit.sp",
+    "sha256": "d335e663019ffdad2644f3e0a5279630805eaac977ba2e5cd472f9602c6393bd",
+    "bytes": 13421
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/modes-v2/warm_20m-calibration-full-v1/pex-298.15K-20MHz/inputs/core-extracted.sp",
+    "sha256": "7daecadb3ad351db5c0faeb76c8540168a3ae20e7d30728dbd85bf09a1d3601f",
+    "bytes": 11919519
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/modes-v2/warm_20m-calibration-full-v1/pex-298.15K-20MHz/inputs/initial-state.ns",
+    "sha256": "2abf2c36efe3fafff6f2eeb2b61403caa8102b51693574ebf2f26cec1e52c75d",
+    "bytes": 4683046
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/modes-v2/warm_5m-physical-calibration-full-v1/pex-298.15K-5MHz/inputs/initial-state.ns",
+    "sha256": "4a8c188053f7196994adea171f606261cd8668baa077d1301f49a8953b438397",
+    "bytes": 4677602
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/modes-v2/warm_5m-physical-calibration-full-v1/pex-298.15K-5MHz/inputs/circuit.sp",
+    "sha256": "f452d762e930c75ca25dafbf65a50165fe62dcf5e8e1823436f859ab1a4d38ff",
+    "bytes": 13261
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/modes-v2/warm_5m-physical-calibration-full-v1/pex-298.15K-5MHz/inputs/bench.scs",
+    "sha256": "a9950d0225dcd61a4f6ffaf99d7ad555232aebd9e3ac10d294851dd0097a8ca1",
+    "bytes": 7356
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/modes-v2/warm_5m-physical-calibration-full-v1/pex-298.15K-5MHz/inputs/core-extracted.sp",
+    "sha256": "7daecadb3ad351db5c0faeb76c8540168a3ae20e7d30728dbd85bf09a1d3601f",
+    "bytes": 11919519
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/modes-v2/cold_10m-calibration-full-v1/pex-77K-10MHz/inputs/initial-state.ns",
+    "sha256": "37987f5e28dad4124b6284605a581f309197612488d2f463f1abb6dd956cb67a",
+    "bytes": 4682248
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/modes-v2/cold_10m-calibration-full-v1/pex-77K-10MHz/inputs/core-extracted.sp",
+    "sha256": "7daecadb3ad351db5c0faeb76c8540168a3ae20e7d30728dbd85bf09a1d3601f",
+    "bytes": 11919519
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/modes-v2/cold_10m-calibration-full-v1/pex-77K-10MHz/inputs/circuit.sp",
+    "sha256": "c679d8d0447307af71927c134ba92aec3a8bdeee068a1f28850bae5287e8fcf2",
+    "bytes": 13734
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/modes-v2/cold_10m-calibration-full-v1/pex-77K-10MHz/inputs/bench.scs",
+    "sha256": "87f831a7d57959bc81e6fc29611dba2598e4f6309c65f04a6969080cd6977d8d",
+    "bytes": 518706
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/modes-v2/cold_5m-calibration-full-v1/pex-77K-5MHz/inputs/initial-state.ns",
+    "sha256": "c3c179c195a55f5f85695dc28583871c934504523d8186b903180f719a04f6a4",
+    "bytes": 4685553
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/modes-v2/cold_5m-calibration-full-v1/pex-77K-5MHz/inputs/bench.scs",
+    "sha256": "8ba9af57b58da8b1802b8fc7c62356808d441e64fcb2f26ed4482c1517355d06",
+    "bytes": 518706
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/modes-v2/cold_5m-calibration-full-v1/pex-77K-5MHz/inputs/circuit.sp",
+    "sha256": "e0e6859a6079e4dc20cda8cc25b383873329550644baa50ebccd5caef08ce986",
+    "bytes": 13273
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/modes-v2/cold_5m-calibration-full-v1/pex-77K-5MHz/inputs/core-extracted.sp",
+    "sha256": "7daecadb3ad351db5c0faeb76c8540168a3ae20e7d30728dbd85bf09a1d3601f",
+    "bytes": 11919519
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/modes-v2/cold_20m-calibration-full-v1/pex-77K-20MHz/inputs/initial-state.ns",
+    "sha256": "6ac6caee107848ddb212cab1e58bef6e5768348e182a0be78984397763739411",
+    "bytes": 4669356
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/modes-v2/cold_20m-calibration-full-v1/pex-77K-20MHz/inputs/circuit.sp",
+    "sha256": "55c3f65de790cabafe08e466736111584e45c29e6840887ab50b9e5a5b2c0849",
+    "bytes": 13431
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/modes-v2/cold_20m-calibration-full-v1/pex-77K-20MHz/inputs/bench.scs",
+    "sha256": "2833306018023c6ab76b64c20ba0c76544727b6d795c2f0202e837db37bb79f9",
+    "bytes": 518706
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/modes-v2/cold_20m-calibration-full-v1/pex-77K-20MHz/inputs/core-extracted.sp",
+    "sha256": "7daecadb3ad351db5c0faeb76c8540168a3ae20e7d30728dbd85bf09a1d3601f",
+    "bytes": 11919519
+  },
+  {
     "path": "T018/build/channel-mim4-v1-20261021/star-v3-warm50-automatic-simultaneous-v2/pex-298.15K-50MHz/inputs/circuit.sp",
     "sha256": "d624f1da9a70004d0ce2a6bd5ff6235ca111d03ae5436440344e8f01befcf1da",
     "bytes": 11194
@@ -1008,6 +1443,426 @@
     "path": "T018/build/channel-mim4-v1-20261021/modes-v2/warm_10m-normal-scale-staggered-8fc-v1/pex-298.15K-10MHz/inputs/circuit.sp",
     "sha256": "abf0d3319a5588aae75850d9fe52f798de290ff2de2fdbcfec267ab78216ed72",
     "bytes": 11263
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/sharing-cold50-staggered-v1/pex-77K-50MHz/inputs/bench.scs",
+    "sha256": "ddc1bce1b12f9b430cfa9b6222fe39c356c6301f7d2686c278e7cc9468fccd43",
+    "bytes": 518704
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/sharing-cold50-staggered-v1/pex-77K-50MHz/inputs/core-extracted.sp",
+    "sha256": "7daecadb3ad351db5c0faeb76c8540168a3ae20e7d30728dbd85bf09a1d3601f",
+    "bytes": 11919519
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/sharing-cold50-staggered-v1/pex-77K-50MHz/inputs/initial-state.ns",
+    "sha256": "1f54dd89f122547a128dc039bdd823cbeefd1d63e558af5e6150a118e1ca719e",
+    "bytes": 4660751
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/sharing-cold50-staggered-v1/pex-77K-50MHz/inputs/circuit.sp",
+    "sha256": "d1a771e2f5f8f32e342ccce20e7a110bee7b6588e4f9c03ecbbb252083411ecc",
+    "bytes": 9840
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/modes-v2/warm_20m-automatic-v1/pex-298.15K-20MHz/inputs/initial-state.ns",
+    "sha256": "2abf2c36efe3fafff6f2eeb2b61403caa8102b51693574ebf2f26cec1e52c75d",
+    "bytes": 4683046
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/modes-v2/warm_20m-automatic-v1/pex-298.15K-20MHz/inputs/circuit.sp",
+    "sha256": "0e87f058f032212d9fb60946c38f71db81cd931957ff7795ba882aaadc5a75c3",
+    "bytes": 8623
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/modes-v2/warm_20m-automatic-v1/pex-298.15K-20MHz/inputs/bench.scs",
+    "sha256": "dda036e3a8b7bc68768ddafc7f4b757f41bc95eeed53daf37f431d3ec0795d66",
+    "bytes": 7354
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/modes-v2/warm_20m-automatic-v1/pex-298.15K-20MHz/inputs/core-extracted.sp",
+    "sha256": "7daecadb3ad351db5c0faeb76c8540168a3ae20e7d30728dbd85bf09a1d3601f",
+    "bytes": 11919519
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/modes-v2/warm_20m-normal-scale-holdout-v1/pex-298.15K-20MHz/inputs/bench.scs",
+    "sha256": "d2eee7140cc834d43bc1081a35388db39e80e2c92e8987e3cee150800d8acfaa",
+    "bytes": 7340
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/modes-v2/warm_20m-normal-scale-holdout-v1/pex-298.15K-20MHz/inputs/circuit.sp",
+    "sha256": "39a2f99481c3b49155b3dcbbddc175ec4a5ba6f448125b44739d3ce0cde69248",
+    "bytes": 10898
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/modes-v2/warm_20m-normal-scale-holdout-v1/pex-298.15K-20MHz/inputs/initial-state.ns",
+    "sha256": "2abf2c36efe3fafff6f2eeb2b61403caa8102b51693574ebf2f26cec1e52c75d",
+    "bytes": 4683046
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/modes-v2/warm_20m-normal-scale-holdout-v1/pex-298.15K-20MHz/inputs/core-extracted.sp",
+    "sha256": "7daecadb3ad351db5c0faeb76c8540168a3ae20e7d30728dbd85bf09a1d3601f",
+    "bytes": 11919519
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/modes-v2/warm_5m-automatic-v1/pex-298.15K-5MHz/inputs/core-extracted.sp",
+    "sha256": "7daecadb3ad351db5c0faeb76c8540168a3ae20e7d30728dbd85bf09a1d3601f",
+    "bytes": 11919519
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/modes-v2/warm_5m-automatic-v1/pex-298.15K-5MHz/inputs/circuit.sp",
+    "sha256": "400356ec9d02722d7fc8a35da11e3f45cda118dc507057afbff173b705077655",
+    "bytes": 9048
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/modes-v2/warm_5m-automatic-v1/pex-298.15K-5MHz/inputs/bench.scs",
+    "sha256": "8d13b1b04201ea330a0ffb1229e311219cc6278856ac1922fb922287ac5deed7",
+    "bytes": 7354
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/modes-v2/warm_5m-automatic-v1/pex-298.15K-5MHz/inputs/initial-state.ns",
+    "sha256": "4a8c188053f7196994adea171f606261cd8668baa077d1301f49a8953b438397",
+    "bytes": 4677602
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/modes-v2/cold_10m-automatic-v1/pex-77K-10MHz/inputs/circuit.sp",
+    "sha256": "9226684f161b34cda9c432a1fa34546c91604a29d8e61aa593e7f75cd0be8efe",
+    "bytes": 11252
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/modes-v2/cold_10m-automatic-v1/pex-77K-10MHz/inputs/bench.scs",
+    "sha256": "baa813bd5eb06a055506581b8cadcbf825f8adc8f72c0eec8e0c6fe33e7886ba",
+    "bytes": 518704
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/modes-v2/cold_10m-automatic-v1/pex-77K-10MHz/inputs/core-extracted.sp",
+    "sha256": "7daecadb3ad351db5c0faeb76c8540168a3ae20e7d30728dbd85bf09a1d3601f",
+    "bytes": 11919519
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/modes-v2/cold_10m-automatic-v1/pex-77K-10MHz/inputs/initial-state.ns",
+    "sha256": "37987f5e28dad4124b6284605a581f309197612488d2f463f1abb6dd956cb67a",
+    "bytes": 4682248
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/modes-v2/cold_5m-automatic-v1/pex-77K-5MHz/inputs/initial-state.ns",
+    "sha256": "c3c179c195a55f5f85695dc28583871c934504523d8186b903180f719a04f6a4",
+    "bytes": 4685553
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/modes-v2/cold_5m-automatic-v1/pex-77K-5MHz/inputs/bench.scs",
+    "sha256": "ad888331f652d52d277db0a07045609a663832bc4d483c0ea69058fa9d32c6d8",
+    "bytes": 518704
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/modes-v2/cold_5m-automatic-v1/pex-77K-5MHz/inputs/circuit.sp",
+    "sha256": "45b6398757a60159a604c8fc4b36b1c875cc5588f6db39c66cc92d26f8d32708",
+    "bytes": 9060
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/modes-v2/cold_5m-automatic-v1/pex-77K-5MHz/inputs/core-extracted.sp",
+    "sha256": "7daecadb3ad351db5c0faeb76c8540168a3ae20e7d30728dbd85bf09a1d3601f",
+    "bytes": 11919519
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/modes-v2/cold_20m-automatic-v1/pex-77K-20MHz/inputs/circuit.sp",
+    "sha256": "64b780ccaedcfe147df594fc1b92c2ea2ddc3e748390001811ccaf0defa5bc7a",
+    "bytes": 8633
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/modes-v2/cold_20m-automatic-v1/pex-77K-20MHz/inputs/core-extracted.sp",
+    "sha256": "7daecadb3ad351db5c0faeb76c8540168a3ae20e7d30728dbd85bf09a1d3601f",
+    "bytes": 11919519
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/modes-v2/cold_20m-automatic-v1/pex-77K-20MHz/inputs/initial-state.ns",
+    "sha256": "6ac6caee107848ddb212cab1e58bef6e5768348e182a0be78984397763739411",
+    "bytes": 4669356
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/modes-v2/cold_20m-automatic-v1/pex-77K-20MHz/inputs/bench.scs",
+    "sha256": "5c6623eb4050e3db7d2dc9fd4eb952f3c60f112f9a88ae2cd326335871de562b",
+    "bytes": 518704
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/sharing-warm50-one-v1/intent.json",
+    "sha256": "060680e628b7421a5593e8c17fb7eb7ba0519ba48152b0adc1d6fa68217b99cb",
+    "bytes": 76904
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/sharing-warm50-quiet-v2/intent.json",
+    "sha256": "c012bea5dc98db6054803a8e7ce4ac74987fb87bab535c09c82192f929ea6ee6",
+    "bytes": 77055
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/sharing-warm50-comparison-v1/measurements.json",
+    "sha256": "37f181991801393fd9b65cbc256d55c56195a23dcff95f7a10285ddabb1e91ec",
+    "bytes": 28289
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/sharing-warm50-comparison-v1/scope-data.json",
+    "sha256": "8d1a02a0ef4eea6be278dd150e999a3abaf037206038e71e96f3671ed9c6ac1f",
+    "bytes": 134652
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/sharing-warm50-comparison-v1/active-scope.json",
+    "sha256": "aa697f789a20083a234dcf7b81191be7f29a4aaa8f5107441ac252a647e6e3f3",
+    "bytes": 2816343
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/sharing-warm50-comparison-v1/quiet-scope.json",
+    "sha256": "c4e5e473842697ddd6dd54a74b980084766173a04e9e20d826779d1f63a1c9be",
+    "bytes": 2804785
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/sharing-warm50-one-v1/pex-298.15K-50MHz/inputs/bench.scs",
+    "sha256": "d1e21f2d4b6619e96ebf450d4470b5f6662ad654c7f09cf5c8270b5b64f24282",
+    "bytes": 28100
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/sharing-warm50-one-v1/pex-298.15K-50MHz/inputs/circuit.sp",
+    "sha256": "7a6ed2ae2e77e13feb4d89ac8a40246ec21fa36361c33aa01ff639dcd9d5c431",
+    "bytes": 8799
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/sharing-warm50-one-v1/pex-298.15K-50MHz/inputs/core-extracted.sp",
+    "sha256": "7daecadb3ad351db5c0faeb76c8540168a3ae20e7d30728dbd85bf09a1d3601f",
+    "bytes": 11919519
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/sharing-warm50-one-v1/pex-298.15K-50MHz/inputs/initial-state.ns",
+    "sha256": "a196fcf25fbc1d172a5e7e1e9492ff54533abfb6dad0469b2de4954456dfe671",
+    "bytes": 4667221
+  },
+  {
+    "path": "T018/build/vigil/sessions/78f65514f9654bd1f75c7fb5c4359b59/jobs/cda59a33cbebfdbb863b76fa0b31be41/run/inputs/bench.scs",
+    "sha256": "d1e21f2d4b6619e96ebf450d4470b5f6662ad654c7f09cf5c8270b5b64f24282",
+    "bytes": 28100
+  },
+  {
+    "path": "T018/build/vigil/sessions/78f65514f9654bd1f75c7fb5c4359b59/jobs/cda59a33cbebfdbb863b76fa0b31be41/run/inputs/circuit.sp",
+    "sha256": "7a6ed2ae2e77e13feb4d89ac8a40246ec21fa36361c33aa01ff639dcd9d5c431",
+    "bytes": 8799
+  },
+  {
+    "path": "T018/build/vigil/sessions/78f65514f9654bd1f75c7fb5c4359b59/jobs/cda59a33cbebfdbb863b76fa0b31be41/run/inputs/core-extracted.sp",
+    "sha256": "7daecadb3ad351db5c0faeb76c8540168a3ae20e7d30728dbd85bf09a1d3601f",
+    "bytes": 11919519
+  },
+  {
+    "path": "T018/build/vigil/sessions/78f65514f9654bd1f75c7fb5c4359b59/jobs/cda59a33cbebfdbb863b76fa0b31be41/run/inputs/initial-state.ns",
+    "sha256": "a196fcf25fbc1d172a5e7e1e9492ff54533abfb6dad0469b2de4954456dfe671",
+    "bytes": 4667221
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/sharing-warm50-quiet-v2/pex-298.15K-50MHz/inputs/initial-state.ns",
+    "sha256": "a196fcf25fbc1d172a5e7e1e9492ff54533abfb6dad0469b2de4954456dfe671",
+    "bytes": 4667221
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/sharing-warm50-quiet-v2/pex-298.15K-50MHz/inputs/core-extracted.sp",
+    "sha256": "7daecadb3ad351db5c0faeb76c8540168a3ae20e7d30728dbd85bf09a1d3601f",
+    "bytes": 11919519
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/sharing-warm50-quiet-v2/pex-298.15K-50MHz/inputs/bench.scs",
+    "sha256": "d1e21f2d4b6619e96ebf450d4470b5f6662ad654c7f09cf5c8270b5b64f24282",
+    "bytes": 28100
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/sharing-warm50-quiet-v2/pex-298.15K-50MHz/inputs/circuit.sp",
+    "sha256": "b901c934ef617acb9bbc7bc8e040fb882cb6ce20f2150bc52f54356ef80b1bbc",
+    "bytes": 8757
+  },
+  {
+    "path": "T018/build/vigil/sessions/78f65514f9654bd1f75c7fb5c4359b59/jobs/9302a048bc0445e6ba2901948cdbf6e9/run/inputs/initial-state.ns",
+    "sha256": "a196fcf25fbc1d172a5e7e1e9492ff54533abfb6dad0469b2de4954456dfe671",
+    "bytes": 4667221
+  },
+  {
+    "path": "T018/build/vigil/sessions/78f65514f9654bd1f75c7fb5c4359b59/jobs/9302a048bc0445e6ba2901948cdbf6e9/run/inputs/core-extracted.sp",
+    "sha256": "7daecadb3ad351db5c0faeb76c8540168a3ae20e7d30728dbd85bf09a1d3601f",
+    "bytes": 11919519
+  },
+  {
+    "path": "T018/build/vigil/sessions/78f65514f9654bd1f75c7fb5c4359b59/jobs/9302a048bc0445e6ba2901948cdbf6e9/run/inputs/bench.scs",
+    "sha256": "d1e21f2d4b6619e96ebf450d4470b5f6662ad654c7f09cf5c8270b5b64f24282",
+    "bytes": 28100
+  },
+  {
+    "path": "T018/build/vigil/sessions/78f65514f9654bd1f75c7fb5c4359b59/jobs/9302a048bc0445e6ba2901948cdbf6e9/run/inputs/circuit.sp",
+    "sha256": "b901c934ef617acb9bbc7bc8e040fb882cb6ce20f2150bc52f54356ef80b1bbc",
+    "bytes": 8757
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/sharing-warm50-one-analysis-v1/measurements.json",
+    "sha256": "aea38c27736a3bbcc3fd8d32e316f8c70576b94b867dd5f08f0b511dcf0a4363",
+    "bytes": 304519
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/sharing-cold50-one-v1/intent.json",
+    "sha256": "44d0d3d5e5c1938054bf2c37cc1b8fd30f0005ef1fe29bfdfbfd90c05d91d88b",
+    "bytes": 49725
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/sharing-cold50-quiet-v2/intent.json",
+    "sha256": "7ba47a82ce16fefb855f1d57aa366a13f144a2c3aa34e987cb327675080d4ea3",
+    "bytes": 49876
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/sharing-cold50-comparison-v1/measurements.json",
+    "sha256": "65c7ac6944e4ce10170c2f6a5d128197dc9cfa9752515cb19dc64ba28a385f69",
+    "bytes": 25384
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/sharing-cold50-comparison-v1/scope-data.json",
+    "sha256": "8b05bd3b41cab342ca2e005c05e8d45f9842b4b270831324b3bacde4492fb7be",
+    "bytes": 152666
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/sharing-cold50-comparison-v1/active-scope.json",
+    "sha256": "07d47a35423c92c7d54e97db69fd998febc2462f9221eb2228da00b9561f7823",
+    "bytes": 2886682
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/sharing-cold50-comparison-v1/quiet-scope.json",
+    "sha256": "cc99a3ef5d60ca9f3ecd93b636f9c7e3a0ee916ca989c1fa98d3857664749b8f",
+    "bytes": 2885469
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/sharing-cold50-one-v1/pex-77K-50MHz/inputs/circuit.sp",
+    "sha256": "827efef61b23de90aeed9fb6f61806377471e822d7f368d9ddf9d1a63fcd231e",
+    "bytes": 8801
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/sharing-cold50-one-v1/pex-77K-50MHz/inputs/initial-state.ns",
+    "sha256": "1f54dd89f122547a128dc039bdd823cbeefd1d63e558af5e6150a118e1ca719e",
+    "bytes": 4660751
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/sharing-cold50-one-v1/pex-77K-50MHz/inputs/bench.scs",
+    "sha256": "77b810ba16c2a2d68f37fde35404de0ea6b331d90a6cbd90c62ac2fdadc3a70a",
+    "bytes": 518689
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/sharing-cold50-one-v1/pex-77K-50MHz/inputs/core-extracted.sp",
+    "sha256": "7daecadb3ad351db5c0faeb76c8540168a3ae20e7d30728dbd85bf09a1d3601f",
+    "bytes": 11919519
+  },
+  {
+    "path": "T018/build/vigil/sessions/78f65514f9654bd1f75c7fb5c4359b59/jobs/bba1e3d8d0ed317476984976de766248/run/inputs/circuit.sp",
+    "sha256": "827efef61b23de90aeed9fb6f61806377471e822d7f368d9ddf9d1a63fcd231e",
+    "bytes": 8801
+  },
+  {
+    "path": "T018/build/vigil/sessions/78f65514f9654bd1f75c7fb5c4359b59/jobs/bba1e3d8d0ed317476984976de766248/run/inputs/initial-state.ns",
+    "sha256": "1f54dd89f122547a128dc039bdd823cbeefd1d63e558af5e6150a118e1ca719e",
+    "bytes": 4660751
+  },
+  {
+    "path": "T018/build/vigil/sessions/78f65514f9654bd1f75c7fb5c4359b59/jobs/bba1e3d8d0ed317476984976de766248/run/inputs/bench.scs",
+    "sha256": "77b810ba16c2a2d68f37fde35404de0ea6b331d90a6cbd90c62ac2fdadc3a70a",
+    "bytes": 518689
+  },
+  {
+    "path": "T018/build/vigil/sessions/78f65514f9654bd1f75c7fb5c4359b59/jobs/bba1e3d8d0ed317476984976de766248/run/inputs/core-extracted.sp",
+    "sha256": "7daecadb3ad351db5c0faeb76c8540168a3ae20e7d30728dbd85bf09a1d3601f",
+    "bytes": 11919519
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/sharing-cold50-quiet-v2/pex-77K-50MHz/inputs/initial-state.ns",
+    "sha256": "1f54dd89f122547a128dc039bdd823cbeefd1d63e558af5e6150a118e1ca719e",
+    "bytes": 4660751
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/sharing-cold50-quiet-v2/pex-77K-50MHz/inputs/circuit.sp",
+    "sha256": "cb6a4eb6ee9c156e2173eeb33aed0029696de40389f24f3621aa9b716f5a9a58",
+    "bytes": 8759
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/sharing-cold50-quiet-v2/pex-77K-50MHz/inputs/core-extracted.sp",
+    "sha256": "7daecadb3ad351db5c0faeb76c8540168a3ae20e7d30728dbd85bf09a1d3601f",
+    "bytes": 11919519
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/sharing-cold50-quiet-v2/pex-77K-50MHz/inputs/bench.scs",
+    "sha256": "77b810ba16c2a2d68f37fde35404de0ea6b331d90a6cbd90c62ac2fdadc3a70a",
+    "bytes": 518689
+  },
+  {
+    "path": "T018/build/vigil/sessions/78f65514f9654bd1f75c7fb5c4359b59/jobs/2cbc4f5c6de46e97887df0c37ebd7d21/run/inputs/initial-state.ns",
+    "sha256": "1f54dd89f122547a128dc039bdd823cbeefd1d63e558af5e6150a118e1ca719e",
+    "bytes": 4660751
+  },
+  {
+    "path": "T018/build/vigil/sessions/78f65514f9654bd1f75c7fb5c4359b59/jobs/2cbc4f5c6de46e97887df0c37ebd7d21/run/inputs/circuit.sp",
+    "sha256": "cb6a4eb6ee9c156e2173eeb33aed0029696de40389f24f3621aa9b716f5a9a58",
+    "bytes": 8759
+  },
+  {
+    "path": "T018/build/vigil/sessions/78f65514f9654bd1f75c7fb5c4359b59/jobs/2cbc4f5c6de46e97887df0c37ebd7d21/run/inputs/core-extracted.sp",
+    "sha256": "7daecadb3ad351db5c0faeb76c8540168a3ae20e7d30728dbd85bf09a1d3601f",
+    "bytes": 11919519
+  },
+  {
+    "path": "T018/build/vigil/sessions/78f65514f9654bd1f75c7fb5c4359b59/jobs/2cbc4f5c6de46e97887df0c37ebd7d21/run/inputs/bench.scs",
+    "sha256": "77b810ba16c2a2d68f37fde35404de0ea6b331d90a6cbd90c62ac2fdadc3a70a",
+    "bytes": 518689
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/sharing-cold50-one-analysis-v1/measurements.json",
+    "sha256": "b9a0814c018da0cf071488de353950c055ff5d94ba689abc697d49fb23456811",
+    "bytes": 303919
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/modes-v2/warm_10m-noise-pilot-v1/nearzero/inputs/bench.scs",
+    "sha256": "4715046819c5d81fd893f040d49b2977cb84dc58e153b57f3e44993b68be4012",
+    "bytes": 7429
+  },
+  {
+    "path": "T018/build/vigil/sessions/78f65514f9654bd1f75c7fb5c4359b59/jobs/5885def88a3f725c90a9cececce5fa87/run/inputs/bench.scs",
+    "sha256": "4715046819c5d81fd893f040d49b2977cb84dc58e153b57f3e44993b68be4012",
+    "bytes": 7429
+  },
+  {
+    "path": "T018/build/vigil/sessions/78f65514f9654bd1f75c7fb5c4359b59/jobs/5885def88a3f725c90a9cececce5fa87/run/inputs/circuit.sp",
+    "sha256": "abf0d3319a5588aae75850d9fe52f798de290ff2de2fdbcfec267ab78216ed72",
+    "bytes": 11263
+  },
+  {
+    "path": "T018/build/vigil/sessions/78f65514f9654bd1f75c7fb5c4359b59/jobs/5885def88a3f725c90a9cececce5fa87/run/inputs/initial-state.ns",
+    "sha256": "370f52dda6f607880bd03d2f5e5f61c3b6947a7ff4b8e55cfc869d55d6f22fc4",
+    "bytes": 4684904
+  },
+  {
+    "path": "T018/build/vigil/sessions/78f65514f9654bd1f75c7fb5c4359b59/jobs/5885def88a3f725c90a9cececce5fa87/run/inputs/core-extracted.sp",
+    "sha256": "7daecadb3ad351db5c0faeb76c8540168a3ae20e7d30728dbd85bf09a1d3601f",
+    "bytes": 11919519
+  },
+  {
+    "path": "T018/build/channel-mim4-v1-20261021/modes-v2/warm_10m-noise-pilot-v1/noise/inputs/bench.scs",
+    "sha256": "17d7ffb42e19a1a5c3d3f3f5f51090d80e6bd4ced9d7cbd23af196f8263ae822",
+    "bytes": 7425
+  },
+  {
+    "path": "T018/build/vigil/sessions/78f65514f9654bd1f75c7fb5c4359b59/jobs/08b474f3ef767979882a7d8ac7c0a961/run/inputs/bench.scs",
+    "sha256": "17d7ffb42e19a1a5c3d3f3f5f51090d80e6bd4ced9d7cbd23af196f8263ae822",
+    "bytes": 7425
+  },
+  {
+    "path": "T018/build/vigil/sessions/78f65514f9654bd1f75c7fb5c4359b59/jobs/08b474f3ef767979882a7d8ac7c0a961/run/inputs/circuit.sp",
+    "sha256": "abf0d3319a5588aae75850d9fe52f798de290ff2de2fdbcfec267ab78216ed72",
+    "bytes": 11263
+  },
+  {
+    "path": "T018/build/vigil/sessions/78f65514f9654bd1f75c7fb5c4359b59/jobs/08b474f3ef767979882a7d8ac7c0a961/run/inputs/core-extracted.sp",
+    "sha256": "7daecadb3ad351db5c0faeb76c8540168a3ae20e7d30728dbd85bf09a1d3601f",
+    "bytes": 11919519
+  },
+  {
+    "path": "T018/build/vigil/sessions/78f65514f9654bd1f75c7fb5c4359b59/jobs/08b474f3ef767979882a7d8ac7c0a961/run/inputs/initial-state.ns",
+    "sha256": "370f52dda6f607880bd03d2f5e5f61c3b6947a7ff4b8e55cfc869d55d6f22fc4",
+    "bytes": 4684904
   },
   {
     "path": "T018/build/channel-mim4-v1-20261021/modes-v2/warm_10m-detector-conditioned-v1/intent.json",

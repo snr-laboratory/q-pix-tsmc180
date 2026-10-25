@@ -1,5 +1,5 @@
 'use strict';
-/* Fixed overview plots, local-file loading, and bounded display data. */
+/* Interactive overview plots, local-file loading, and bounded display data. */
 window.QPIX_PLOTS=(()=>{
  const cache=new Map();
  async function unpack(packed){
@@ -28,23 +28,18 @@ window.QPIX_PLOTS=(()=>{
   }));
   return cache.get(key);
  }
- function fixed(layout={}){
-  const result={...layout,dragmode:false};
+ function interactive(layout={}){
+  const result={...layout,dragmode:layout.dragmode||'zoom'};
   for(const name of new Set(['xaxis','yaxis',...Object.keys(layout).filter(k=>/^[xy]axis\d*$/.test(k))]))
-   result[name]={...layout[name],fixedrange:true};
+   result[name]={...layout[name],fixedrange:false};
   return result;
  }
  for(const method of ['newPlot','react']){
   const original=Plotly[method];
   Plotly[method]=function(node,data,layout,config){
-   return original.call(this,node,data,fixed(layout),{...config,scrollZoom:false,doubleClick:false,
-    modeBarButtons:[['toImage']],displaylogo:false});
+   return original.call(this,node,data,interactive(layout),{...config,scrollZoom:true,
+    doubleClick:'reset+autosize',displaylogo:false});
   };
  }
- document.addEventListener('DOMContentLoaded',()=>{
-  for(const id of ['case-reset','wave-reset','detector-reset','clock-reset','native-clock-reset']){
-   const button=document.getElementById(id);if(button)button.hidden=true;
-  }
- });
- return {load,loadAll:scopes=>Promise.all(scopes.map(s=>load(s.plot_asset))),unpack,fixed};
+ return {load,loadAll:scopes=>Promise.all(scopes.map(s=>load(s.plot_asset))),unpack,interactive};
 })();

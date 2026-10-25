@@ -107,18 +107,21 @@ window.QPIX_EVENT_VIEWER=(()=>{
    document.getElementById('detector-details').textContent=JSON.stringify({record:m,display:entry.scope},null,2);
    const plots=['detector-reconstruction','detector-scope'];
    const reconstructed=reconstruction(entry.reconstruction?entry:{...entry,reconstruction:overview.reconstruction},overview);
+   document.getElementById(plots[0]).style.height=reconstructed.layout.height+'px';
    await Plotly.react(plots[0],reconstructed.data,reconstructed.layout,options);
    if(token!==version||myGeneration!==generation)return;
-   await Plotly.react(plots[1],traces(overview,rows),layout(rows,full),options);
+   const rawLayout=layout(rows,full);
+   document.getElementById(plots[1]).style.height=rawLayout.height+'px';
+   await Plotly.react(plots[1],traces(overview,rows),rawLayout,options);
    if(token!==version||myGeneration!==generation)return;
-   document.getElementById('detector-view-note').textContent='Fixed full-duration overview; zoom is disabled. Digital rows show exact half-supply crossing states (0/1); analogue rows retain time-bin extrema. Numerical metrics use the complete native analysis.';
-   window.CHANNEL_EVENT_STATUS={ready:true,pending:false,cases:records.length,dataset:entry.id,view:'fixed overview',window:full,rows:rows.length};
+   document.getElementById('detector-view-note').textContent='Interactive full-duration overview; zoom and pan use the retained display samples. Digital rows show exact half-supply crossing states (0/1); analogue rows retain time-bin extrema. Numerical metrics use the complete native analysis.';
+   window.CHANNEL_EVENT_STATUS={ready:true,pending:false,cases:records.length,dataset:entry.id,view:'compact overview',window:full,rows:rows.length};
   }
   select.onchange=()=>draw().catch(reportError);await draw();
  }
  return {init};
 })();
-window.addEventListener('DOMContentLoaded',()=>window.QPIX_EVENT_VIEWER.init(window.QPIX_CHANNEL?.detector_replays||window.QPIX_MIM?.detector_replays||[]).catch(error=>{
+window.addEventListener('DOMContentLoaded',()=>window.QPIX_EVENT_VIEWER.init(window.QPIX_PROTOTYPE?.detector_replays||window.QPIX_CHANNEL?.detector_replays||window.QPIX_MIM?.detector_replays||[]).catch(error=>{
  window.CHANNEL_ERRORS=window.CHANNEL_ERRORS||[];window.CHANNEL_ERRORS.push(String(error));
  document.getElementById('detector-note').textContent=String(error);
 }));

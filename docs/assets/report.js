@@ -23,7 +23,7 @@
   const axis = title => ({title: {text: title, standoff: 9}, zeroline: false, gridcolor: C.grid, linecolor: "#becfd6", automargin: true, ticks: "outside", ticklen: 3});
   const freqAxis = () => ({...axis("Sampling clock (MHz)"), type: "log", tickmode: "array", tickvals: rates, ticktext: rates.map(String), range: [-0.1, 1.8]});
   const titleNote = text => ({text, x: 0, y: 1.16, xref: "paper", yref: "paper", showarrow: false, xanchor: "left", font: {size: 11, color: C.muted}});
-  const config = id => ({responsive: true, displaylogo: false, scrollZoom: false,
+  const config = id => ({responsive: true, displaylogo: false, scrollZoom: true,
     modeBarButtonsToRemove: ["lasso2d", "select2d"],
     toImageButtonOptions: {format: "svg", filename: "qpix-" + id, scale: 1}});
   async function plot(id, data, extra = {}) {
@@ -227,7 +227,7 @@
     ], {xaxis: axis("Cycle boundary (µs)"), yaxis: axis("Integrated charge (fC)"), annotations: [{text: `Final ledger residual ${fmt(r.closure_fc, 5)} fC`, xref: "paper", yref: "paper", x: .99, y: .03, showarrow: false, xanchor: "right", font: {size: 10, color: C.muted}}]}));
     const domains = Object.keys(r.domains_uw);
     jobs.push(plot("power-domains", [{type: "bar", x: domains.map(n => ({ota: "CSA", comp: "Comparator", dac: "Replenisher", driver: "Local drivers/control", bias: "Bias mirrors"}[n] || n)).concat(["Positive interface work"]), y: Object.values(r.domains_uw).concat([r.power_plus_ports_uw - r.power_uw]), marker: {color: [C.teal, C.cold, C.warm, C.blue, C.gray, "#cf9b61"]}, hovertemplate: "%{x}<br>%{y:.5f} µW<extra></extra>"}], {yaxis: axis("Source draw (µW)"), margin: {l: 64, r: 25, t: 45, b: 75}, annotations: [titleNote(`${tempName(t)} · ${rate} MHz · ${cap} pF — ${r.power_cycles} complete cycles; ΔEdec = ${fmt(r.reservoir_delta_fj, 4)} fJ`)]}));
-    $("case-evidence").innerHTML = `<a href="${esc(r.result_href)}" target="_blank" rel="noopener">Original result and full run parameters ↗</a> · ${esc(r.case)}<br>Supply window ${fmt(r.power_start_us)}–${fmt(r.power_stop_us)} µs · ${r.power_cycles} complete cycles. Full transient ${fmt(scope.window_us[0])}–${fmt(scope.window_us[1])} µs; compact plot samples preserve time-bin extrema. Zoom is disabled; full-resolution traces remain local. Model SHA-256 <code>${esc(r.model_sha256)}</code>.`;
+    $("case-evidence").innerHTML = `<a href="${esc(r.result_href)}" target="_blank" rel="noopener">Original result and full run parameters ↗</a> · ${esc(r.case)}<br>Supply window ${fmt(r.power_start_us)}–${fmt(r.power_stop_us)} µs · ${r.power_cycles} complete cycles. Full transient ${fmt(scope.window_us[0])}–${fmt(scope.window_us[1])} µs; compact plot samples preserve time-bin extrema. Zoom and pan use the retained samples; full-resolution traces remain local. Model SHA-256 <code>${esc(r.model_sha256)}</code>.`;
     await Promise.all(jobs);
     await linkTime('case',['case-overview','case-detail','case-ledger'],scope.window_us,r.id);
     status.caseReady = r.id;
@@ -274,7 +274,7 @@
     if (request !== waveLogicRequest) return;
     await logicScope('wave-logic',scope);
     await linkTime('wave',['wave-current','wave-charge','wave-logic'],scope.window_us,row.scope_id);
-    $('wave-logic-evidence').textContent = `${tempName(temperature)} · ${rate} MHz · full ${scope.window_us[0]}–${scope.window_us[1]} µs native record. Compact overview with time-bin extrema; full-resolution traces remain local. CLK ref. is the diagnostic clock in this ideal-phase reference. Zoom is disabled.`;
+    $('wave-logic-evidence').textContent = `${tempName(temperature)} · ${rate} MHz · full ${scope.window_us[0]}–${scope.window_us[1]} µs native record. Compact overview with time-bin extrema; full-resolution traces remain local. CLK ref. is the diagnostic clock in this ideal-phase reference. Zoom and pan are available for the retained display samples.`;
     status.waveLogicReady = row.scope_id;
   }
   async function waveMetrics() {

@@ -2,7 +2,7 @@
   "report": {
     "title": "Q-Pix in TSMC180: charge, timing and heat",
     "date": "2026-10-16",
-    "built_utc": "2026-10-22T09:05:30.145104+00:00",
+    "built_utc": "2026-10-25T01:04:35.646232+00:00",
     "branch": "qpix_tsmc180",
     "head": "c247a6fd8b533eecccb2705155120001c1bb7a33",
     "source_state": "working-tree design and experiment sources; exact hashes in provenance",
@@ -16,15 +16,15 @@
   "report_sources": [
     {
       "path": "plot_data.py",
-      "sha256": "50272bb6cbd8105e73d6694ee44adf3fc1bd18249ce65322da6549a1db933df2"
+      "sha256": "2595c4a52652081d978fe43a6a4caa84fb1ba1dda6f31772ecfcf6bd16d4c079"
     },
     {
       "path": "src/plot-data.js",
-      "sha256": "d4ba9aa7ec6ae1c228055e12891bad0645b13778a45e62d82b56eb1afa67f9ac"
+      "sha256": "535e24f0ebd138fa638285496d46fc5f3a55f41ccb4a616f1ba8c6a8459c134e"
     },
     {
       "path": "build_report.py",
-      "sha256": "e70238d67116b999a8f26898f7d35ad9ec8e59cb2f59a13d4753422e53ac2ee8"
+      "sha256": "2251018871908458ed8c380954571a3805a66244cf48e9a433525a134b1cd8cf"
     },
     {
       "path": "latest.py",
@@ -64,7 +64,7 @@
     },
     {
       "path": "src/replenisher-v1.html",
-      "sha256": "9421b49c23bc53cccad5268a0e9450835789fe125f6b7477087152d46bc2b58b"
+      "sha256": "0838fb69140ad0966bda6e0074b19afee1778a77a1262066e9f1420732bd68a4"
     },
     {
       "path": "src/replenisher-v1.js",
@@ -80,7 +80,7 @@
     },
     {
       "path": "src/clock-flat-v1.html",
-      "sha256": "93f53c0e6f8333852fef27fb600bc86ea8ae09424803ca29139c915098808dd3"
+      "sha256": "45990557305bf5920f687e127195d544a4f106abcf47e7e98137c1d07272422c"
     },
     {
       "path": "src/clock-flat-v1.js",
@@ -92,7 +92,7 @@
     },
     {
       "path": "src/index.html",
-      "sha256": "3ef855c9b77b3fd4c7b93ef2c6c8c2052aaab76be6acd523f4a8d3fd75793cde"
+      "sha256": "8996d36cb34894966ab6f2fa81de9e198079c55d7c28b32393d52dfc5c09cac5"
     },
     {
       "path": "src/report.css",
@@ -100,7 +100,7 @@
     },
     {
       "path": "src/report.js",
-      "sha256": "8ee9d74d03f39ffa4eb6912bcba338925c9261e83c3c734c8a1e19eca27e2a8b"
+      "sha256": "7d0b09f73b263a9a1651ccb8827e218202dda782e9181ac43170bc7c562f29fe"
     },
     {
       "path": "src/csa-v4.html",
@@ -112,7 +112,7 @@
     },
     {
       "path": "src/comparator-v1.html",
-      "sha256": "a1ec24458ef1d0c22aeecfcb3e2a23c1815a90efa074e36196d7e09b5115ae21"
+      "sha256": "41884439cdb9c5c65d754b1ef1617de246074ee19416e2e6bd9ce91b33f8c666"
     },
     {
       "path": "src/comparator-v1.js",
@@ -128,7 +128,7 @@
     },
     {
       "path": "src/clock-flat-v3.html",
-      "sha256": "13564a4ed2b0a20ea5009be9137974c3f0bccbe0578244cd3b130798532ae032"
+      "sha256": "8179b643d41012d4e6acc4d0c5b761979c45115e6e5a6985bd32cbaf7b7e8cea"
     },
     {
       "path": "src/clock-flat-v3.js",
@@ -160,7 +160,7 @@
     },
     {
       "path": "src/shared-bias-v1.html",
-      "sha256": "1a880e9244f1ef38e0997644d4bf23c859c92008af2623916e73bb9d749739cf"
+      "sha256": "37ce2c48478b9d2f30558074dd2773cd9b42d89a7760e13da256fbf4da0e2c77"
     },
     {
       "path": "src/shared-bias-v1.js",
@@ -168,43 +168,67 @@
     },
     {
       "path": "channel_v1.py",
-      "sha256": "90b9de6ebcf0ee4f29bedfe00284b9d5c3aa95bbdffa3648b2284da0f302bfc8"
+      "sha256": "0cab58d1fad444e0bd156c036adf66fa47cbe7ae0a7745cfdaa5b601228d8966"
     },
     {
       "path": "channel_v1.toml",
-      "sha256": "b3cfe2fd112ef89de677834ada45ab873b5b572f8bcf9dc63f832d0481d24c92"
+      "sha256": "a07c4ceccad564e759065a540d9df985d6b35869034c0cd670df5093f7e10d87"
     },
     {
       "path": "event_scope.py",
-      "sha256": "480e8322dbc167d711460111dbb9cdb3e583170a8a8d4c02b4c08a86a6d2a940"
+      "sha256": "8503554dd1a89bdcf139cc72f9cf0e1cc2132cf943302d332cb91f1ace5343d5"
     },
     {
       "path": "src/channel-v1.html",
-      "sha256": "f865e735c62b9182b9e271dd2f358e8f3fdef435aea213754861d91b930dc96a"
+      "sha256": "6b834dadf5165136595fafdccb02c6ccf9e61207385a86ba6da03e501c7e12dd"
     },
     {
       "path": "src/channel-v1.js",
-      "sha256": "a70dd759e5ae8ec47c00c4eb1d0a047fe0e8a1ee764f9d93f8b637beed8bbb25"
+      "sha256": "412c6a3202aee982415374b1b7f97e21ad71cad6f2bae8e02502891ed76539ac"
     },
     {
       "path": "src/channel-event.js",
-      "sha256": "6e16c17bdcb30e903de88c2684bbf00679ba36b7d241648c50008c57ed5fa94b"
+      "sha256": "3c4ffb6df2ef0f6003ff1549ccb12ff22378c3d18a675cdbf6459663d6fae9fc"
     },
     {
       "path": "mim_v1.py",
-      "sha256": "94b3aa3c8f18e175e2bce5ee967bff8e83c2ecd9fb79add34086d7d2c9facd3a"
+      "sha256": "67e2296396b379f16b5389a8f5d9a347f9d88c91cf3d5444f0aacf8bc728a057"
     },
     {
       "path": "mim_v1.toml",
-      "sha256": "6332c3b9ea98a79253434feb9b480fa235bc6bd07144bc4da69686498a8c390f"
+      "sha256": "7e4cc1c6f2dfb8ec39f9b6cb83930496b79e1efddda3eafdb44a9d4847818e85"
     },
     {
       "path": "src/mim-v1.html",
-      "sha256": "cb5f7d1e55b3c9d8bc8bd9100c874bd9e612343b3927693a6d4e3a5b29d6f0fa"
+      "sha256": "bd7b20060d087907761e1aef988d2bef827a552323c19d498c79f69790e2ec58"
     },
     {
       "path": "src/mim-v1.js",
-      "sha256": "ec3c3f88ab351b8e0606e5fbbf4b9d7a21875395acf90905fc7cf8f2d4960687"
+      "sha256": "1a23f4f0af2fd6b2cc489493782a02b7048377a10e99b813182d0bd19ca0c3d5"
+    },
+    {
+      "path": "prototype.py",
+      "sha256": "d35ba9ca3f92233a97fe2c649d07991aa4349fc1940f09ce8e70d03f4275dedb"
+    },
+    {
+      "path": "src/research.html",
+      "sha256": "d0224a2349f8c9d160dc3b60759e6595978ec1aff75ba32cebb14d24c9d51f0c"
+    },
+    {
+      "path": "src/prototype.js",
+      "sha256": "f656b10279a3de316d0df9ec9aed97faef56601445d409d698d66c9c17607ceb"
+    },
+    {
+      "path": "src/prototype.css",
+      "sha256": "4d690dfc2915460411216d9b156218dae4c2a737b4af49d0dc57317b3b80aa45"
+    },
+    {
+      "path": "src/prototype-loop.svg",
+      "sha256": "830da786ff078a81f40994449f2361fe6cfa248d33b7a978195ca9c7d1416aa9"
+    },
+    {
+      "path": "src/prototype-timing.svg",
+      "sha256": "eee337b47f82796c7244b11c7906cd08e3eed1617dfc35db481db2fd6eb9ab89"
     }
   ],
   "files": [
@@ -4788,8 +4812,8 @@
     },
     {
       "path": "docs/trimmed-clock.md",
-      "sha256": "1b452ea62e521702af766f954d29b7742bd848b00d6485775f5d0bbe45f16d4b",
-      "bytes": 11993,
+      "sha256": "233cf74534a2c59036e30f6b8229aebae408ccc3f246d3850a2234a81e4cae74",
+      "bytes": 11987,
       "role": "current clock/event design and experiment sources",
       "href": "../../../docs/trimmed-clock.md"
     },
