@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Technical Briefing: Open-Circuit CMOS Interfacial Charge Imaging Beneath Microdroplets</title>
+  <style>
+:root {
+  --bg: #0b101b;
+  --bg-card: #121a2b;
+  --bg-soft: #172238;
+  --border: #283a5a;
+  --text: #e2e8f0;
+  --heading: #f8fafc;
+  --muted: #94a3b8;
+  --accent: #38bdf8;
+  --red: #f87171;
+  --blue: #60a5fa;
+  --gold: #facc15;
+  --green: #34d399;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  line-height: 1.62;
+  font-size: 16px;
+}
+
+.container {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 34px 24px 84px;
+}
+
+.doc-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.badge {
+  display: inline-block;
+  background: rgba(56, 189, 248, 0.13);
+  color: var(--accent);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  border-radius: 6px;
+  padding: 4px 11px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.badge-muted {
+  background: rgba(148, 163, 184, 0.12);
+  color: #cbd5e1;
+  border-color: rgba(148, 163, 184, 0.28);
+}
+
+h1 {
+  font-size: clamp(24px, 3.2vw, 34px);
+  line-height: 1.22;
+  margin: 8px 0 14px;
+  color: var(--heading);
+  letter-spacing: -0.015em;
+}
+
+h2 {
+  font-size: clamp(20px, 2.3vw, 25px);
+  line-height: 1.28;
+  margin: 0 0 14px;
+  color: var(--heading);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 8px;
+}
+
+h3 {
+  font-size: 17.5px;
+  margin: 0 0 8px;
+  color: var(--heading);
+}
+
+p {
+  margin: 0 0 13px;
+}
+
+code, .mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "DejaVu Sans Mono", monospace;
+  font-size: 0.92em;
+  background: rgba(15, 23, 42, 0.65);
+  padding: 1px 5px;
+  border-radius: 4px;
+  color: #f1f5f9;
+}
+
+.lead {
+  font-size: 17px;
+  color: #cbd5e1;
+  max-width: 1040px;
+  margin-bottom: 22px;
+}
+
+.toc-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 16px;
+  margin-bottom: 22px;
+  font-size: 14px;
+}
+
+.toc-bar a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.toc-bar a:hover {
+  text-decoration: underline;
+}
+
+.video-panel {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px;
+  box-shadow: 0 16px 42px rgba(0, 0, 0, 0.42);
+  margin-bottom: 20px;
+}
+
+.yt-embed-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #05080f;
+}
+
+.yt-embed-wrap iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+video {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 8px;
+  background: #05080f;
+}
+
+.video-meta-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-top: 10px;
+  padding: 6px 4px 2px;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+.link-btn {
+  appearance: none;
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  border-radius: 6px;
+  padding: 3px 9px;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+
+.link-btn:hover {
+  background: rgba(56, 189, 248, 0.12);
+}
+
+.chapter-bar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.seek-btn {
+  appearance: none;
+  background: var(--bg-soft);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 11px;
+  text-align: left;
+  font-size: 13.5px;
+  line-height: 1.35;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.seek-btn:hover, .seek-btn:focus-visible {
+  border-color: var(--accent);
+  background: #1e2d4a;
+  outline: none;
+}
+
+.seek-time {
+  display: inline-block;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-weight: 700;
+  color: var(--accent);
+  margin-right: 6px;
+}
+
+.legend-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.legend-item {
+  background: rgba(15, 23, 42, 0.65);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 9px 12px;
+  font-size: 13.5px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.dot-red { background: #ef4444; }
+.dot-blue { background: #3b82f6; }
+.dot-gold { background: #facc15; }
+
+.section {
+  margin-top: 46px;
+}
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 22px 24px;
+  margin-bottom: 20px;
+}
+
+.two-col {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 20px;
+  align-items: start;
+}
+
+.three-col {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 18px;
+  align-items: stretch;
+}
+
+.callout {
+  background: var(--bg-soft);
+  border-left: 4px solid var(--accent);
+  border-radius: 8px;
+  padding: 16px 18px;
+  margin: 14px 0;
+}
+
+.callout.warn {
+  border-left-color: var(--gold);
+}
+
+.callout.doubt {
+  border-left-color: var(--red);
+}
+
+.callout.ok {
+  border-left-color: var(--green);
+}
+
+.svg-box {
+  background: #0c1322;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+  margin: 14px 0;
+}
+
+.svg-box svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  margin: 12px 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+th, td {
+  border: 1px solid var(--border);
+  padding: 9px 11px;
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  background: var(--bg-soft);
+  color: var(--heading);
+  font-weight: 700;
+}
+
+tr:nth-child(even) td {
+  background: rgba(23, 34, 56, 0.42);
+}
+
+ul, ol {
+  margin: 6px 0 12px;
+  padding-left: 20px;
+}
+
+li {
+  margin-bottom: 7px;
+}
+
+.eq-block {
+  background: #0c1322;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 11px 15px;
+  margin: 10px 0 14px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 14px;
+  color: #f8fafc;
+  overflow-x: auto;
+}
+
+.footer {
+  margin-top: 52px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 13.5px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+a {
+  color: var(--accent);
+}
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <div class="doc-meta">
+        <span class="badge">Collaborator Technical Briefing</span>
+        <span class="badge badge-muted">Chip #5 (M17396 · 80×80 Bare Al/Al₂O₃ · 50 Hz)</span>
+      </div>
+      <h1>Spatiotemporal Interfacial Charge Imaging Beneath Floating Microdroplets on Bare Al/Al₂O₃ CMOS Arrays</h1>
+      <p class="lead">
+        <strong>Purpose of this briefing:</strong> This note summarizes recent paired optical + pixel-resolved charge measurements
+        on a bare foundry-aluminum CMOS sensor array with <strong>no reference or counter electrode in the liquid</strong>, prepared for
+        discussion with an interfacial / electrochemistry specialist. While an <strong>Electric Double Layer (EDL) + 2D electrokinetic /
+        reaction–diffusion baseline</strong> accounts for polar vs. nonpolar selectivity and high-frequency interfacial capacitance noise,
+        several prominent observations—including a 10-minute unidirectional radial current dipole in water, internal vortex currents in
+        neat organic solvents, and persistent sub-crystal pixels under dried NaCl—likely involve <strong>surface or Faradaic chemistry
+        beyond pure capacitive EDL rearrangement</strong>, alongside experimental confounders we want to scrutinize rigorously.
+      </p>
+
+      <nav class="toc-bar" aria-label="Document sections">
+        <a href="#video">0. Co-Registered Master Video</a>
+        <a href="#electrode-boundary">1. Electrode Stack, Boundary &amp; Coulometry</a>
+        <a href="#empirical-regimes">2. Summary of Five Fluid Regimes</a>
+        <a href="#baseline-model">3. EDL + 2D Continuum Model &amp; Free Parameters</a>
+        <a href="#doubts-chemistry">4. Chemical Doubts &amp; Alternative Mechanisms</a>
+        <a href="#controls">5. Proposed Bench Controls &amp; Open Questions</a>
+      </nav>
+    </header>
+
+    <section id="video">
+      <div class="video-panel">
+        <div class="yt-embed-wrap" id="yt-wrap">
+          <iframe
+            id="yt-player"
+            src="https://www.youtube.com/embed/gBFSnvxqSl4?rel=0&amp;modestbranding=1&amp;enablejsapi=1"
+            title="Open-Circuit CMOS Interfacial Charge Imaging Beneath Microdroplets (80x80 Bare Al/Al2O3, 50 Hz)"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+          ></iframe>
+        </div>
+
+        <video id="local-video" controls preload="none" data-local-src="videos/cmos_droplet_showcase_1080p50.mp4" style="display:none;"></video>
+
+        <div class="video-meta-bar">
+          <span><strong>Master Video (1080p50, 02:16):</strong> Watch embedded above or directly on YouTube at <a id="yt-direct-link" href="https://youtu.be/gBFSnvxqSl4" target="_blank" rel="noopener noreferrer">https://youtu.be/gBFSnvxqSl4</a></span>
+          <button id="toggle-local-btn" class="link-btn" type="button" style="display:none;">Use local MP4 file instead</button>
+        </div>
+
+        <div class="chapter-bar" aria-label="Jump to timestamp in master video">
+          <button class="seek-btn" type="button" data-seek="0"><span class="seek-time">00:00</span>Overview: Electrode Stack &amp; EDL</button>
+          <button class="seek-btn" type="button" data-seek="12"><span class="seek-time">00:12</span>Run 1: Evaporating H₂O Drop (Water12)</button>
+          <button class="seek-btn" type="button" data-seek="52"><span class="seek-time">00:52</span>Run 2A: Neat Acetone Vortices (Acetone8)</button>
+          <button class="seek-btn" type="button" data-seek="65"><span class="seek-time">01:05</span>Run 2B: Neat 2-Propanol Plumes (IPA5)</button>
+          <button class="seek-btn" type="button" data-seek="78"><span class="seek-time">01:18</span>Run 3: Acetone + H₂O Coalescence (test13)</button>
+          <button class="seek-btn" type="button" data-seek="106"><span class="seek-time">01:46</span>Run 4A: Nonpolar WD-40 Oil Control</button>
+          <button class="seek-btn" type="button" data-seek="116"><span class="seek-time">01:56</span>Run 4B: H₂O Deposited onto WD-40 Oil</button>
+          <button class="seek-btn" type="button" data-seek="126"><span class="seek-time">02:06</span>Run 4C: Post-Dry NaCl Crystallite (24 px)</button>
+        </div>
+
+        <div class="legend-row">
+          <div class="legend-item">
+            <span class="dot dot-red"></span>
+            <span><strong>+I_px &gt; 0 (Red):</strong> Cathodic pad current (e⁻ from metal into liquid, or +ΔQ arriving at pad)</span>
+          </div>
+          <div class="legend-item">
+            <span class="dot dot-blue"></span>
+            <span><strong>−I_px &lt; 0 (Blue):</strong> Anodic pad current (e⁻ injected into metal, or −ΔQ arriving at pad)</span>
+          </div>
+          <div class="legend-item">
+            <span class="dot dot-gold"></span>
+            <span><strong>σ_fast (Bottom-Left):</strong> 50 Hz frame-diff rms noise (maps wetted polar C_int ≈ 20 pF/pad)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="electrode-boundary">
+      <h2>1. Physical Electrode Stack, Readout Boundary Condition &amp; Coulometric Budget</h2>
+      <div class="card">
+        <div class="two-col">
+          <div>
+            <h3>1.1 Metallurgy, Native Oxide &amp; Packaging</h3>
+            <ul>
+              <li><strong>Array geometry:</strong> <code>80 × 80 = 6,400</code> pixels on a <code>50 µm</code> pitch (<code>4.0 × 4.0 mm</code> active area), acquired synchronously at <code>50 frames/s</code> alongside top-down optical microscopy.</li>
+              <li><strong>Pad metallurgy:</strong> Standard CMOS top interconnect metal (<code>Al–0.5 wt% Cu</code>, sputtered metallization containing sub-micron <strong>θ-Al₂Cu</strong> intermetallic precipitates at grain boundaries).</li>
+              <li><strong>Exposed window &amp; passivation:</strong> Each pixel exposes a <code>35.4 × 35.4 µm</code> (<code>1,253 µm²</code>) bare metal opening recessed inside a plasma <code>Si₃N₄ / SiO₂</code> passivation trench. Bare pad current density conversion: <code>1.0 pA/px ≡ 0.080 µA/cm²</code> (or <code>0.040 µA/cm²</code> per <code>50 × 50 µm</code> unit cell).</li>
+              <li><strong>Surface oxide:</strong> Unmodified air-formed amorphous native <code>Al₂O₃</code> (<code>d_ox ≈ 2.5–4 nm</code>, geometric capacitance <code>C_ox ≈ 33 pF/pad ≈ 2.6 µF/cm²</code>).</li>
+              <li><strong>Die perimeter packaging (important chemical caveat):</strong> Wirebonds around the perimeter (~<code>1–2 mm</code> outside the active array) are encapsulated in cured epoxy glob-top. Large volatile solvent drops occasionally contacted this epoxy wall (see Section 4.1).</li>
+            </ul>
+          </div>
+
+          <div>
+            <h3>1.2 Floating-Droplet Electrical Boundary Condition</h3>
+            <ul>
+              <li><strong>Strictly open-circuit liquid:</strong> No Pt/Ag/AgCl wire touches the drop. Consequently, global charge conservation requires the instantaneous sum of currents across all wetted pads to vanish up to picofarad air-stray capacitance:
+                <div class="eq-block">Σ_{i=1..6400} I_i(t) = −C_stray · dφ_sol/dt ≈ 0</div>
+              </li>
+              <li><strong>Equipotential ammeter boundary:</strong> Every <code>20 ms</code> frame (<code>50 Hz</code>), all 6,400 pixel charge-sensitive amplifiers (CSAs) reset to a common CMOS virtual reference (<code>V_pad ≈ 0.90 V</code> vs. chip ground; inter-pixel offset <code>&lt; 2 mV</code>) for <code>19.5 ms</code>, then integrate input current over a <code>500 µs</code> sense window (<code>Δt_CDS = 180 µs</code> high-sensitivity channel fused with a <code>Δt_A = 45 µs</code> post-reset sample so currents down to <code>−64.8 pA/px</code> remain linear without amplifier rail clipping).</li>
+              <li><strong>Circuit non-perturbation:</strong> Because all pads sit at the same potential and the droplet floats freely to its own open-circuit mixed potential <code>φ_sol(t)</code>, the readout circuit applies <strong>zero lateral bias</strong> across the drop and cannot drive electrolysis. (Earlier “hollow white core” images in raw <code>B − A</code> plots were purely an observation clipping artifact when strong negative currents hit the amplifier floor prior to the second sample; fusing sample <code>A</code> removes this completely.)</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="svg-box">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 350" role="img" aria-label="Physical stack and interfacial impedance model of a bare Al/Al2O3 CMOS pixel under polar liquid vs nonpolar hydrocarbon">
+  <rect x="0" y="0" width="1040" height="350" rx="8" fill="#0c1322"/>
+  <text x="270" y="30" text-anchor="middle" font-family="sans-serif" font-size="15.5" font-weight="700" fill="#38bdf8">A. Polar Fluid Interface (H₂O, Acetone, 2-Propanol)</text>
+
+  <!-- Liquid bulk -->
+  <rect x="35" y="46" width="470" height="118" rx="6" fill="#0f3459"/>
+  <text x="270" y="72" text-anchor="middle" font-family="sans-serif" font-size="13.5" font-weight="700" fill="#bae6fd">Floating Liquid Bulk at Potential φ_sol(r, t)</text>
+  <text x="270" y="94" text-anchor="middle" font-family="monospace" font-size="11.5" fill="#cbd5e1">No reference electrode in liquid  ⇒  Σ_{i=1..6400} I_i(t) ≈ 0</text>
+  <text x="270" y="116" text-anchor="middle" font-family="sans-serif" font-size="12.5" fill="#93c5fd">Dissolved O₂, CO₂/HCO₃⁻, H⁺/OH⁻, trace solutes</text>
+
+  <!-- EDL layer -->
+  <rect x="35" y="164" width="470" height="52" fill="#164e63" stroke="#facc15" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <text x="270" y="184" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#fde047">Stern + Diffuse EDL (λ_D ≈ 1–60 nm in H₂O; ~0.1–1 µm in neat organics)</text>
+  <text x="270" y="204" text-anchor="middle" font-family="monospace" font-size="11.5" fill="#fef08a">C_EDL ≈ 5–40 µF/cm²  (60–500 pF per 1,253 µm² pad)</text>
+
+  <!-- Native Al2O3 + Al-0.5%Cu -->
+  <rect x="35" y="216" width="470" height="24" fill="#94a3b8"/>
+  <text x="270" y="232" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#0f172a">Air-Formed Amorphous Al₂O₃ (~3 nm, C_ox ≈ 33 pF/pad) + θ-Al₂Cu Sites</text>
+
+  <rect x="35" y="240" width="470" height="36" fill="#b45309"/>
+  <text x="270" y="263" text-anchor="middle" font-family="sans-serif" font-size="12.5" font-weight="700" fill="#fffbeb">Top Metal: Al–0.5 wt% Cu Opening (35.4 × 35.4 µm = 1,253 µm²)</text>
+
+  <rect x="35" y="276" width="470" height="34" fill="#1e293b" stroke="#475569" stroke-width="1"/>
+  <text x="270" y="298" text-anchor="middle" font-family="monospace" font-size="11.5" fill="#e2e8f0">Equipotential Pixel CSA (V_pad ≈ V_rst, Δt_CDS = 180 µs @ 50 Hz)</text>
+  <text x="270" y="332" text-anchor="middle" font-family="monospace" font-size="11" fill="#fde047">I_px = C_int d(φ_sol − ψ_0)/dt + (φ_sol − ψ_0) dC_int/dt + I_Faradaic</text>
+
+  <!-- Right: Nonpolar Oil & Equivalent Impedance -->
+  <text x="775" y="30" text-anchor="middle" font-family="sans-serif" font-size="15.5" font-weight="700" fill="#94a3b8">B. Nonpolar Hydrocarbon Control (WD-40, ε_r ≈ 2.1)</text>
+  <rect x="545" y="46" width="460" height="170" rx="6" fill="#1e293b"/>
+  <text x="775" y="96" text-anchor="middle" font-family="sans-serif" font-size="13.5" font-weight="700" fill="#cbd5e1">Aliphatic Hydrocarbon Film (h_oil ~ 50–300 µm)</text>
+  <text x="775" y="124" text-anchor="middle" font-family="sans-serif" font-size="12.5" fill="#94a3b8">Negligible ion dissociation  ⇒  No Stern/Diffuse EDL</text>
+  <text x="775" y="152" text-anchor="middle" font-family="monospace" font-size="11.5" fill="#94a3b8">C_geometric ≈ ε_0 ε_r A / h_oil &lt; 0.3 fF/pad  (&lt;&lt; C_dry ≈ 25 fF)</text>
+  <text x="775" y="182" text-anchor="middle" font-family="monospace" font-size="11.5" fill="#94a3b8">I_Faradaic = 0,  ΔC_in ≈ 0  ⇒  Both I_px and σ_fast stay at dry floor</text>
+
+  <rect x="545" y="216" width="460" height="24" fill="#94a3b8"/>
+  <text x="775" y="232" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#0f172a">Air-Formed Amorphous Al₂O₃ (~3 nm)</text>
+  <rect x="545" y="240" width="460" height="36" fill="#b45309"/>
+  <text x="775" y="263" text-anchor="middle" font-family="sans-serif" font-size="12.5" font-weight="700" fill="#fffbeb">Top Metal: Al–0.5 wt% Cu Opening (35.4 × 35.4 µm)</text>
+  <rect x="545" y="276" width="460" height="34" fill="#1e293b" stroke="#475569" stroke-width="1"/>
+  <text x="775" y="298" text-anchor="middle" font-family="monospace" font-size="11.5" fill="#e2e8f0">Equipotential Pixel CSA (σ_dry ≈ 3.2 mV_EVB ≡ 0.005 fC_rms)</text>
+  <text x="775" y="332" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#34d399">Rules out optical shadow, evaporative cooling, and hydrostatic pressure</text>
+</svg>
+
+        </div>
+
+        <div class="callout warn">
+          <h3>1.3 The Central Coulometric Constraint: Capacitive EDL Storage vs. Cumulative Charge</h3>
+          <p>
+            A key first check for any electrochemical interpretation is comparing the <strong>maximum capacitive charge storable in the
+            series oxide + EDL capacitor</strong> against the <strong>time-integrated current</strong> measured on individual pads. During the
+            <code>19.5 ms</code> reset phase of each <code>20 ms</code> frame, steady interfacial currents continue to flow into the low-impedance
+            equipotential <code>V_pad</code> rail; our <code>180 µs</code> integration window samples that continuous current at <code>50 Hz</code>:
+          </p>
+          <div class="eq-block">
+            Capacitive ceiling (C_int ≈ 20 pF/pad ≡ 1.6 µF/cm², |Δψ| ≤ 0.3 V):   Q_cap = C_int |Δψ| ≈ 6 pC/pad ≡ 0.48 µC/cm²
+            Water12 core pad (−10 pA/px sustained over 550 s unidirectional):   ∫|I|dt ≈ 5,500 pC/pad ≡ 440 µC/cm²  (~900× Q_cap!)
+            Reference: 1 monolayer of Al → Al³⁺ + 3e⁻ (~1.5×10¹⁵ atoms/cm²):    Q_ML  ≈ 720 µC/cm²  (~0.5 nm of Al₂O₃ growth)
+          </div>
+          <p style="margin-bottom:0;">
+            <strong>Implication:</strong> While oscillating convective plumes and moving menisci in short-lived volatile solvents
+            (<code>Acetone8</code>, <code>IPA5</code>, <code>20–40 s</code>) can exchange tens of picoamps capacitively via
+            <code>I = d(C_int Δψ)/dt</code>, a <strong>10-minute unidirectional DC current of 440 µC/cm² in <code>Water12</code> cannot be supplied by
+            rearranging a static non-leaky capacitor</strong>. Either continuous Faradaic electron/ion transfer (equivalent to ~0.3–0.6 monolayer
+            of Al oxidation / oxide anodization) or continuous chemical consumption across the native <code>Al₂O₃</code> barrier must occur.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="empirical-regimes">
+      <h2>2. Quantitative Summary of Observations Across Five Fluid Regimes</h2>
+      <div class="card">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Run / Video Time</th>
+                <th>Fluid &amp; Protocol</th>
+                <th>ε_r / Polarity</th>
+                <th>Peak Pixel Current I_px &amp; Bare-Pad J</th>
+                <th>50 Hz Noise σ_fast (Wet / Dry)</th>
+                <th>Spatiotemporal Morphology &amp; Post-Dry State</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Water12</strong><br><span class="mono">00:12 – 00:52</span></td>
+                <td>6 µL aqueous drop, ~570 s open-air evaporation (recorded 73 s after Acetone11b)</td>
+                <td>~78<br>(polar protic)</td>
+                <td>Rim: <code>+3 to +9.5 pA/px</code> (<code>+0.24..+0.76 µA/cm²</code>)<br>Core: <code>−6 to −17.9 pA/px</code> (<code>−0.48..−1.43 µA/cm²</code>)</td>
+                <td><code>~235 mV / 3.2 mV</code><br>(<strong>~73×</strong>; uniform across wet contact area)</td>
+                <td>Immediate concentric cathodic rim (+I) &amp; anodic core (−I); <strong>2.7× rim amplification</strong> when drop thins (t ≈ 540–610 s); sign inversion along receding contact line; <strong>0 active pixels</strong> once dry.</td>
+              </tr>
+              <tr>
+                <td><strong>Acetone8</strong><br><span class="mono">00:52 – 01:05</span></td>
+                <td>6 µL neat acetone drop (~35 s evaporation)</td>
+                <td>~20.7<br>(polar aprotic)</td>
+                <td><code>+28 / −32 pA/px</code><br>(<code>±2.5 µA/cm²</code> transient roll cells)</td>
+                <td><code>~110–180 mV / 3.3 mV</code><br>(<strong>~35–55×</strong> inside meniscus)</td>
+                <td>Vigorous Bénard–Marangoni polygonal/concentric convective cells and sharp receding-edge transients; returns to <code>3.5 mV</code> dry floor upon dryout.</td>
+              </tr>
+              <tr>
+                <td><strong>IPA5</strong><br><span class="mono">01:05 – 01:18</span></td>
+                <td>6 µL neat 2-propanol drop (~55 s evaporation)</td>
+                <td>~17.9<br>(polar protic)</td>
+                <td><code>+22 / −25 pA/px</code><br>(<code>±1.9 µA/cm²</code>)</td>
+                <td><code>~95–115 mV / 3.25 mV</code><br>(<strong>~30–35×</strong>)</td>
+                <td>Traveling hydrothermal plumes and multipolar interior streaks without a stationary rim–core DC cell; <strong>0 persistent pixels</strong> after drying (<code>3.26 mV</code>).</td>
+              </tr>
+              <tr>
+                <td><strong>test13</strong><br><span class="mono">01:18 – 01:46</span></td>
+                <td>Stationary corner H₂O drop + two sequential adjacent 6 µL acetone drops</td>
+                <td>Binary mixing<br>(Δγ ≈ 48 mN/m)</td>
+                <td>Up to <code>+83 / −50 pA/px</code><br>(<code>+6.6 / −4.0 µA/cm²</code> during coalescence wave)</td>
+                <td><strong>~50–75×</strong> tracking spreading binary film</td>
+                <td>1st acetone drop lands adjacent and perturbs corner H₂O drop via solutal Marangoni pull; 2nd acetone coalescence launches a <strong>~40 mm/s crescent wave</strong> across &gt;5,000 pixels.</td>
+              </tr>
+              <tr>
+                <td><strong>WD40_Mixed15</strong><br><span class="mono">01:46 – 02:06</span></td>
+                <td>Nonpolar WD-40 hydrocarbon film (t = 8–38 s), then 6 µL H₂O drop onto oil (t = 178.3 s)</td>
+                <td>~2.1 (oil) → ~78 (H₂O)</td>
+                <td>Oil alone: <code>&lt; 0.35 pA/px</code> (p99)<br>H₂O impact: <code>+80 / −50 pA/px</code> → steady <code>±10–18 pA/px</code></td>
+                <td>Oil alone: <strong>1.0×</strong> (dry floor)<br>Under H₂O drop: <strong>~55×</strong></td>
+                <td>Spreading oil is completely invisible electrically; depositing polar H₂O onto the oil film immediately activates both I_px and σ_fast strictly inside the circular aqueous footprint.</td>
+              </tr>
+              <tr>
+                <td><strong>WD40_Salt18</strong><br><span class="mono">02:06 – 02:16</span></td>
+                <td>Aqueous NaCl drop evaporated on WD-40 film, observed post-drying</td>
+                <td>Crystalline NaCl + ambient RH / oil</td>
+                <td><code>−4 to −11 pA/px</code> localized on <strong>24 pads</strong></td>
+                <td>Elevated strictly on the 24 crystal-pinned pads</td>
+                <td>Whereas pure H₂O, IPA, and acetone leave zero post-dry memory, a dried NaCl crystal leaves <strong>24 persistent negative-current pixels</strong> co-localized with the optical crystallite.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="baseline-model">
+      <h2>3. Current Continuum Baseline Model (EDL + 2D Stokes–PNP) &amp; Explicit Free Parameters</h2>
+      <div class="card">
+        <p>
+          To test which physical mechanisms can produce ~<code>1–30 pA/px</code> currents without violating electrostatics or fluid mechanics,
+          we implemented a 2D axisymmetric (<code>r, z</code>) finite-volume Stokes + Poisson–Nernst–Planck (<code>PNP</code>) solver coupled
+          to the exact <code>50 Hz</code> pixel reset/CDS transfer operator. Separating parameter-free falsifications from tuned model hypotheses
+          clarifies what is solid and what remains speculative:
+        </p>
+
+        <div class="svg-box">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 315" role="img" aria-label="Axisymmetric cross-section of a pinned evaporating water drop showing candidate galvanic and pH/oxide pathways">
+  <rect x="0" y="0" width="980" height="315" rx="8" fill="#0c1322"/>
+  <text x="490" y="28" text-anchor="middle" font-family="sans-serif" font-size="15.5" font-weight="700" fill="#f8fafc">Pinned Aqueous Droplet (Water12, R ≈ 0.88 mm): Candidate Radial Transport &amp; Faradaic Closure</text>
+
+  <!-- Dome -->
+  <path d="M 135,216 Q 490,48 845,216 Z" fill="#123d66" stroke="#38bdf8" stroke-width="2.2"/>
+  <rect x="85" y="216" width="810" height="28" fill="#1e293b"/>
+  <text x="490" y="234" text-anchor="middle" font-family="monospace" font-size="12" fill="#cbd5e1">Common CMOS Pixel Reset Bus V_pad ≈ 0.90 V (6,400 pads equipotential within &lt; 2 mV; Σ I_px ≈ 0)</text>
+
+  <!-- Rim & Core pads -->
+  <rect x="145" y="207" width="115" height="9" fill="#ef4444"/>
+  <rect x="720" y="207" width="115" height="9" fill="#ef4444"/>
+  <rect x="305" y="207" width="370" height="9" fill="#3b82f6"/>
+
+  <!-- Rim O2 / CO2 short diffusion path -->
+  <line x1="195" y1="158" x2="195" y2="203" stroke="#f87171" stroke-width="2.5"/>
+  <text x="195" y="132" text-anchor="middle" font-family="sans-serif" font-size="12.5" font-weight="700" fill="#fca5a5">Thin Wedge (h ~ 15–40 µm)</text>
+  <text x="195" y="149" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#fecaca">Fast O₂ &amp; CO₂ transport</text>
+
+  <line x1="785" y1="158" x2="785" y2="203" stroke="#f87171" stroke-width="2.5"/>
+  <text x="785" y="132" text-anchor="middle" font-family="sans-serif" font-size="12.5" font-weight="700" fill="#fca5a5">Cathodic Rim (+3..+10 pA/px)</text>
+  <text x="785" y="149" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#fecaca">J_rim ≈ +0.25..+0.8 µA/cm²</text>
+
+  <!-- Center long path -->
+  <line x1="490" y1="132" x2="490" y2="203" stroke="#60a5fa" stroke-width="2.5" stroke-dasharray="5,4"/>
+  <text x="490" y="102" text-anchor="middle" font-family="sans-serif" font-size="12.5" font-weight="700" fill="#93c5fd">Apex Dome (h_0 ~ 650 µm → thins to &lt; 80 µm late)</text>
+  <text x="490" y="120" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#bfdbfe">Anodic Core (-6..-18 pA/px; J_core ≈ -0.5..-1.4 µA/cm²)</text>
+
+  <!-- Internal ionic current arrows -->
+  <path d="M 420,192 Q 310,174 235,196" fill="none" stroke="#facc15" stroke-width="2" stroke-dasharray="4,3"/>
+  <path d="M 560,192 Q 670,174 745,196" fill="none" stroke="#facc15" stroke-width="2" stroke-dasharray="4,3"/>
+  <text x="490" y="182" text-anchor="middle" font-family="monospace" font-size="11.5" fill="#fde047">Ionic return current through bulk solution (R_sol ∝ 1 / κ h)</text>
+
+  <!-- Candidate mechanisms comparison footer -->
+  <text x="490" y="270" text-anchor="middle" font-family="sans-serif" font-size="12.5" fill="#e2e8f0">Baseline hypothesis: Differential-aeration ORR at rim θ-Al₂Cu sites + core Al anodization/dissolution.</text>
+  <text x="490" y="292" text-anchor="middle" font-family="sans-serif" font-size="12.5" fill="#fca5a5">Competing hypotheses: Radial CO₂/pH amphoteric Al₂O₃ dissolution, AlOOH hydration, or leached perimeter-epoxy ions.</text>
+</svg>
+
+        </div>
+
+        <div class="three-col" style="margin-top:18px;">
+          <div class="callout ok" style="margin:0;">
+            <h3>3.1 Cleanly Ruled Out (No Tuning)</h3>
+            <ul>
+              <li>
+                <strong>Laminar Deegan evaporative streaming current is &gt;10⁴× too small:</strong> Outward capillary flow feeding pinned rim
+                evaporation (<code>v_r ~ 1–5 µm/s</code>) shears the diffuse EDL, but because fluid velocity vanishes at the no-slip wall across
+                <code>λ_D ~ 30 nm &lt;&lt; h</code>, the exact circumference-integrated streaming current is only <strong>~0.04 pA total</strong>
+                (vs. ~<code>3,000–6,000 pA</code> total rim current measured in <code>Water12</code>).
+              </li>
+              <li>
+                <strong>Uniform elastic WKB tunneling across intact 3 nm Al₂O₃ is negligible:</strong> Direct electron tunneling across a
+                defect-free 3 nm wide-bandgap oxide yields <code>T_WKB ~ 10⁻¹³</code> (<code>&lt; 10⁻⁴ pA/px</code>). Any Faradaic DC path requires
+                intermetallic inclusions, oxide defects/pores, or field-assisted ion migration across hydrated oxide.
+              </li>
+              <li>
+                <strong>Optical/thermal/mechanical readout artifacts:</strong> Ruled out directly by the nonpolar <code>WD40_Mixed15</code> control
+                and by the <code>73×</code> wet noise uncorrelated across neighboring pixels (PC1 captures <code>&lt; 0.4%</code> of wet variance).
+              </li>
+            </ul>
+          </div>
+
+          <div class="callout warn" style="margin:0;">
+            <h3>3.2 Baseline Model &amp; “Fudge Factors”</h3>
+            <ul>
+              <li>
+                <strong>EDL capacitive / potentiometric coupling (good zero-order model):</strong> Accounts naturally for the <code>73×</code>
+                <code>σ_fast</code> wet-footprint map (<code>C_int ≈ 20 pF/pad</code> connected to pixel input) and fast contact-line displacement
+                currents <code>I = Δψ · dC_int/dt + C_int · dΔψ/dt</code>.
+              </li>
+              <li>
+                <strong>Assumed Evans differential-aeration cell for <code>Water12</code>:</strong> In 2D PNP, pairing O₂ reduction
+                (<code>O₂ + 2H₂O + 4e⁻ → 4OH⁻</code>) at the thin oxygenated rim with slow Al anodization/dissolution in the thicker hypoxic core
+                reproduces the radial sign, zero net current, and late-stage thinning amplification (as dome height <code>h</code> drops, rim O₂
+                flux rises faster than lateral sheet resistance until ultra-thin ohmic choking).
+              </li>
+              <li>
+                <strong>Explicit uncalibrated parameters (“fudge factors”):</strong> We did <em>not</em> measure surface intermetallic density,
+                local pH, or dissolved ion concentration. Matching the ~<code>3–15 pA/px</code> amplitude required tuning:
+                (i) effective cathodic active-site fraction <code>f_θ ≈ 0.85%</code> (assigned to <code>θ-Al₂Cu</code>),
+                (ii) effective anodic oxide transfer rate <code>k_an</code>, and
+                (iii) <code>~4.5×</code> evaporative background-electrolyte concentration during thinning.
+              </li>
+            </ul>
+          </div>
+
+          <div class="callout doubt" style="margin:0;">
+            <h3>3.3 Where the Baseline Feels Incomplete</h3>
+            <ul>
+              <li>
+                <strong>Why does <code>Water12</code> polarize within seconds?</strong> Classical O₂ depletion across a <code>650 µm</code>
+                stagnant dome takes <code>τ_diff ~ h² / (2 D_O2) ≈ 100 s</code>, yet the rim–core polarity establishes almost immediately after
+                landing (could internal Marangoni convection or contact-angle wedge geometry set the asymmetry before bulk O₂ depletion?).
+              </li>
+              <li>
+                <strong>Why are neat acetone/IPA interior vortices so strong?</strong> Away from the outer contact line, the pad is already 100%
+                wetted (<code>dC_ox/dt = 0</code>), yet internal convective plumes generate <code>±20–32 pA/px</code>! Modulation of diffuse
+                <code>C_EDL</code> alone requires substantial local swings in ionic strength or surface potential <code>ψ_0(r,t)</code>.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="doubts-chemistry">
+      <h2>4. Doubts, Confounders &amp; Alternative Chemical Hypotheses (For Chemistry Review)</h2>
+      <div class="card">
+        <p>
+          We want to avoid premature lock-in to a single corrosion or EDL cartoon. Below are the specific chemical confounders and competing
+          interfacial mechanisms we suspect could be operating instead of—or coupled with—our baseline model:
+        </p>
+
+        <div class="two-col">
+          <div>
+            <h3>4.1 Experimental Confounder: Sequential Solvent / Epoxy Leaching</h3>
+            <p>
+              <strong>Crucial provenance caveat:</strong> On Chip #5, <code>Water12</code> is currently an <strong>N = 1</strong> full-evaporation
+              water run acquired <strong>73 s after <code>Acetone11b</code></strong> in a continuous session (<code>IPA4..6 → Acetone8..11b → Water12</code>).
+              In several preceding acetone drops, the low-surface-tension solvent spread beyond the <code>4 × 4 mm</code> array and contacted the
+              <strong>cured epoxy wirebond encapsulant</strong>.
+            </p>
+            <ul>
+              <li>Could acetone have extracted trace <strong>amine curatives, chloride/halide ions (epichlorohydrin residuals), phenolic oligomers, or organic acids</strong> and redeposited a sub-monolayer film across the array?</li>
+              <li>Even <code>10–100 µM</code> of leached ionic/redox-active species or residual Cl⁻ would dramatically raise bulk droplet conductivity <code>κ</code> (relaxing ohmic sheet-resistance limits in our PNP model) and depassivate native <code>Al₂O₃</code>!</li>
+            </ul>
+
+            <h3>4.2 Alternative Aqueous Rim–Core Chemistries</h3>
+            <ul>
+              <li>
+                <strong>Atmospheric CO₂ invasion &amp; radial ΔpH on amphoteric Al₂O₃/AlOOH:</strong> Unbuffered water absorbing ambient CO₂
+                (<code>CO₂ + H₂O ⇌ H⁺ + HCO₃⁻</code>) equilibrates fastest in the high-surface-to-volume rim wedge. Native hydrated alumina
+                (<code>IEP ≈ pH 8–9</code>) exhibits near-Nernstian surface potential shifts (<code>∂ψ_0/∂pH ≈ −45 to −59 mV/pH</code>) and
+                amphoteric dissolution (<code>Al³⁺</code> in acid, <code>Al(OH)₄⁻</code> in mild base). Can a sustained radial <code>ΔpH</code>
+                drive differential <strong>Cabrera–Mott high-field ion migration</strong> (<code>Al³⁺ / OH⁻ / O²⁻</code> hopping across 3 nm oxide)
+                even without O₂ reduction on <code>θ-Al₂Cu</code>?
+              </li>
+              <li>
+                <strong>Hydration of air-formed Al₂O₃ to pseudoboehmite (AlOOH):</strong> Freshly wetted amorphous <code>Al₂O₃</code> slowly
+                hydrates in room-temperature water, changing oxide thickness, fixed charge, and proton conductivity over <code>10²–10³ s</code>.
+              </li>
+              <li>
+                <strong>Air–water–solid triple-line microdroplet redox:</strong> Spontaneous generation of <code>H₂O₂ / OH•</code> or strong
+                electric fields at aqueous microdroplet contact lines has been widely debated in recent physical chemistry literature—could
+                triple-line radical chemistry contribute at the pinned rim, or is standard differential aeration / ΔpH far larger?
+              </li>
+              <li>
+                <strong>Evaporative ΔT(r) thermogalvanic / Soret potential:</strong> Rim/apex evaporative cooling (<code>ΔT ~ 1–2 K</code>) shifts
+                both interfacial <code>∂E_OCP/∂T</code> (~<code>1 mV/K</code>) and proton Soret thermodiffusion.
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h3>4.3 Neat Volatile Organics (Acetone &amp; 2-Propanol): Pure EDL or Surface Chemistry?</h3>
+            <p>
+              In <code>Acetone8</code>, <code>IPA5</code>, and <code>test13</code>, vigorous convective cells and mixing fronts generate
+              <code>±20–80 pA/px</code>:
+            </p>
+            <ul>
+              <li>
+                <strong>Hygroscopic atmospheric H₂O condensation:</strong> Rapid evaporation cools acetone and 2-propanol well below ambient
+                temperature, condensing trace ambient humidity selectively along cold rims and surface-tension plumes. Does advective mixing of
+                <strong>water-enriched vs. dry organic filaments</strong> modulate local permittivity <code>ε_r(r,t)</code>, ion dissociation, and
+                hydroxylated alumina surface potential <code>ψ_0(r,t)</code>?
+              </li>
+              <li>
+                <strong>Lewis-acid / Brønsted catalysis on native Al₂O₃:</strong> Coordinatively unsaturated <code>Al³⁺</code> and surface
+                <code>Al–OH</code> sites on native alumina catalyze <strong>acetone keto–enol tautomerization / aldol condensation</strong> and
+                <strong>isopropoxide surface alkoxide formation</strong>. Could convective renewal of reactants/products modulate surface dipole
+                potential or proton transfer?
+              </li>
+              <li>
+                <strong>Thick diffuse layer shear in low-ionic-strength organics:</strong> In neat organics with trace <code>10⁻⁸–10⁻⁷ M</code>
+                ions, <code>λ_D</code> expands to <code>0.3–2 µm</code>, making convective distortion of the diffuse ion cloud orders of magnitude
+                more effective than in aqueous electrolyte.
+              </li>
+            </ul>
+
+            <h3>4.4 Post-Dry NaCl Crystallite Activity (<code>WD40_Salt18</code>, 24 Pixels)</h3>
+            <ul>
+              <li>
+                <strong>Occluded sub-crystal micro-brine &amp; Cl⁻ depassivation:</strong> Even under an overlying WD-40 film, water trapped at
+                crystal–oxide steps (or deliquescence above crystal defects) can form a saturated <code>NaCl</code> brine pocket where aggressive
+                <code>Cl⁻</code> forms soluble oxychloride complexes (<code>Al(OH)_nCl_{3−n}</code>), driving metastable micro-pitting across the
+                3 nm <code>Al₂O₃</code> exclusively beneath the crystallite.
+              </li>
+              <li>
+                <strong>Alternative:</strong> Slowly relaxing ionic space charge / electret-like polarization trapped in moist salt–oxide–oil
+                triple junctions without ongoing metal oxidation?
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="controls">
+      <h2>5. Proposed Discriminating Bench Controls &amp; Questions for Collaborator Input</h2>
+      <div class="card">
+        <p>
+          Because the sensor readout is already operational at 50 Hz, we can execute clean chemical controls rapidly. Below is our tentative
+          experimental matrix—we would greatly value your critique on prioritization, missing chemical controls, and electrolyte choices:
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Hypothesis Under Test</th>
+                <th>Bench Experiment on Bare Al/Al₂O₃ Array</th>
+                <th>Predicted Signature &amp; Discriminating Power</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Epoxy leaching / prior-solvent artifact</strong> (Sec. 4.1)</td>
+                <td>18.2 MΩ·cm ultrapure H₂O on a <strong>virgin, solvent-naive die</strong> with an inert PTFE/PDMS confinement ring isolating wirebond epoxy.</td>
+                <td>Directly tests whether the 10-min radial dipole and 2.7× late surge are intrinsic to air-equilibrated H₂O on Al–0.5%Cu/Al₂O₃ or require leached contaminants.</td>
+              </tr>
+              <tr>
+                <td><strong>O₂ differential aeration vs. CO₂ / ΔpH</strong> (Sec. 3.2 vs 4.2)</td>
+                <td>Controlled-atmosphere chamber comparing: (a) <strong>ultrapure Ar / N₂</strong>, (b) <strong>CO₂-free O₂/N₂</strong>, and (c) <strong>Ar + 400 ppm CO₂</strong>; plus 1–10 mM pH-buffered drops (phosphate/borate, pH 5–9).</td>
+                <td>If O₂ reduction drives the rim, Ar purge collapses the steady dipole; if CO₂-driven ΔpH dominates, CO₂-free air or pH buffering suppresses it even in 21% O₂.</td>
+              </tr>
+              <tr>
+                <td><strong>θ-Al₂Cu intermetallic catalysis</strong> (Sec. 3.2)</td>
+                <td>Thin post-processed ALD <code>Al₂O₃</code> / <code>HfO₂</code> (5–10 nm pinhole-free) or sputtered pure <code>99.999% Al</code> / inert <code>Au</code> / <code>Pt</code> top-metal test pads.</td>
+                <td>Separates blocking capacitive EDL signals (preserved through 8 nm ALD dielectric) from Faradaic electron/ion transfer (extinguished by pinhole-free ALD).</td>
+              </tr>
+              <tr>
+                <td><strong>Capacitive EDL vs. Faradaic DC</strong> (Sec. 1.3)</td>
+                <td>Sweep frame reset rate <code>f_frame ∈ {10, 25, 50, 100 Hz}</code> and integration window <code>Δt_CDS ∈ {45, 90, 180 µs}</code> on identical drops.</td>
+                <td>True steady Faradaic current yields <code>ΔQ ∝ Δt_CDS</code> independent of <code>f_frame</code>; reset-coupled capacitive relaxation scales with <code>f_frame</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>Ambient H₂O uptake in neat organics</strong> (Sec. 4.3)</td>
+                <td>Molecular-sieve dried acetone / 2-propanol dispensed inside a <strong>dry N₂ glovebag (&lt;1% RH)</strong> vs. 50% RH air, plus deliberate 0.1–2% H₂O spikes.</td>
+                <td>Tests whether internal solvent vortex currents require trace condensed water / proton equilibria or arise in strictly anhydrous aprotic solvent.</td>
+              </tr>
+              <tr>
+                <td><strong>Cl⁻ pitting specificity under salt residue</strong> (Sec. 4.4)</td>
+                <td>Compare evaporated <code>NaCl</code> vs. non-pitting oxyanions (<code>Na₂SO₄</code>, <code>NaNO₃</code>, <code>NaClO₄</code>) at matched ionic strength, plus RH sweep.</td>
+                <td>Distinguishes halide-specific oxide breakdown from generic hygroscopic salt-film capacitance.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout" style="margin-bottom:0;">
+          <h3>Specific Questions Where We Would Welcome Your Advice</h3>
+          <ol style="margin-bottom:0;">
+            <li>Looking at the <code>440 µC/cm²</code> integrated unidirectional charge in <code>Water12</code> (and zero post-dry noise anomaly), which aqueous cathodic/anodic couple on native-oxide <code>Al–0.5%Cu</code> strikes you as chemically most realistic near neutral pH?</li>
+            <li>In neat acetone and 2-propanol on hydroxylated <code>Al₂O₃</code>, what interfacial mechanisms can modulate surface potential <code>ψ_0</code> fast enough (<code>10–50 ms</code>) inside a fully wetted meniscus to produce <code>±25 pA/px</code> (<code>±2 µA/cm²</code>) convective ring patterns?</li>
+            <li>Which non-perturbing fluorescent indicators (e.g., ratiometric pH or dissolved-O₂ dyes compatible with our top-down optical microscope) or post-mortem surface analyses (XPS, ToF-SIMS, AFM on core vs. rim pads) would give the highest mechanistic leverage first?</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>SNR Lab · Technical Briefing for Interfacial &amp; Electrochemistry Collaboration (Chip #5 M17396)</span>
+      <span>Standalone HTML briefing · Video: <a href="https://youtu.be/gBFSnvxqSl4" target="_blank" rel="noopener noreferrer">youtu.be/gBFSnvxqSl4</a></span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var YT_ID = "gBFSnvxqSl4";
+      var ytWrap = document.getElementById("yt-wrap");
+      var ytFrame = document.getElementById("yt-player");
+      var localVid = document.getElementById("local-video");
+      var toggleBtn = document.getElementById("toggle-local-btn");
+      var usingLocal = false;
+      var ytReady = false;
+
+      window.addEventListener("message", function (ev) {
+        if (typeof ev.origin === "string" && ev.origin.indexOf("youtube.com") !== -1) {
+          ytReady = true;
+        }
+      });
+
+      if (window.location.protocol === "file:" && toggleBtn && localVid && ytWrap) {
+        toggleBtn.style.display = "inline-block";
+        toggleBtn.addEventListener("click", function () {
+          usingLocal = !usingLocal;
+          if (usingLocal) {
+            if (!localVid.getAttribute("src")) {
+              localVid.setAttribute("src", localVid.getAttribute("data-local-src") || "");
+            }
+            ytWrap.style.display = "none";
+            localVid.style.display = "block";
+            toggleBtn.textContent = "Switch back to YouTube embed";
+          } else {
+            localVid.pause();
+            localVid.style.display = "none";
+            ytWrap.style.display = "block";
+            toggleBtn.textContent = "Use local MP4 file instead";
+          }
+        });
+      }
+
+      var buttons = document.querySelectorAll(".seek-btn[data-seek]");
+      for (var i = 0; i < buttons.length; i++) {
+        buttons[i].addEventListener("click", function () {
+          var sec = Math.max(0, Math.floor(parseFloat(this.getAttribute("data-seek") || "0")));
+          if (usingLocal && localVid) {
+            localVid.currentTime = sec;
+            var p = localVid.play();
+            if (p && typeof p.catch === "function") { p.catch(function () {}); }
+            return;
+          }
+          if (!ytFrame) return;
+          if (ytReady && ytFrame.contentWindow) {
+            ytFrame.contentWindow.postMessage(
+              JSON.stringify({ event: "command", func: "seekTo", args: [sec, true] }),
+              "*"
+            );
+            ytFrame.contentWindow.postMessage(
+              JSON.stringify({ event: "command", func: "playVideo", args: [] }),
+              "*"
+            );
+          } else {
+            ytFrame.src =
+              "https://www.youtube.com/embed/" +
+              YT_ID +
+              "?rel=0&modestbranding=1&enablejsapi=1&autoplay=1&start=" +
+              sec;
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
