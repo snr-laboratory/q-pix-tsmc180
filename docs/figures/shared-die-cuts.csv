@@ -1,0 +1,7 @@
+order,axis,center_um,from_um,to_um,spans_qpix,edge_to_guard_um,pad_opening_gap_um
+1,Y,2783.5,0,5000,True,46.1,21.0
+2,Y,4201.5,0,5000,True,46.1,21.0
+3,X,816.0,2783.5,4201.5,False,46.1,
+4,X,4184.0,2783.5,4201.5,False,46.1,
+5,X,2500.0,2783.5,4201.5,False,46.1,
+6,Y,3492.5,816.0,4184.0,False,46.1,

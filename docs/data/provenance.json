@@ -2,7 +2,7 @@
   "report": {
     "title": "Q-Pix in TSMC180: charge, timing and heat",
     "date": "2026-10-16",
-    "built_utc": "2026-10-25T01:04:35.646232+00:00",
+    "built_utc": "2026-10-29T00:32:43.905007+00:00",
     "branch": "qpix_tsmc180",
     "head": "c247a6fd8b533eecccb2705155120001c1bb7a33",
     "source_state": "working-tree design and experiment sources; exact hashes in provenance",
@@ -10,8 +10,8 @@
     "selected_input_f": 3e-12
   },
   "libraries": {
-    "plotly": "https://cdn.plot.ly/plotly-4.1.1.min.js",
-    "mathjax": "https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"
+    "plotly": "https://cdn.jsdelivr.net/npm/plotly.js-dist-min@latest/plotly.min.js",
+    "mathjax": "https://cdn.jsdelivr.net/npm/mathjax@latest/tex-svg.js"
   },
   "report_sources": [
     {
@@ -24,7 +24,7 @@
     },
     {
       "path": "build_report.py",
-      "sha256": "2251018871908458ed8c380954571a3805a66244cf48e9a433525a134b1cd8cf"
+      "sha256": "e7f0b6aa585564f77c95f7eec02d44985d5733c2f600b2439890cb0a96708559"
     },
     {
       "path": "latest.py",
@@ -88,11 +88,11 @@
     },
     {
       "path": "report.toml",
-      "sha256": "1ca6b5905c3a604565e9eda373bcc93a37cb17de6387daa1757cdaf1560230a0"
+      "sha256": "78a128befb52ad85a96b95b06e5aff67de1ee8b433658eb698b5a6cfb324e1ca"
     },
     {
       "path": "src/index.html",
-      "sha256": "8996d36cb34894966ab6f2fa81de9e198079c55d7c28b32393d52dfc5c09cac5"
+      "sha256": "07558a937aacc13a6c487658a4f33a6469cfb73af0e1e0969d916d94802e4ad2"
     },
     {
       "path": "src/report.css",
@@ -104,7 +104,7 @@
     },
     {
       "path": "src/csa-v4.html",
-      "sha256": "58256d30b9bdca2cb656e33815d2abd1ac3f61b3fcb312826f466ffdbcf69532"
+      "sha256": "56f51744f5c188bd5b9813e81646e8a8753e72abaacf47c793b6d58ba9c75076"
     },
     {
       "path": "src/csa-v4.js",
@@ -188,35 +188,43 @@
     },
     {
       "path": "src/channel-event.js",
-      "sha256": "3c4ffb6df2ef0f6003ff1549ccb12ff22378c3d18a675cdbf6459663d6fae9fc"
+      "sha256": "3610cfb5d0fc054e70a6304977c6bfa02a83c5585c4a2269356eafd79c1de6c7"
     },
     {
       "path": "mim_v1.py",
-      "sha256": "67e2296396b379f16b5389a8f5d9a347f9d88c91cf3d5444f0aacf8bc728a057"
+      "sha256": "4fca55ff558e9bd90f923184c4bbc220d43496a93521d455451b2c00ec20b628"
     },
     {
       "path": "mim_v1.toml",
-      "sha256": "7e4cc1c6f2dfb8ec39f9b6cb83930496b79e1efddda3eafdb44a9d4847818e85"
+      "sha256": "9172bd30b70e198953b98575b489256e673e9693774b72adfb2c383cbcd42dd3"
+    },
+    {
+      "path": "mim_event.py",
+      "sha256": "0b6ffb3186dbcad374f31ee9a5bdf72d78a91c3c8a3da7cf7c118078f66cf73f"
+    },
+    {
+      "path": "mim_noise.py",
+      "sha256": "e32419489074d1d1c04ad2c7a1a9284559f80a7821f82100d3b6cf0a249764b9"
     },
     {
       "path": "src/mim-v1.html",
-      "sha256": "bd7b20060d087907761e1aef988d2bef827a552323c19d498c79f69790e2ec58"
+      "sha256": "ee518a25b4e58b26ddd087186854feede8c0733f29792c3129a8d3da9be3ee70"
     },
     {
       "path": "src/mim-v1.js",
-      "sha256": "1a23f4f0af2fd6b2cc489493782a02b7048377a10e99b813182d0bd19ca0c3d5"
+      "sha256": "1083d6706f586207df92d131d75826c610ab059895f033cf6abf619655555e33"
     },
     {
       "path": "prototype.py",
-      "sha256": "d35ba9ca3f92233a97fe2c649d07991aa4349fc1940f09ce8e70d03f4275dedb"
+      "sha256": "b8b071088c0070b21b5d64c1d16513f58bc63224365419674bd7dcd96a960449"
     },
     {
       "path": "src/research.html",
-      "sha256": "d0224a2349f8c9d160dc3b60759e6595978ec1aff75ba32cebb14d24c9d51f0c"
+      "sha256": "fe60985b1279ce88992eccc7e20b33c091e16baf9e9e92ac08921a66b0d631be"
     },
     {
       "path": "src/prototype.js",
-      "sha256": "f656b10279a3de316d0df9ec9aed97faef56601445d409d698d66c9c17607ceb"
+      "sha256": "3d9b0393681c07fc4c5421ba6c60449f197044395bcf11558f07e054fe61e1c0"
     },
     {
       "path": "src/prototype.css",

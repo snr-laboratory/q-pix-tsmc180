@@ -16,7 +16,7 @@ document.addEventListener('DOMContentLoaded', async()=>{
  document.getElementById('status').textContent=`Accepted bounded shared-support candidate: 40 source/PEX DC/AC cases, four bank power-up cases and four initialized physical receiver groups. Minimum modeled loop margin ${fmt(minimumPM,2)}°. `;
  document.getElementById('physical').textContent=`Flat ${c.dimensions_um.join(' × ')} µm; ${c.mos_units} MOS units, ${c.mom_units} MOM units, ${c.resistor_units} resistor units and ${c.via_cuts.toLocaleString()} via cuts. Complete mask/port proof, zero cell-local DRC findings, strict LVS, completed PEX and independently verified formal views.`;
  document.getElementById('limits').textContent=c.limitations;
- document.getElementById('provenance').textContent=JSON.stringify({candidate:c,provenance:d.provenance},null,2);
+ document.getElementById('provenance').textContent=JSON.stringify({candidate:c},null,2);
 
  const loopSelect=document.getElementById('loop-case');
  const loopRows=c.opac.filter(r=>r.analysis==='loop'&&r.kind==='pex');

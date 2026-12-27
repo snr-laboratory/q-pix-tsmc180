@@ -1,0 +1,651 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1700 1750" role="img" aria-labelledby="title desc">
+<title id="title">Q-Pix · 208 pads · original · four-sided die pin plan</title>
+<desc id="desc">Top view, S1–54, E55–104, N105–158, W159–208, counterclockwise numbering starting at the southwest south edge. Main sensor inputs, supplies, references, links, slow configuration and test access.</desc>
+<rect width="1700" height="1750" fill="white"/>
+<style>text{font-family:system-ui,sans-serif;fill:#172c3b}.pin{font-size:12px}.note{font-size:17px}</style>
+<text x="100" y="65" font-size="30">Q-Pix · 5 × 5 mm · four-sided wire-bond pin plan</text>
+<text x="100" y="100" class="note">TOP VIEW · 208 pads · original · 85 µm minimum pitch · die-pad identifiers</text>
+<rect x="420" y="400" width="860" height="860" fill="#f4f7f7" stroke="#526674" stroke-width="2"/>
+<g><title>Pad 1: AVDD — Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.</title>
+<rect x="447.09" y="1238.6" width="9.116" height="16.3813" fill="#b17c31" stroke="white" stroke-width=".6"/>
+<text x="451.648" y="1285" class="pin" text-anchor="start" transform="rotate(90 451.648 1285)">001  AVDD</text></g>
+<g><title>Pad 2: AVSS — Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.</title>
+<rect x="462.054" y="1238.6" width="9.116" height="16.3813" fill="#b17c31" stroke="white" stroke-width=".6"/>
+<text x="466.612" y="1285" class="pin" text-anchor="start" transform="rotate(90 466.612 1285)">002  AVSS</text></g>
+<g><title>Pad 3: ESD_VSS — Common digital and ESD VSS conductor in the extracted frame.</title>
+<rect x="477.19" y="1238.6" width="9.116" height="16.3813" fill="#b17c31" stroke="white" stroke-width=".6"/>
+<text x="481.748" y="1285" class="pin" text-anchor="start" transform="rotate(90 481.748 1285)">003  ESD_VSS</text></g>
+<g><title>Pad 4: INJ_CAL — External voltage step through the dedicated witness MOM. Park quiet during physics.</title>
+<rect x="492.154" y="1238.6" width="9.116" height="16.3813" fill="#bd6a35" stroke="white" stroke-width=".6"/>
+<text x="496.712" y="1285" class="pin" text-anchor="start" transform="rotate(90 496.712 1285)">004  INJ_CAL</text></g>
+<g><title>Pad 5: AVSS — Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.</title>
+<rect x="507.29" y="1238.6" width="9.116" height="16.3813" fill="#b17c31" stroke="white" stroke-width=".6"/>
+<text x="511.848" y="1285" class="pin" text-anchor="start" transform="rotate(90 511.848 1285)">005  AVSS</text></g>
+<g><title>Pad 6: AVDD — Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.</title>
+<rect x="522.254" y="1238.6" width="9.116" height="16.3813" fill="#b17c31" stroke="white" stroke-width=".6"/>
+<text x="526.812" y="1285" class="pin" text-anchor="start" transform="rotate(90 526.812 1285)">006  AVDD</text></g>
+<g><title>Pad 7: DVSS — Common digital and ESD VSS conductor in the extracted frame.</title>
+<rect x="536.874" y="1238.6" width="9.116" height="16.3813" fill="#b17c31" stroke="white" stroke-width=".6"/>
+<text x="541.432" y="1285" class="pin" text-anchor="start" transform="rotate(90 541.432 1285)">007  DVSS</text></g>
+<g><title>Pad 8: DVDD — Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.</title>
+<rect x="552.01" y="1238.6" width="9.116" height="16.3813" fill="#b17c31" stroke="white" stroke-width=".6"/>
+<text x="556.568" y="1285" class="pin" text-anchor="start" transform="rotate(90 556.568 1285)">008  DVDD</text></g>
+<g><title>Pad 9: MCLK — Master clock from gas. 50 MHz guarded or 40 MHz comparison.</title>
+<rect x="566.974" y="1238.6" width="9.116" height="16.3813" fill="#346eae" stroke="white" stroke-width=".6"/>
+<text x="571.532" y="1285" class="pin" text-anchor="start" transform="rotate(90 571.532 1285)">009  MCLK</text></g>
+<g><title>Pad 10: SYNC_IN — Tagged epoch/synchronization request; no silent counter retiming during a live record.</title>
+<rect x="582.11" y="1238.6" width="9.116" height="16.3813" fill="#8761ad" stroke="white" stroke-width=".6"/>
+<text x="586.668" y="1285" class="pin" text-anchor="start" transform="rotate(90 586.668 1285)">010  SYNC_IN</text></g>
+<g><title>Pad 11: RESET_N — Asynchronous assertion, synchronized release in each clock domain; inhibits acquisition, never shorts Cf.</title>
+<rect x="597.074" y="1238.6" width="9.116" height="16.3813" fill="#8761ad" stroke="white" stroke-width=".6"/>
+<text x="601.632" y="1285" class="pin" text-anchor="start" transform="rotate(90 601.632 1285)">011  RESET_N</text></g>
+<g><title>Pad 12: RUN_EN — Hardware acquisition permit, default low; AND with valid active ACQ_ARM and settled-reference state.</title>
+<rect x="612.21" y="1238.6" width="9.116" height="16.3813" fill="#8761ad" stroke="white" stroke-width=".6"/>
+<text x="616.768" y="1285" class="pin" text-anchor="start" transform="rotate(90 616.768 1285)">012  RUN_EN</text></g>
+<g><title>Pad 13: DVSS — Common digital and ESD VSS conductor in the extracted frame.</title>
+<rect x="627.174" y="1238.6" width="9.116" height="16.3813" fill="#b17c31" stroke="white" stroke-width=".6"/>
+<text x="631.732" y="1285" class="pin" text-anchor="start" transform="rotate(90 631.732 1285)">013  DVSS</text></g>
+<g><title>Pad 14: VDDIO_POC — Bonded I/O power and the single POC source for the S domain.</title>
+<rect x="642.31" y="1238.6" width="9.116" height="16.3813" fill="#b17c31" stroke="white" stroke-width=".6"/>
+<text x="646.868" y="1285" class="pin" text-anchor="start" transform="rotate(90 646.868 1285)">014  VDDIO_POC</text></g>
+<g><title>Pad 15: VSSIO — Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.</title>
+<rect x="657.274" y="1238.6" width="9.116" height="16.3813" fill="#b17c31" stroke="white" stroke-width=".6"/>
+<text x="661.832" y="1285" class="pin" text-anchor="start" transform="rotate(90 661.832 1285)">015  VSSIO</text></g>
+<g><title>Pad 16: D00 — Slots 1 to 4 carry AIN 32, 36, 40, 44. Hold through slot 0.</title>
+<rect x="672.41" y="1238.6" width="9.116" height="16.3813" fill="#346eae" stroke="white" stroke-width=".6"/>
+<text x="676.968" y="1285" class="pin" text-anchor="start" transform="rotate(90 676.968 1285)">016  D00</text></g>
+<g><title>Pad 17: D01 — Slots 1 to 4 carry AIN 33, 37, 41, 45. Hold through slot 0.</title>
+<rect x="687.374" y="1238.6" width="9.116" height="16.3813" fill="#346eae" stroke="white" stroke-width=".6"/>
+<text x="691.932" y="1285" class="pin" text-anchor="start" transform="rotate(90 691.932 1285)">017  D01</text></g>
+<g><title>Pad 18: D02 — Slots 1 to 4 carry AIN 34, 38, 42, 46. Hold through slot 0.</title>
+<rect x="702.51" y="1238.6" width="9.116" height="16.3813" fill="#346eae" stroke="white" stroke-width=".6"/>
+<text x="707.068" y="1285" class="pin" text-anchor="start" transform="rotate(90 707.068 1285)">018  D02</text></g>
+<g><title>Pad 19: D03 — Slots 1 to 4 carry AIN 35, 39, 43, 47. Hold through slot 0.</title>
+<rect x="717.474" y="1238.6" width="9.116" height="16.3813" fill="#346eae" stroke="white" stroke-width=".6"/>
+<text x="722.032" y="1285" class="pin" text-anchor="start" transform="rotate(90 722.032 1285)">019  D03</text></g>
+<g><title>Pad 20: K0 — Parity over D00 to D03 with heartbeat in first valid slot.</title>
+<rect x="732.61" y="1238.6" width="9.116" height="16.3813" fill="#346eae" stroke="white" stroke-width=".6"/>
+<text x="737.168" y="1285" class="pin" text-anchor="start" transform="rotate(90 737.168 1285)">020  K0</text></g>
+<g><title>Pad 21: VDDIO — Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.</title>
+<rect x="747.574" y="1238.6" width="9.116" height="16.3813" fill="#b17c31" stroke="white" stroke-width=".6"/>
+<text x="752.132" y="1285" class="pin" text-anchor="start" transform="rotate(90 752.132 1285)">021  VDDIO</text></g>
+<g><title>Pad 22: D04 — Slots 1 to 4 carry AIN 48, 52, 56, 60. Hold through slot 0.</title>
+<rect x="762.71" y="1238.6" width="9.116" height="16.3813" fill="#346eae" stroke="white" stroke-width=".6"/>
+<text x="767.268" y="1285" class="pin" text-anchor="start" transform="rotate(90 767.268 1285)">022  D04</text></g>
+<g><title>Pad 23: D05 — Slots 1 to 4 carry AIN 49, 53, 57, 61. Hold through slot 0.</title>
+<rect x="777.674" y="1238.6" width="9.116" height="16.3813" fill="#346eae" stroke="white" stroke-width=".6"/>
+<text x="782.232" y="1285" class="pin" text-anchor="start" transform="rotate(90 782.232 1285)">023  D05</text></g>
+<g><title>Pad 24: D06 — Slots 1 to 4 carry AIN 50, 54, 58, 62. Hold through slot 0.</title>
+<rect x="792.81" y="1238.6" width="9.116" height="16.3813" fill="#346eae" stroke="white" stroke-width=".6"/>
+<text x="797.368" y="1285" class="pin" text-anchor="start" transform="rotate(90 797.368 1285)">024  D06</text></g>
+<g><title>Pad 25: D07 — Slots 1 to 4 carry AIN 51, 55, 59, 63. Hold through slot 0.</title>
+<rect x="807.774" y="1238.6" width="9.116" height="16.3813" fill="#346eae" stroke="white" stroke-width=".6"/>
+<text x="812.332" y="1285" class="pin" text-anchor="start" transform="rotate(90 812.332 1285)">025  D07</text></g>
+<g><title>Pad 26: K1 — Parity over D04 to D07 with heartbeat in first valid slot.</title>
+<rect x="822.91" y="1238.6" width="9.116" height="16.3813" fill="#346eae" stroke="white" stroke-width=".6"/>
+<text x="827.468" y="1285" class="pin" text-anchor="start" transform="rotate(90 827.468 1285)">026  K1</text></g>
+<g><title>Pad 27: VSSIO — Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.</title>
+<rect x="837.874" y="1238.6" width="9.116" height="16.3813" fill="#b17c31" stroke="white" stroke-width=".6"/>
+<text x="842.432" y="1285" class="pin" text-anchor="start" transform="rotate(90 842.432 1285)">027  VSSIO</text></g>
+<g><title>Pad 28: D08 — Slots 1 to 4 carry AIN 16, 20, 24, 28. Hold through slot 0.</title>
+<rect x="853.01" y="1238.6" width="9.116" height="16.3813" fill="#346eae" stroke="white" stroke-width=".6"/>
+<text x="857.568" y="1285" class="pin" text-anchor="start" transform="rotate(90 857.568 1285)">028  D08</text></g>
+<g><title>Pad 29: D09 — Slots 1 to 4 carry AIN 17, 21, 25, 29. Hold through slot 0.</title>
+<rect x="867.974" y="1238.6" width="9.116" height="16.3813" fill="#346eae" stroke="white" stroke-width=".6"/>
+<text x="872.532" y="1285" class="pin" text-anchor="start" transform="rotate(90 872.532 1285)">029  D09</text></g>
+<g><title>Pad 30: D10 — Slots 1 to 4 carry AIN 18, 22, 26, 30. Hold through slot 0.</title>
+<rect x="883.11" y="1238.6" width="9.116" height="16.3813" fill="#346eae" stroke="white" stroke-width=".6"/>
+<text x="887.668" y="1285" class="pin" text-anchor="start" transform="rotate(90 887.668 1285)">030  D10</text></g>
+<g><title>Pad 31: D11 — Slots 1 to 4 carry AIN 19, 23, 27, 31. Hold through slot 0.</title>
+<rect x="898.074" y="1238.6" width="9.116" height="16.3813" fill="#346eae" stroke="white" stroke-width=".6"/>
+<text x="902.632" y="1285" class="pin" text-anchor="start" transform="rotate(90 902.632 1285)">031  D11</text></g>
+<g><title>Pad 32: K2 — Parity over D08 to D11 with heartbeat in first valid slot.</title>
+<rect x="913.21" y="1238.6" width="9.116" height="16.3813" fill="#346eae" stroke="white" stroke-width=".6"/>
+<text x="917.768" y="1285" class="pin" text-anchor="start" transform="rotate(90 917.768 1285)">032  K2</text></g>
+<g><title>Pad 33: VDDIO — Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.</title>
+<rect x="928.174" y="1238.6" width="9.116" height="16.3813" fill="#b17c31" stroke="white" stroke-width=".6"/>
+<text x="932.732" y="1285" class="pin" text-anchor="start" transform="rotate(90 932.732 1285)">033  VDDIO</text></g>
+<g><title>Pad 34: D12 — Slots 1 to 4 carry AIN 00, 04, 08, 12. Hold through slot 0.</title>
+<rect x="943.31" y="1238.6" width="9.116" height="16.3813" fill="#346eae" stroke="white" stroke-width=".6"/>
+<text x="947.868" y="1285" class="pin" text-anchor="start" transform="rotate(90 947.868 1285)">034  D12</text></g>
+<g><title>Pad 35: D13 — Slots 1 to 4 carry AIN 01, 05, 09, 13. Hold through slot 0.</title>
+<rect x="958.274" y="1238.6" width="9.116" height="16.3813" fill="#346eae" stroke="white" stroke-width=".6"/>
+<text x="962.832" y="1285" class="pin" text-anchor="start" transform="rotate(90 962.832 1285)">035  D13</text></g>
+<g><title>Pad 36: D14 — Slots 1 to 4 carry AIN 02, 06, 10, 14. Hold through slot 0.</title>
+<rect x="973.41" y="1238.6" width="9.116" height="16.3813" fill="#346eae" stroke="white" stroke-width=".6"/>
+<text x="977.968" y="1285" class="pin" text-anchor="start" transform="rotate(90 977.968 1285)">036  D14</text></g>
+<g><title>Pad 37: D15 — Slots 1 to 4 carry AIN 03, 07, 11, 15. Hold through slot 0.</title>
+<rect x="988.374" y="1238.6" width="9.116" height="16.3813" fill="#346eae" stroke="white" stroke-width=".6"/>
+<text x="992.932" y="1285" class="pin" text-anchor="start" transform="rotate(90 992.932 1285)">037  D15</text></g>
+<g><title>Pad 38: K3 — Parity over D12 to D15 with heartbeat in first valid slot.</title>
+<rect x="1003.51" y="1238.6" width="9.116" height="16.3813" fill="#346eae" stroke="white" stroke-width=".6"/>
+<text x="1008.07" y="1285" class="pin" text-anchor="start" transform="rotate(90 1008.07 1285)">038  K3</text></g>
+<g><title>Pad 39: VSSIO — Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.</title>
+<rect x="1018.47" y="1238.6" width="9.116" height="16.3813" fill="#b17c31" stroke="white" stroke-width=".6"/>
+<text x="1023.03" y="1285" class="pin" text-anchor="start" transform="rotate(90 1023.03 1285)">039  VSSIO</text></g>
+<g><title>Pad 40: DVDD — Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.</title>
+<rect x="1033.61" y="1238.6" width="9.116" height="16.3813" fill="#b17c31" stroke="white" stroke-width=".6"/>
+<text x="1038.17" y="1285" class="pin" text-anchor="start" transform="rotate(90 1038.17 1285)">040  DVDD</text></g>
+<g><title>Pad 41: CFG_SCLK — Intermittent configuration clock, idle low; 0.1..1 MHz design target.</title>
+<rect x="1048.57" y="1238.6" width="9.116" height="16.3813" fill="#8761ad" stroke="white" stroke-width=".6"/>
+<text x="1053.13" y="1285" class="pin" text-anchor="start" transform="rotate(90 1053.13 1285)">041  CFG_SCLK</text></g>
+<g><title>Pad 42: CFG_SDI — Sample on rising CFG_SCLK; MSB-first frame.</title>
+<rect x="1063.71" y="1238.6" width="9.116" height="16.3813" fill="#8761ad" stroke="white" stroke-width=".6"/>
+<text x="1068.27" y="1285" class="pin" text-anchor="start" transform="rotate(90 1068.27 1285)">042  CFG_SDI</text></g>
+<g><title>Pad 43: CFG_SDO — Readback changes on falling CFG_SCLK; high impedance when CFG_CS_N is high.</title>
+<rect x="1078.67" y="1238.6" width="9.116" height="16.3813" fill="#8761ad" stroke="white" stroke-width=".6"/>
+<text x="1083.23" y="1285" class="pin" text-anchor="start" transform="rotate(90 1083.23 1285)">043  CFG_SDO</text></g>
+<g><title>Pad 44: CFG_CS_N — Active-low frame select; default high.</title>
+<rect x="1093.81" y="1238.6" width="9.116" height="16.3813" fill="#8761ad" stroke="white" stroke-width=".6"/>
+<text x="1098.37" y="1285" class="pin" text-anchor="start" transform="rotate(90 1098.37 1285)">044  CFG_CS_N</text></g>
+<g><title>Pad 45: CFG_LOAD — Rising request applies a valid frozen shadow image only after the safe-commit handshake.</title>
+<rect x="1108.77" y="1238.6" width="9.116" height="16.3813" fill="#8761ad" stroke="white" stroke-width=".6"/>
+<text x="1113.33" y="1285" class="pin" text-anchor="start" transform="rotate(90 1113.33 1285)">045  CFG_LOAD</text></g>
+<g><title>Pad 46: CFG_ACK — Toggle on successful commit after restart holdoff.</title>
+<rect x="1123.91" y="1238.6" width="9.116" height="16.3813" fill="#8761ad" stroke="white" stroke-width=".6"/>
+<text x="1128.47" y="1285" class="pin" text-anchor="start" transform="rotate(90 1128.47 1285)">046  CFG_ACK</text></g>
+<g><title>Pad 47: ALERT_N — Active-low fault or invalid epoch. Use a dedicated status bit.</title>
+<rect x="1138.87" y="1238.6" width="9.116" height="16.3813" fill="#346eae" stroke="white" stroke-width=".6"/>
+<text x="1143.43" y="1285" class="pin" text-anchor="start" transform="rotate(90 1143.43 1285)">047  ALERT_N</text></g>
+<g><title>Pad 48: DVDD — Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.</title>
+<rect x="1154.01" y="1238.6" width="9.116" height="16.3813" fill="#b17c31" stroke="white" stroke-width=".6"/>
+<text x="1158.57" y="1285" class="pin" text-anchor="start" transform="rotate(90 1158.57 1285)">048  DVDD</text></g>
+<g><title>Pad 49: DVSS — Common digital and ESD VSS conductor in the extracted frame.</title>
+<rect x="1168.97" y="1238.6" width="9.116" height="16.3813" fill="#b17c31" stroke="white" stroke-width=".6"/>
+<text x="1173.53" y="1285" class="pin" text-anchor="start" transform="rotate(90 1173.53 1285)">049  DVSS</text></g>
+<g><title>Pad 50: AVDD — Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.</title>
+<rect x="1183.59" y="1238.6" width="9.116" height="16.3813" fill="#b17c31" stroke="white" stroke-width=".6"/>
+<text x="1188.15" y="1285" class="pin" text-anchor="start" transform="rotate(90 1188.15 1285)">050  AVDD</text></g>
+<g><title>Pad 51: AVSS — Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.</title>
+<rect x="1198.73" y="1238.6" width="9.116" height="16.3813" fill="#b17c31" stroke="white" stroke-width=".6"/>
+<text x="1203.29" y="1285" class="pin" text-anchor="start" transform="rotate(90 1203.29 1285)">051  AVSS</text></g>
+<g><title>Pad 52: ESD_VSS — Common digital and ESD VSS conductor in the extracted frame.</title>
+<rect x="1213.69" y="1238.6" width="9.116" height="16.3813" fill="#b17c31" stroke="white" stroke-width=".6"/>
+<text x="1218.25" y="1285" class="pin" text-anchor="start" transform="rotate(90 1218.25 1285)">052  ESD_VSS</text></g>
+<g><title>Pad 53: AVSS — Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.</title>
+<rect x="1228.83" y="1238.6" width="9.116" height="16.3813" fill="#b17c31" stroke="white" stroke-width=".6"/>
+<text x="1233.39" y="1285" class="pin" text-anchor="start" transform="rotate(90 1233.39 1285)">053  AVSS</text></g>
+<g><title>Pad 54: AVDD — Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.</title>
+<rect x="1243.79" y="1238.6" width="9.116" height="16.3813" fill="#b17c31" stroke="white" stroke-width=".6"/>
+<text x="1248.35" y="1285" class="pin" text-anchor="start" transform="rotate(90 1248.35 1285)">054  AVDD</text></g>
+<g><title>Pad 55: AVDD — Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.</title>
+<rect x="1258.6" y="1223.79" width="16.3813" height="9.116" fill="#b17c31" stroke="white" stroke-width=".6"/>
+<text x="1305" y="1232.35" class="pin" text-anchor="start" transform="rotate(0 1305 1232.35)">055  AVDD</text></g>
+<g><title>Pad 56: AVSS — Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.</title>
+<rect x="1258.6" y="1207.45" width="16.3813" height="9.116" fill="#b17c31" stroke="white" stroke-width=".6"/>
+<text x="1305" y="1216.01" class="pin" text-anchor="start" transform="rotate(0 1305 1216.01)">056  AVSS</text></g>
+<g><title>Pad 57: ESD_VSS — Common digital and ESD VSS conductor in the extracted frame.</title>
+<rect x="1258.6" y="1191.29" width="16.3813" height="9.116" fill="#b17c31" stroke="white" stroke-width=".6"/>
+<text x="1305" y="1199.84" class="pin" text-anchor="start" transform="rotate(0 1305 1199.84)">057  ESD_VSS</text></g>
+<g><title>Pad 58: AIN_00 — Detector current into the local CSA summing node.</title>
+<rect x="1258.6" y="1174.95" width="16.3813" height="9.116" fill="#258c77" stroke="white" stroke-width=".6"/>
+<text x="1305" y="1183.5" class="pin" text-anchor="start" transform="rotate(0 1305 1183.5)">058  AIN_00</text></g>
+<g><title>Pad 59: AIN_01 — Detector current into the local CSA summing node.</title>
+<rect x="1258.6" y="1158.78" width="16.3813" height="9.116" fill="#258c77" stroke="white" stroke-width=".6"/>
+<text x="1305" y="1167.34" class="pin" text-anchor="start" transform="rotate(0 1305 1167.34)">059  AIN_01</text></g>
+<g><title>Pad 60: AIN_02 — Detector current into the local CSA summing node.</title>
+<rect x="1258.6" y="1142.44" width="16.3813" height="9.116" fill="#258c77" stroke="white" stroke-width=".6"/>
+<text x="1305" y="1151" class="pin" text-anchor="start" transform="rotate(0 1305 1151)">060  AIN_02</text></g>
+<g><title>Pad 61: AIN_03 — Detector current into the local CSA summing node.</title>
+<rect x="1258.6" y="1126.27" width="16.3813" height="9.116" fill="#258c77" stroke="white" stroke-width=".6"/>
+<text x="1305" y="1134.83" class="pin" text-anchor="start" transform="rotate(0 1305 1134.83)">061  AIN_03</text></g>
+<g><title>Pad 62: AIN_04 — Detector current into the local CSA summing node.</title>
+<rect x="1258.6" y="1109.93" width="16.3813" height="9.116" fill="#258c77" stroke="white" stroke-width=".6"/>
+<text x="1305" y="1118.49" class="pin" text-anchor="start" transform="rotate(0 1305 1118.49)">062  AIN_04</text></g>
+<g><title>Pad 63: AIN_05 — Detector current into the local CSA summing node.</title>
+<rect x="1258.6" y="1093.76" width="16.3813" height="9.116" fill="#258c77" stroke="white" stroke-width=".6"/>
+<text x="1305" y="1102.32" class="pin" text-anchor="start" transform="rotate(0 1305 1102.32)">063  AIN_05</text></g>
+<g><title>Pad 64: AVDD — Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.</title>
+<rect x="1258.6" y="1077.42" width="16.3813" height="9.116" fill="#b17c31" stroke="white" stroke-width=".6"/>
+<text x="1305" y="1085.98" class="pin" text-anchor="start" transform="rotate(0 1305 1085.98)">064  AVDD</text></g>
+<g><title>Pad 65: AVSS — Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.</title>
+<rect x="1258.6" y="1061.25" width="16.3813" height="9.116" fill="#b17c31" stroke="white" stroke-width=".6"/>
+<text x="1305" y="1069.81" class="pin" text-anchor="start" transform="rotate(0 1305 1069.81)">065  AVSS</text></g>
+<g><title>Pad 66: ESD_VSS — Common digital and ESD VSS conductor in the extracted frame.</title>
+<rect x="1258.6" y="1044.91" width="16.3813" height="9.116" fill="#b17c31" stroke="white" stroke-width=".6"/>
+<text x="1305" y="1053.47" class="pin" text-anchor="start" transform="rotate(0 1305 1053.47)">066  ESD_VSS</text></g>
+<g><title>Pad 67: AIN_06 — Detector current into the local CSA summing node.</title>
+<rect x="1258.6" y="1028.75" width="16.3813" height="9.116" fill="#258c77" stroke="white" stroke-width=".6"/>
+<text x="1305" y="1037.3" class="pin" text-anchor="start" transform="rotate(0 1305 1037.3)">067  AIN_06</text></g>
+<g><title>Pad 68: AIN_07 — Detector current into the local CSA summing node.</title>
+<rect x="1258.6" y="1012.41" width="16.3813" height="9.116" fill="#258c77" stroke="white" stroke-width=".6"/>
+<text x="1305" y="1020.96" class="pin" text-anchor="start" transform="rotate(0 1305 1020.96)">068  AIN_07</text></g>
+<g><title>Pad 69: AIN_08 — Detector current into the local CSA summing node.</title>
+<rect x="1258.6" y="996.238" width="16.3813" height="9.116" fill="#258c77" stroke="white" stroke-width=".6"/>
+<text x="1305" y="1004.8" class="pin" text-anchor="start" transform="rotate(0 1305 1004.8)">069  AIN_08</text></g>
+<g><title>Pad 70: AIN_09 — Detector current into the local CSA summing node.</title>
+<rect x="1258.6" y="979.898" width="16.3813" height="9.116" fill="#258c77" stroke="white" stroke-width=".6"/>
+<text x="1305" y="988.456" class="pin" text-anchor="start" transform="rotate(0 1305 988.456)">070  AIN_09</text></g>
+<g><title>Pad 71: AIN_10 — Detector current into the local CSA summing node.</title>
+<rect x="1258.6" y="963.73" width="16.3813" height="9.116" fill="#258c77" stroke="white" stroke-width=".6"/>
+<text x="1305" y="972.288" class="pin" text-anchor="start" transform="rotate(0 1305 972.288)">071  AIN_10</text></g>
+<g><title>Pad 72: AIN_11 — Detector current into the local CSA summing node.</title>
+<rect x="1258.6" y="947.39" width="16.3813" height="9.116" fill="#258c77" stroke="white" stroke-width=".6"/>
+<text x="1305" y="955.948" class="pin" text-anchor="start" transform="rotate(0 1305 955.948)">072  AIN_11</text></g>
+<g><title>Pad 73: AIN_12 — Detector current into the local CSA summing node.</title>
+<rect x="1258.6" y="931.05" width="16.3813" height="9.116" fill="#258c77" stroke="white" stroke-width=".6"/>
+<text x="1305" y="939.608" class="pin" text-anchor="start" transform="rotate(0 1305 939.608)">073  AIN_12</text></g>
+<g><title>Pad 74: AVDD — Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.</title>
+<rect x="1258.6" y="914.882" width="16.3813" height="9.116" fill="#b17c31" stroke="white" stroke-width=".6"/>
+<text x="1305" y="923.44" class="pin" text-anchor="start" transform="rotate(0 1305 923.44)">074  AVDD</text></g>
+<g><title>Pad 75: AVSS — Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.</title>
+<rect x="1258.6" y="898.542" width="16.3813" height="9.116" fill="#b17c31" stroke="white" stroke-width=".6"/>
+<text x="1305" y="907.1" class="pin" text-anchor="start" transform="rotate(0 1305 907.1)">075  AVSS</text></g>
+<g><title>Pad 76: ESD_VSS — Common digital and ESD VSS conductor in the extracted frame.</title>
+<rect x="1258.6" y="882.374" width="16.3813" height="9.116" fill="#b17c31" stroke="white" stroke-width=".6"/>
+<text x="1305" y="890.932" class="pin" text-anchor="start" transform="rotate(0 1305 890.932)">076  ESD_VSS</text></g>
+<g><title>Pad 77: AIN_13 — Detector current into the local CSA summing node.</title>
+<rect x="1258.6" y="866.034" width="16.3813" height="9.116" fill="#258c77" stroke="white" stroke-width=".6"/>
+<text x="1305" y="874.592" class="pin" text-anchor="start" transform="rotate(0 1305 874.592)">077  AIN_13</text></g>
+<g><title>Pad 78: AIN_14 — Detector current into the local CSA summing node.</title>
+<rect x="1258.6" y="849.866" width="16.3813" height="9.116" fill="#258c77" stroke="white" stroke-width=".6"/>
+<text x="1305" y="858.424" class="pin" text-anchor="start" transform="rotate(0 1305 858.424)">078  AIN_14</text></g>
+<g><title>Pad 79: AIN_15 — Detector current into the local CSA summing node.</title>
+<rect x="1258.6" y="833.526" width="16.3813" height="9.116" fill="#258c77" stroke="white" stroke-width=".6"/>
+<text x="1305" y="842.084" class="pin" text-anchor="start" transform="rotate(0 1305 842.084)">079  AIN_15</text></g>
+<g><title>Pad 80: AIN_16 — Detector current into the local CSA summing node.</title>
+<rect x="1258.6" y="817.358" width="16.3813" height="9.116" fill="#258c77" stroke="white" stroke-width=".6"/>
+<text x="1305" y="825.916" class="pin" text-anchor="start" transform="rotate(0 1305 825.916)">080  AIN_16</text></g>
+<g><title>Pad 81: AIN_17 — Detector current into the local CSA summing node.</title>
+<rect x="1258.6" y="801.018" width="16.3813" height="9.116" fill="#258c77" stroke="white" stroke-width=".6"/>
+<text x="1305" y="809.576" class="pin" text-anchor="start" transform="rotate(0 1305 809.576)">081  AIN_17</text></g>
+<g><title>Pad 82: AIN_18 — Detector current into the local CSA summing node.</title>
+<rect x="1258.6" y="784.85" width="16.3813" height="9.116" fill="#258c77" stroke="white" stroke-width=".6"/>
+<text x="1305" y="793.408" class="pin" text-anchor="start" transform="rotate(0 1305 793.408)">082  AIN_18</text></g>
+<g><title>Pad 83: AVDD — Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.</title>
+<rect x="1258.6" y="768.51" width="16.3813" height="9.116" fill="#b17c31" stroke="white" stroke-width=".6"/>
+<text x="1305" y="777.068" class="pin" text-anchor="start" transform="rotate(0 1305 777.068)">083  AVDD</text></g>
+<g><title>Pad 84: AVSS — Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.</title>
+<rect x="1258.6" y="752.342" width="16.3813" height="9.116" fill="#b17c31" stroke="white" stroke-width=".6"/>
+<text x="1305" y="760.9" class="pin" text-anchor="start" transform="rotate(0 1305 760.9)">084  AVSS</text></g>
+<g><title>Pad 85: ESD_VSS — Common digital and ESD VSS conductor in the extracted frame.</title>
+<rect x="1258.6" y="736.002" width="16.3813" height="9.116" fill="#b17c31" stroke="white" stroke-width=".6"/>
+<text x="1305" y="744.56" class="pin" text-anchor="start" transform="rotate(0 1305 744.56)">085  ESD_VSS</text></g>
+<g><title>Pad 86: AIN_19 — Detector current into the local CSA summing node.</title>
+<rect x="1258.6" y="719.834" width="16.3813" height="9.116" fill="#258c77" stroke="white" stroke-width=".6"/>
+<text x="1305" y="728.392" class="pin" text-anchor="start" transform="rotate(0 1305 728.392)">086  AIN_19</text></g>
+<g><title>Pad 87: AIN_20 — Detector current into the local CSA summing node.</title>
+<rect x="1258.6" y="703.494" width="16.3813" height="9.116" fill="#258c77" stroke="white" stroke-width=".6"/>
+<text x="1305" y="712.052" class="pin" text-anchor="start" transform="rotate(0 1305 712.052)">087  AIN_20</text></g>
+<g><title>Pad 88: AIN_21 — Detector current into the local CSA summing node.</title>
+<rect x="1258.6" y="687.154" width="16.3813" height="9.116" fill="#258c77" stroke="white" stroke-width=".6"/>
+<text x="1305" y="695.712" class="pin" text-anchor="start" transform="rotate(0 1305 695.712)">088  AIN_21</text></g>
+<g><title>Pad 89: AIN_22 — Detector current into the local CSA summing node.</title>
+<rect x="1258.6" y="670.986" width="16.3813" height="9.116" fill="#258c77" stroke="white" stroke-width=".6"/>
+<text x="1305" y="679.544" class="pin" text-anchor="start" transform="rotate(0 1305 679.544)">089  AIN_22</text></g>
+<g><title>Pad 90: AIN_23 — Detector current into the local CSA summing node.</title>
+<rect x="1258.6" y="654.646" width="16.3813" height="9.116" fill="#258c77" stroke="white" stroke-width=".6"/>
+<text x="1305" y="663.204" class="pin" text-anchor="start" transform="rotate(0 1305 663.204)">090  AIN_23</text></g>
+<g><title>Pad 91: AIN_24 — Detector current into the local CSA summing node.</title>
+<rect x="1258.6" y="638.478" width="16.3813" height="9.116" fill="#258c77" stroke="white" stroke-width=".6"/>
+<text x="1305" y="647.036" class="pin" text-anchor="start" transform="rotate(0 1305 647.036)">091  AIN_24</text></g>
+<g><title>Pad 92: AIN_25 — Detector current into the local CSA summing node.</title>
+<rect x="1258.6" y="622.138" width="16.3813" height="9.116" fill="#258c77" stroke="white" stroke-width=".6"/>
+<text x="1305" y="630.696" class="pin" text-anchor="start" transform="rotate(0 1305 630.696)">092  AIN_25</text></g>
+<g><title>Pad 93: AVDD — Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.</title>
+<rect x="1258.6" y="605.97" width="16.3813" height="9.116" fill="#b17c31" stroke="white" stroke-width=".6"/>
+<text x="1305" y="614.528" class="pin" text-anchor="start" transform="rotate(0 1305 614.528)">093  AVDD</text></g>
+<g><title>Pad 94: AVSS — Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.</title>
+<rect x="1258.6" y="589.63" width="16.3813" height="9.116" fill="#b17c31" stroke="white" stroke-width=".6"/>
+<text x="1305" y="598.188" class="pin" text-anchor="start" transform="rotate(0 1305 598.188)">094  AVSS</text></g>
+<g><title>Pad 95: ESD_VSS — Common digital and ESD VSS conductor in the extracted frame.</title>
+<rect x="1258.6" y="573.462" width="16.3813" height="9.116" fill="#b17c31" stroke="white" stroke-width=".6"/>
+<text x="1305" y="582.02" class="pin" text-anchor="start" transform="rotate(0 1305 582.02)">095  ESD_VSS</text></g>
+<g><title>Pad 96: AIN_26 — Detector current into the local CSA summing node.</title>
+<rect x="1258.6" y="557.122" width="16.3813" height="9.116" fill="#258c77" stroke="white" stroke-width=".6"/>
+<text x="1305" y="565.68" class="pin" text-anchor="start" transform="rotate(0 1305 565.68)">096  AIN_26</text></g>
+<g><title>Pad 97: AIN_27 — Detector current into the local CSA summing node.</title>
+<rect x="1258.6" y="540.954" width="16.3813" height="9.116" fill="#258c77" stroke="white" stroke-width=".6"/>
+<text x="1305" y="549.512" class="pin" text-anchor="start" transform="rotate(0 1305 549.512)">097  AIN_27</text></g>
+<g><title>Pad 98: AIN_28 — Detector current into the local CSA summing node.</title>
+<rect x="1258.6" y="524.614" width="16.3813" height="9.116" fill="#258c77" stroke="white" stroke-width=".6"/>
+<text x="1305" y="533.172" class="pin" text-anchor="start" transform="rotate(0 1305 533.172)">098  AIN_28</text></g>
+<g><title>Pad 99: AIN_29 — Detector current into the local CSA summing node.</title>
+<rect x="1258.6" y="508.446" width="16.3813" height="9.116" fill="#258c77" stroke="white" stroke-width=".6"/>
+<text x="1305" y="517.004" class="pin" text-anchor="start" transform="rotate(0 1305 517.004)">099  AIN_29</text></g>
+<g><title>Pad 100: AIN_30 — Detector current into the local CSA summing node.</title>
+<rect x="1258.6" y="492.106" width="16.3813" height="9.116" fill="#258c77" stroke="white" stroke-width=".6"/>
+<text x="1305" y="500.664" class="pin" text-anchor="start" transform="rotate(0 1305 500.664)">100  AIN_30</text></g>
+<g><title>Pad 101: AIN_31 — Detector current into the local CSA summing node.</title>
+<rect x="1258.6" y="475.938" width="16.3813" height="9.116" fill="#258c77" stroke="white" stroke-width=".6"/>
+<text x="1305" y="484.496" class="pin" text-anchor="start" transform="rotate(0 1305 484.496)">101  AIN_31</text></g>
+<g><title>Pad 102: ESD_VSS — Common digital and ESD VSS conductor in the extracted frame.</title>
+<rect x="1258.6" y="459.598" width="16.3813" height="9.116" fill="#b17c31" stroke="white" stroke-width=".6"/>
+<text x="1305" y="468.156" class="pin" text-anchor="start" transform="rotate(0 1305 468.156)">102  ESD_VSS</text></g>
+<g><title>Pad 103: AVSS — Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.</title>
+<rect x="1258.6" y="443.43" width="16.3813" height="9.116" fill="#b17c31" stroke="white" stroke-width=".6"/>
+<text x="1305" y="451.988" class="pin" text-anchor="start" transform="rotate(0 1305 451.988)">103  AVSS</text></g>
+<g><title>Pad 104: AVDD — Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.</title>
+<rect x="1258.6" y="427.09" width="16.3813" height="9.116" fill="#b17c31" stroke="white" stroke-width=".6"/>
+<text x="1305" y="435.648" class="pin" text-anchor="start" transform="rotate(0 1305 435.648)">104  AVDD</text></g>
+<g><title>Pad 105: AVDD — Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.</title>
+<rect x="1243.79" y="405.016" width="9.116" height="16.3813" fill="#b17c31" stroke="white" stroke-width=".6"/>
+<text x="1248.35" y="375" class="pin" text-anchor="start" transform="rotate(-90 1248.35 375)">105  AVDD</text></g>
+<g><title>Pad 106: AVSS — Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.</title>
+<rect x="1228.83" y="405.016" width="9.116" height="16.3813" fill="#b17c31" stroke="white" stroke-width=".6"/>
+<text x="1233.39" y="375" class="pin" text-anchor="start" transform="rotate(-90 1233.39 375)">106  AVSS</text></g>
+<g><title>Pad 107: ESD_VSS — Common digital and ESD VSS conductor in the extracted frame.</title>
+<rect x="1213.69" y="405.016" width="9.116" height="16.3813" fill="#b17c31" stroke="white" stroke-width=".6"/>
+<text x="1218.25" y="375" class="pin" text-anchor="start" transform="rotate(-90 1218.25 375)">107  ESD_VSS</text></g>
+<g><title>Pad 108: VCM_EXT — External quiet voltage master into the on-chip filter.</title>
+<rect x="1198.73" y="405.016" width="9.116" height="16.3813" fill="#b45362" stroke="white" stroke-width=".6"/>
+<text x="1203.29" y="375" class="pin" text-anchor="start" transform="rotate(-90 1203.29 375)">108  VCM_EXT</text></g>
+<g><title>Pad 109: VTH_EXT — External quiet voltage master into the on-chip filter.</title>
+<rect x="1183.59" y="405.016" width="9.116" height="16.3813" fill="#b45362" stroke="white" stroke-width=".6"/>
+<text x="1188.15" y="375" class="pin" text-anchor="start" transform="rotate(-90 1188.15 375)">109  VTH_EXT</text></g>
+<g><title>Pad 110: I_CSA_EXT — External current sink into shared bias mirror.</title>
+<rect x="1168.63" y="405.016" width="9.116" height="16.3813" fill="#b45362" stroke="white" stroke-width=".6"/>
+<text x="1173.19" y="375" class="pin" text-anchor="start" transform="rotate(-90 1173.19 375)">110  I_CSA_EXT</text></g>
+<g><title>Pad 111: I_CMP_EXT — External current sink into shared bias mirror.</title>
+<rect x="1153.49" y="405.016" width="9.116" height="16.3813" fill="#b45362" stroke="white" stroke-width=".6"/>
+<text x="1158.05" y="375" class="pin" text-anchor="start" transform="rotate(-90 1158.05 375)">111  I_CMP_EXT</text></g>
+<g><title>Pad 112: I_REPL_EXT — External current sink into shared bias mirror.</title>
+<rect x="1138.53" y="405.016" width="9.116" height="16.3813" fill="#b45362" stroke="white" stroke-width=".6"/>
+<text x="1143.09" y="375" class="pin" text-anchor="start" transform="rotate(-90 1143.09 375)">112  I_REPL_EXT</text></g>
+<g><title>Pad 113: AVDD — Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.</title>
+<rect x="1123.39" y="405.016" width="9.116" height="16.3813" fill="#b17c31" stroke="white" stroke-width=".6"/>
+<text x="1127.95" y="375" class="pin" text-anchor="start" transform="rotate(-90 1127.95 375)">113  AVDD</text></g>
+<g><title>Pad 114: AVSS — Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.</title>
+<rect x="1108.43" y="405.016" width="9.116" height="16.3813" fill="#b17c31" stroke="white" stroke-width=".6"/>
+<text x="1112.99" y="375" class="pin" text-anchor="start" transform="rotate(-90 1112.99 375)">114  AVSS</text></g>
+<g><title>Pad 115: ESD_VSS — Common digital and ESD VSS conductor in the extracted frame.</title>
+<rect x="1093.29" y="405.016" width="9.116" height="16.3813" fill="#b17c31" stroke="white" stroke-width=".6"/>
+<text x="1097.85" y="375" class="pin" text-anchor="start" transform="rotate(-90 1097.85 375)">115  ESD_VSS</text></g>
+<g><title>Pad 116: MON_REF — Buffered observation of a selected quiet or dummy return node.</title>
+<rect x="1078.33" y="405.016" width="9.116" height="16.3813" fill="#bd6a35" stroke="white" stroke-width=".6"/>
+<text x="1082.89" y="375" class="pin" text-anchor="start" transform="rotate(-90 1082.89 375)">116  MON_REF</text></g>
+<g><title>Pad 117: VREF_L — Optional DAC span endpoint.</title>
+<rect x="1063.19" y="405.016" width="9.116" height="16.3813" fill="#b45362" stroke="white" stroke-width=".6"/>
+<text x="1067.75" y="375" class="pin" text-anchor="start" transform="rotate(-90 1067.75 375)">117  VREF_L</text></g>
+<g><title>Pad 118: VREF_H — Optional DAC span endpoint.</title>
+<rect x="1048.23" y="405.016" width="9.116" height="16.3813" fill="#b45362" stroke="white" stroke-width=".6"/>
+<text x="1052.79" y="375" class="pin" text-anchor="start" transform="rotate(-90 1052.79 375)">118  VREF_H</text></g>
+<g><title>Pad 119: REPL_SUM — Charge steering measurement at a controlled input voltage.</title>
+<rect x="1033.09" y="405.016" width="9.116" height="16.3813" fill="#bd6a35" stroke="white" stroke-width=".6"/>
+<text x="1037.65" y="375" class="pin" text-anchor="start" transform="rotate(-90 1037.65 375)">119  REPL_SUM</text></g>
+<g><title>Pad 120: REPL_DUMMY — Separate complementary return measurement.</title>
+<rect x="1018.13" y="405.016" width="9.116" height="16.3813" fill="#bd6a35" stroke="white" stroke-width=".6"/>
+<text x="1022.69" y="375" class="pin" text-anchor="start" transform="rotate(-90 1022.69 375)">120  REPL_DUMMY</text></g>
+<g><title>Pad 121: AVSS — Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.</title>
+<rect x="1002.99" y="405.016" width="9.116" height="16.3813" fill="#b17c31" stroke="white" stroke-width=".6"/>
+<text x="1007.55" y="375" class="pin" text-anchor="start" transform="rotate(-90 1007.55 375)">121  AVSS</text></g>
+<g><title>Pad 122: AVDD — Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.</title>
+<rect x="988.03" y="405.016" width="9.116" height="16.3813" fill="#b17c31" stroke="white" stroke-width=".6"/>
+<text x="992.588" y="375" class="pin" text-anchor="start" transform="rotate(-90 992.588 375)">122  AVDD</text></g>
+<g><title>Pad 123: DVSS — Common digital and ESD VSS conductor in the extracted frame.</title>
+<rect x="973.41" y="405.016" width="9.116" height="16.3813" fill="#b17c31" stroke="white" stroke-width=".6"/>
+<text x="977.968" y="375" class="pin" text-anchor="start" transform="rotate(-90 977.968 375)">123  DVSS</text></g>
+<g><title>Pad 124: DVDD — Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.</title>
+<rect x="958.274" y="405.016" width="9.116" height="16.3813" fill="#b17c31" stroke="white" stroke-width=".6"/>
+<text x="962.832" y="375" class="pin" text-anchor="start" transform="rotate(-90 962.832 375)">124  DVDD</text></g>
+<g><title>Pad 125: HW_TEST_EN — Hardware witness-only override, default low; forces main acquisition off before enabling test routing.</title>
+<rect x="943.31" y="405.016" width="9.116" height="16.3813" fill="#5691a6" stroke="white" stroke-width=".6"/>
+<text x="947.868" y="375" class="pin" text-anchor="start" transform="rotate(-90 947.868 375)">125  HW_TEST_EN</text></g>
+<g><title>Pad 126: EXT_EVAL — External witness evaluation phase in hardware test mode.</title>
+<rect x="928.174" y="405.016" width="9.116" height="16.3813" fill="#5691a6" stroke="white" stroke-width=".6"/>
+<text x="932.732" y="375" class="pin" text-anchor="start" transform="rotate(-90 932.732 375)">126  EXT_EVAL</text></g>
+<g><title>Pad 127: EXT_CAPTURE — External witness capture phase in hardware test mode.</title>
+<rect x="913.21" y="405.016" width="9.116" height="16.3813" fill="#5691a6" stroke="white" stroke-width=".6"/>
+<text x="917.768" y="375" class="pin" text-anchor="start" transform="rotate(-90 917.768 375)">127  EXT_CAPTURE</text></g>
+<g><title>Pad 128: EXT_PHASE — External witness replenishment phase in hardware test mode.</title>
+<rect x="898.074" y="405.016" width="9.116" height="16.3813" fill="#5691a6" stroke="white" stroke-width=".6"/>
+<text x="902.632" y="375" class="pin" text-anchor="start" transform="rotate(-90 902.632 375)">128  EXT_PHASE</text></g>
+<g><title>Pad 129: VDDIO_POC — Bonded I/O power and the single POC source for the N domain.</title>
+<rect x="883.11" y="405.016" width="9.116" height="16.3813" fill="#b17c31" stroke="white" stroke-width=".6"/>
+<text x="887.668" y="375" class="pin" text-anchor="start" transform="rotate(-90 887.668 375)">129  VDDIO_POC</text></g>
+<g><title>Pad 130: VSSIO — Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.</title>
+<rect x="867.974" y="405.016" width="9.116" height="16.3813" fill="#b17c31" stroke="white" stroke-width=".6"/>
+<text x="872.532" y="375" class="pin" text-anchor="start" transform="rotate(-90 872.532 375)">130  VSSIO</text></g>
+<g><title>Pad 131: VDDIO — Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.</title>
+<rect x="853.01" y="405.016" width="9.116" height="16.3813" fill="#b17c31" stroke="white" stroke-width=".6"/>
+<text x="857.568" y="375" class="pin" text-anchor="start" transform="rotate(-90 857.568 375)">131  VDDIO</text></g>
+<g><title>Pad 132: WIT_EVENT — Retained decision from the independent witness.</title>
+<rect x="837.874" y="405.016" width="9.116" height="16.3813" fill="#5691a6" stroke="white" stroke-width=".6"/>
+<text x="842.432" y="375" class="pin" text-anchor="start" transform="rotate(-90 842.432 375)">132  WIT_EVENT</text></g>
+<g><title>Pad 133: WIT_EN — Witness steering pulse. Add selectable pulse stretching for slow observation.</title>
+<rect x="822.91" y="405.016" width="9.116" height="16.3813" fill="#5691a6" stroke="white" stroke-width=".6"/>
+<text x="827.468" y="375" class="pin" text-anchor="start" transform="rotate(-90 827.468 375)">133  WIT_EN</text></g>
+<g><title>Pad 134: VSSIO — Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.</title>
+<rect x="807.774" y="405.016" width="9.116" height="16.3813" fill="#b17c31" stroke="white" stroke-width=".6"/>
+<text x="812.332" y="375" class="pin" text-anchor="start" transform="rotate(-90 812.332 375)">134  VSSIO</text></g>
+<g><title>Pad 135: MON_NEAR — Isolated, divided near-end phase monitor for relative timing.</title>
+<rect x="792.81" y="405.016" width="9.116" height="16.3813" fill="#5691a6" stroke="white" stroke-width=".6"/>
+<text x="797.368" y="375" class="pin" text-anchor="start" transform="rotate(-90 797.368 375)">135  MON_NEAR</text></g>
+<g><title>Pad 136: MON_FAR — Matched, divided far-end monitor. De-embed both observation paths.</title>
+<rect x="777.674" y="405.016" width="9.116" height="16.3813" fill="#5691a6" stroke="white" stroke-width=".6"/>
+<text x="782.232" y="375" class="pin" text-anchor="start" transform="rotate(-90 782.232 375)">136  MON_FAR</text></g>
+<g><title>Pad 137: VDDIO — Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.</title>
+<rect x="762.71" y="405.016" width="9.116" height="16.3813" fill="#b17c31" stroke="white" stroke-width=".6"/>
+<text x="767.268" y="375" class="pin" text-anchor="start" transform="rotate(-90 767.268 375)">137  VDDIO</text></g>
+<g><title>Pad 138: DVDD — Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.</title>
+<rect x="747.574" y="405.016" width="9.116" height="16.3813" fill="#b17c31" stroke="white" stroke-width=".6"/>
+<text x="752.132" y="375" class="pin" text-anchor="start" transform="rotate(-90 752.132 375)">138  DVDD</text></g>
+<g><title>Pad 139: DVSS — Common digital and ESD VSS conductor in the extracted frame.</title>
+<rect x="732.61" y="405.016" width="9.116" height="16.3813" fill="#b17c31" stroke="white" stroke-width=".6"/>
+<text x="737.168" y="375" class="pin" text-anchor="start" transform="rotate(-90 737.168 375)">139  DVSS</text></g>
+<g><title>Pad 140: VSSIO — Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.</title>
+<rect x="717.474" y="405.016" width="9.116" height="16.3813" fill="#b17c31" stroke="white" stroke-width=".6"/>
+<text x="722.032" y="375" class="pin" text-anchor="start" transform="rotate(-90 722.032 375)">140  VSSIO</text></g>
+<g><title>Pad 141: AVDD — Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.</title>
+<rect x="702.854" y="405.016" width="9.116" height="16.3813" fill="#b17c31" stroke="white" stroke-width=".6"/>
+<text x="707.412" y="375" class="pin" text-anchor="start" transform="rotate(-90 707.412 375)">141  AVDD</text></g>
+<g><title>Pad 142: AVSS — Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.</title>
+<rect x="687.89" y="405.016" width="9.116" height="16.3813" fill="#b17c31" stroke="white" stroke-width=".6"/>
+<text x="692.448" y="375" class="pin" text-anchor="start" transform="rotate(-90 692.448 375)">142  AVSS</text></g>
+<g><title>Pad 143: ESD_VSS — Common digital and ESD VSS conductor in the extracted frame.</title>
+<rect x="672.754" y="405.016" width="9.116" height="16.3813" fill="#b17c31" stroke="white" stroke-width=".6"/>
+<text x="677.312" y="375" class="pin" text-anchor="start" transform="rotate(-90 677.312 375)">143  ESD_VSS</text></g>
+<g><title>Pad 144: WIT_SUM — Direct sensor entry to the independent witness.</title>
+<rect x="657.79" y="405.016" width="9.116" height="16.3813" fill="#bd6a35" stroke="white" stroke-width=".6"/>
+<text x="662.348" y="375" class="pin" text-anchor="start" transform="rotate(-90 662.348 375)">144  WIT_SUM</text></g>
+<g><title>Pad 145: WIT_CSA — Buffered witness CSA output. Include isolation and actual observation load.</title>
+<rect x="642.654" y="405.016" width="9.116" height="16.3813" fill="#bd6a35" stroke="white" stroke-width=".6"/>
+<text x="647.212" y="375" class="pin" text-anchor="start" transform="rotate(-90 647.212 375)">145  WIT_CSA</text></g>
+<g><title>Pad 146: CMP_P — Independent comparator positive input.</title>
+<rect x="627.69" y="405.016" width="9.116" height="16.3813" fill="#bd6a35" stroke="white" stroke-width=".6"/>
+<text x="632.248" y="375" class="pin" text-anchor="start" transform="rotate(-90 632.248 375)">146  CMP_P</text></g>
+<g><title>Pad 147: CMP_N — Independent comparator negative input.</title>
+<rect x="612.554" y="405.016" width="9.116" height="16.3813" fill="#bd6a35" stroke="white" stroke-width=".6"/>
+<text x="617.112" y="375" class="pin" text-anchor="start" transform="rotate(-90 617.112 375)">147  CMP_N</text></g>
+<g><title>Pad 148: CMP_MON — Isolated comparator result. Keep the raw regenerative node internal.</title>
+<rect x="597.59" y="405.016" width="9.116" height="16.3813" fill="#bd6a35" stroke="white" stroke-width=".6"/>
+<text x="602.148" y="375" class="pin" text-anchor="start" transform="rotate(-90 602.148 375)">148  CMP_MON</text></g>
+<g><title>Pad 149: AVDD — Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.</title>
+<rect x="582.454" y="405.016" width="9.116" height="16.3813" fill="#b17c31" stroke="white" stroke-width=".6"/>
+<text x="587.012" y="375" class="pin" text-anchor="start" transform="rotate(-90 587.012 375)">149  AVDD</text></g>
+<g><title>Pad 150: AVSS — Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.</title>
+<rect x="567.49" y="405.016" width="9.116" height="16.3813" fill="#b17c31" stroke="white" stroke-width=".6"/>
+<text x="572.048" y="375" class="pin" text-anchor="start" transform="rotate(-90 572.048 375)">150  AVSS</text></g>
+<g><title>Pad 151: ESD_VSS — Common digital and ESD VSS conductor in the extracted frame.</title>
+<rect x="552.354" y="405.016" width="9.116" height="16.3813" fill="#b17c31" stroke="white" stroke-width=".6"/>
+<text x="556.912" y="375" class="pin" text-anchor="start" transform="rotate(-90 556.912 375)">151  ESD_VSS</text></g>
+<g><title>Pad 152: RAW_P — Dedicated amplifier positive input.</title>
+<rect x="537.39" y="405.016" width="9.116" height="16.3813" fill="#bd6a35" stroke="white" stroke-width=".6"/>
+<text x="541.948" y="375" class="pin" text-anchor="start" transform="rotate(-90 541.948 375)">152  RAW_P</text></g>
+<g><title>Pad 153: RAW_N — Dedicated amplifier feedback input.</title>
+<rect x="522.254" y="405.016" width="9.116" height="16.3813" fill="#bd6a35" stroke="white" stroke-width=".6"/>
+<text x="526.812" y="375" class="pin" text-anchor="start" transform="rotate(-90 526.812 375)">153  RAW_N</text></g>
+<g><title>Pad 154: RAW_OUT — Buffered amplifier output. Verify this monitor against its bonded load.</title>
+<rect x="507.29" y="405.016" width="9.116" height="16.3813" fill="#bd6a35" stroke="white" stroke-width=".6"/>
+<text x="511.848" y="375" class="pin" text-anchor="start" transform="rotate(-90 511.848 375)">154  RAW_OUT</text></g>
+<g><title>Pad 155: CAP_A — Passive array with open and short controls, selected while stopped.</title>
+<rect x="492.154" y="405.016" width="9.116" height="16.3813" fill="#bd6a35" stroke="white" stroke-width=".6"/>
+<text x="496.712" y="375" class="pin" text-anchor="start" transform="rotate(-90 496.712 375)">155  CAP_A</text></g>
+<g><title>Pad 156: CAP_B — Second terminal of the passive control. De-embed switch and pad loads.</title>
+<rect x="477.19" y="405.016" width="9.116" height="16.3813" fill="#bd6a35" stroke="white" stroke-width=".6"/>
+<text x="481.748" y="375" class="pin" text-anchor="start" transform="rotate(-90 481.748 375)">156  CAP_B</text></g>
+<g><title>Pad 157: AVSS — Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.</title>
+<rect x="462.054" y="405.016" width="9.116" height="16.3813" fill="#b17c31" stroke="white" stroke-width=".6"/>
+<text x="466.612" y="375" class="pin" text-anchor="start" transform="rotate(-90 466.612 375)">157  AVSS</text></g>
+<g><title>Pad 158: AVDD — Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.</title>
+<rect x="447.09" y="405.016" width="9.116" height="16.3813" fill="#b17c31" stroke="white" stroke-width=".6"/>
+<text x="451.648" y="375" class="pin" text-anchor="start" transform="rotate(-90 451.648 375)">158  AVDD</text></g>
+<g><title>Pad 159: AVDD — Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.</title>
+<rect x="425.016" y="427.09" width="16.3813" height="9.116" fill="#b17c31" stroke="white" stroke-width=".6"/>
+<text x="395" y="435.648" class="pin" text-anchor="end" transform="rotate(0 395 435.648)">159  AVDD</text></g>
+<g><title>Pad 160: AVSS — Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.</title>
+<rect x="425.016" y="443.43" width="16.3813" height="9.116" fill="#b17c31" stroke="white" stroke-width=".6"/>
+<text x="395" y="451.988" class="pin" text-anchor="end" transform="rotate(0 395 451.988)">160  AVSS</text></g>
+<g><title>Pad 161: ESD_VSS — Common digital and ESD VSS conductor in the extracted frame.</title>
+<rect x="425.016" y="459.598" width="16.3813" height="9.116" fill="#b17c31" stroke="white" stroke-width=".6"/>
+<text x="395" y="468.156" class="pin" text-anchor="end" transform="rotate(0 395 468.156)">161  ESD_VSS</text></g>
+<g><title>Pad 162: AIN_63 — Detector current into the local CSA summing node.</title>
+<rect x="425.016" y="475.938" width="16.3813" height="9.116" fill="#258c77" stroke="white" stroke-width=".6"/>
+<text x="395" y="484.496" class="pin" text-anchor="end" transform="rotate(0 395 484.496)">162  AIN_63</text></g>
+<g><title>Pad 163: AIN_62 — Detector current into the local CSA summing node.</title>
+<rect x="425.016" y="492.106" width="16.3813" height="9.116" fill="#258c77" stroke="white" stroke-width=".6"/>
+<text x="395" y="500.664" class="pin" text-anchor="end" transform="rotate(0 395 500.664)">163  AIN_62</text></g>
+<g><title>Pad 164: AIN_61 — Detector current into the local CSA summing node.</title>
+<rect x="425.016" y="508.446" width="16.3813" height="9.116" fill="#258c77" stroke="white" stroke-width=".6"/>
+<text x="395" y="517.004" class="pin" text-anchor="end" transform="rotate(0 395 517.004)">164  AIN_61</text></g>
+<g><title>Pad 165: AIN_60 — Detector current into the local CSA summing node.</title>
+<rect x="425.016" y="524.614" width="16.3813" height="9.116" fill="#258c77" stroke="white" stroke-width=".6"/>
+<text x="395" y="533.172" class="pin" text-anchor="end" transform="rotate(0 395 533.172)">165  AIN_60</text></g>
+<g><title>Pad 166: AIN_59 — Detector current into the local CSA summing node.</title>
+<rect x="425.016" y="540.954" width="16.3813" height="9.116" fill="#258c77" stroke="white" stroke-width=".6"/>
+<text x="395" y="549.512" class="pin" text-anchor="end" transform="rotate(0 395 549.512)">166  AIN_59</text></g>
+<g><title>Pad 167: AIN_58 — Detector current into the local CSA summing node.</title>
+<rect x="425.016" y="557.122" width="16.3813" height="9.116" fill="#258c77" stroke="white" stroke-width=".6"/>
+<text x="395" y="565.68" class="pin" text-anchor="end" transform="rotate(0 395 565.68)">167  AIN_58</text></g>
+<g><title>Pad 168: AVDD — Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.</title>
+<rect x="425.016" y="573.462" width="16.3813" height="9.116" fill="#b17c31" stroke="white" stroke-width=".6"/>
+<text x="395" y="582.02" class="pin" text-anchor="end" transform="rotate(0 395 582.02)">168  AVDD</text></g>
+<g><title>Pad 169: AVSS — Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.</title>
+<rect x="425.016" y="589.63" width="16.3813" height="9.116" fill="#b17c31" stroke="white" stroke-width=".6"/>
+<text x="395" y="598.188" class="pin" text-anchor="end" transform="rotate(0 395 598.188)">169  AVSS</text></g>
+<g><title>Pad 170: ESD_VSS — Common digital and ESD VSS conductor in the extracted frame.</title>
+<rect x="425.016" y="605.97" width="16.3813" height="9.116" fill="#b17c31" stroke="white" stroke-width=".6"/>
+<text x="395" y="614.528" class="pin" text-anchor="end" transform="rotate(0 395 614.528)">170  ESD_VSS</text></g>
+<g><title>Pad 171: AIN_57 — Detector current into the local CSA summing node.</title>
+<rect x="425.016" y="622.138" width="16.3813" height="9.116" fill="#258c77" stroke="white" stroke-width=".6"/>
+<text x="395" y="630.696" class="pin" text-anchor="end" transform="rotate(0 395 630.696)">171  AIN_57</text></g>
+<g><title>Pad 172: AIN_56 — Detector current into the local CSA summing node.</title>
+<rect x="425.016" y="638.478" width="16.3813" height="9.116" fill="#258c77" stroke="white" stroke-width=".6"/>
+<text x="395" y="647.036" class="pin" text-anchor="end" transform="rotate(0 395 647.036)">172  AIN_56</text></g>
+<g><title>Pad 173: AIN_55 — Detector current into the local CSA summing node.</title>
+<rect x="425.016" y="654.646" width="16.3813" height="9.116" fill="#258c77" stroke="white" stroke-width=".6"/>
+<text x="395" y="663.204" class="pin" text-anchor="end" transform="rotate(0 395 663.204)">173  AIN_55</text></g>
+<g><title>Pad 174: AIN_54 — Detector current into the local CSA summing node.</title>
+<rect x="425.016" y="670.986" width="16.3813" height="9.116" fill="#258c77" stroke="white" stroke-width=".6"/>
+<text x="395" y="679.544" class="pin" text-anchor="end" transform="rotate(0 395 679.544)">174  AIN_54</text></g>
+<g><title>Pad 175: AIN_53 — Detector current into the local CSA summing node.</title>
+<rect x="425.016" y="687.154" width="16.3813" height="9.116" fill="#258c77" stroke="white" stroke-width=".6"/>
+<text x="395" y="695.712" class="pin" text-anchor="end" transform="rotate(0 395 695.712)">175  AIN_53</text></g>
+<g><title>Pad 176: AIN_52 — Detector current into the local CSA summing node.</title>
+<rect x="425.016" y="703.494" width="16.3813" height="9.116" fill="#258c77" stroke="white" stroke-width=".6"/>
+<text x="395" y="712.052" class="pin" text-anchor="end" transform="rotate(0 395 712.052)">176  AIN_52</text></g>
+<g><title>Pad 177: AIN_51 — Detector current into the local CSA summing node.</title>
+<rect x="425.016" y="719.834" width="16.3813" height="9.116" fill="#258c77" stroke="white" stroke-width=".6"/>
+<text x="395" y="728.392" class="pin" text-anchor="end" transform="rotate(0 395 728.392)">177  AIN_51</text></g>
+<g><title>Pad 178: AVDD — Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.</title>
+<rect x="425.016" y="736.002" width="16.3813" height="9.116" fill="#b17c31" stroke="white" stroke-width=".6"/>
+<text x="395" y="744.56" class="pin" text-anchor="end" transform="rotate(0 395 744.56)">178  AVDD</text></g>
+<g><title>Pad 179: AVSS — Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.</title>
+<rect x="425.016" y="752.342" width="16.3813" height="9.116" fill="#b17c31" stroke="white" stroke-width=".6"/>
+<text x="395" y="760.9" class="pin" text-anchor="end" transform="rotate(0 395 760.9)">179  AVSS</text></g>
+<g><title>Pad 180: ESD_VSS — Common digital and ESD VSS conductor in the extracted frame.</title>
+<rect x="425.016" y="768.51" width="16.3813" height="9.116" fill="#b17c31" stroke="white" stroke-width=".6"/>
+<text x="395" y="777.068" class="pin" text-anchor="end" transform="rotate(0 395 777.068)">180  ESD_VSS</text></g>
+<g><title>Pad 181: AIN_50 — Detector current into the local CSA summing node.</title>
+<rect x="425.016" y="784.85" width="16.3813" height="9.116" fill="#258c77" stroke="white" stroke-width=".6"/>
+<text x="395" y="793.408" class="pin" text-anchor="end" transform="rotate(0 395 793.408)">181  AIN_50</text></g>
+<g><title>Pad 182: AIN_49 — Detector current into the local CSA summing node.</title>
+<rect x="425.016" y="801.018" width="16.3813" height="9.116" fill="#258c77" stroke="white" stroke-width=".6"/>
+<text x="395" y="809.576" class="pin" text-anchor="end" transform="rotate(0 395 809.576)">182  AIN_49</text></g>
+<g><title>Pad 183: AIN_48 — Detector current into the local CSA summing node.</title>
+<rect x="425.016" y="817.358" width="16.3813" height="9.116" fill="#258c77" stroke="white" stroke-width=".6"/>
+<text x="395" y="825.916" class="pin" text-anchor="end" transform="rotate(0 395 825.916)">183  AIN_48</text></g>
+<g><title>Pad 184: AIN_47 — Detector current into the local CSA summing node.</title>
+<rect x="425.016" y="833.526" width="16.3813" height="9.116" fill="#258c77" stroke="white" stroke-width=".6"/>
+<text x="395" y="842.084" class="pin" text-anchor="end" transform="rotate(0 395 842.084)">184  AIN_47</text></g>
+<g><title>Pad 185: AIN_46 — Detector current into the local CSA summing node.</title>
+<rect x="425.016" y="849.866" width="16.3813" height="9.116" fill="#258c77" stroke="white" stroke-width=".6"/>
+<text x="395" y="858.424" class="pin" text-anchor="end" transform="rotate(0 395 858.424)">185  AIN_46</text></g>
+<g><title>Pad 186: AIN_45 — Detector current into the local CSA summing node.</title>
+<rect x="425.016" y="866.034" width="16.3813" height="9.116" fill="#258c77" stroke="white" stroke-width=".6"/>
+<text x="395" y="874.592" class="pin" text-anchor="end" transform="rotate(0 395 874.592)">186  AIN_45</text></g>
+<g><title>Pad 187: AVDD — Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.</title>
+<rect x="425.016" y="882.374" width="16.3813" height="9.116" fill="#b17c31" stroke="white" stroke-width=".6"/>
+<text x="395" y="890.932" class="pin" text-anchor="end" transform="rotate(0 395 890.932)">187  AVDD</text></g>
+<g><title>Pad 188: AVSS — Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.</title>
+<rect x="425.016" y="898.542" width="16.3813" height="9.116" fill="#b17c31" stroke="white" stroke-width=".6"/>
+<text x="395" y="907.1" class="pin" text-anchor="end" transform="rotate(0 395 907.1)">188  AVSS</text></g>
+<g><title>Pad 189: ESD_VSS — Common digital and ESD VSS conductor in the extracted frame.</title>
+<rect x="425.016" y="914.882" width="16.3813" height="9.116" fill="#b17c31" stroke="white" stroke-width=".6"/>
+<text x="395" y="923.44" class="pin" text-anchor="end" transform="rotate(0 395 923.44)">189  ESD_VSS</text></g>
+<g><title>Pad 190: AIN_44 — Detector current into the local CSA summing node.</title>
+<rect x="425.016" y="931.05" width="16.3813" height="9.116" fill="#258c77" stroke="white" stroke-width=".6"/>
+<text x="395" y="939.608" class="pin" text-anchor="end" transform="rotate(0 395 939.608)">190  AIN_44</text></g>
+<g><title>Pad 191: AIN_43 — Detector current into the local CSA summing node.</title>
+<rect x="425.016" y="947.39" width="16.3813" height="9.116" fill="#258c77" stroke="white" stroke-width=".6"/>
+<text x="395" y="955.948" class="pin" text-anchor="end" transform="rotate(0 395 955.948)">191  AIN_43</text></g>
+<g><title>Pad 192: AIN_42 — Detector current into the local CSA summing node.</title>
+<rect x="425.016" y="963.73" width="16.3813" height="9.116" fill="#258c77" stroke="white" stroke-width=".6"/>
+<text x="395" y="972.288" class="pin" text-anchor="end" transform="rotate(0 395 972.288)">192  AIN_42</text></g>
+<g><title>Pad 193: AIN_41 — Detector current into the local CSA summing node.</title>
+<rect x="425.016" y="979.898" width="16.3813" height="9.116" fill="#258c77" stroke="white" stroke-width=".6"/>
+<text x="395" y="988.456" class="pin" text-anchor="end" transform="rotate(0 395 988.456)">193  AIN_41</text></g>
+<g><title>Pad 194: AIN_40 — Detector current into the local CSA summing node.</title>
+<rect x="425.016" y="996.238" width="16.3813" height="9.116" fill="#258c77" stroke="white" stroke-width=".6"/>
+<text x="395" y="1004.8" class="pin" text-anchor="end" transform="rotate(0 395 1004.8)">194  AIN_40</text></g>
+<g><title>Pad 195: AIN_39 — Detector current into the local CSA summing node.</title>
+<rect x="425.016" y="1012.41" width="16.3813" height="9.116" fill="#258c77" stroke="white" stroke-width=".6"/>
+<text x="395" y="1020.96" class="pin" text-anchor="end" transform="rotate(0 395 1020.96)">195  AIN_39</text></g>
+<g><title>Pad 196: AIN_38 — Detector current into the local CSA summing node.</title>
+<rect x="425.016" y="1028.75" width="16.3813" height="9.116" fill="#258c77" stroke="white" stroke-width=".6"/>
+<text x="395" y="1037.3" class="pin" text-anchor="end" transform="rotate(0 395 1037.3)">196  AIN_38</text></g>
+<g><title>Pad 197: AVDD — Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.</title>
+<rect x="425.016" y="1044.91" width="16.3813" height="9.116" fill="#b17c31" stroke="white" stroke-width=".6"/>
+<text x="395" y="1053.47" class="pin" text-anchor="end" transform="rotate(0 395 1053.47)">197  AVDD</text></g>
+<g><title>Pad 198: AVSS — Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.</title>
+<rect x="425.016" y="1061.25" width="16.3813" height="9.116" fill="#b17c31" stroke="white" stroke-width=".6"/>
+<text x="395" y="1069.81" class="pin" text-anchor="end" transform="rotate(0 395 1069.81)">198  AVSS</text></g>
+<g><title>Pad 199: ESD_VSS — Common digital and ESD VSS conductor in the extracted frame.</title>
+<rect x="425.016" y="1077.42" width="16.3813" height="9.116" fill="#b17c31" stroke="white" stroke-width=".6"/>
+<text x="395" y="1085.98" class="pin" text-anchor="end" transform="rotate(0 395 1085.98)">199  ESD_VSS</text></g>
+<g><title>Pad 200: AIN_37 — Detector current into the local CSA summing node.</title>
+<rect x="425.016" y="1093.76" width="16.3813" height="9.116" fill="#258c77" stroke="white" stroke-width=".6"/>
+<text x="395" y="1102.32" class="pin" text-anchor="end" transform="rotate(0 395 1102.32)">200  AIN_37</text></g>
+<g><title>Pad 201: AIN_36 — Detector current into the local CSA summing node.</title>
+<rect x="425.016" y="1109.93" width="16.3813" height="9.116" fill="#258c77" stroke="white" stroke-width=".6"/>
+<text x="395" y="1118.49" class="pin" text-anchor="end" transform="rotate(0 395 1118.49)">201  AIN_36</text></g>
+<g><title>Pad 202: AIN_35 — Detector current into the local CSA summing node.</title>
+<rect x="425.016" y="1126.27" width="16.3813" height="9.116" fill="#258c77" stroke="white" stroke-width=".6"/>
+<text x="395" y="1134.83" class="pin" text-anchor="end" transform="rotate(0 395 1134.83)">202  AIN_35</text></g>
+<g><title>Pad 203: AIN_34 — Detector current into the local CSA summing node.</title>
+<rect x="425.016" y="1142.44" width="16.3813" height="9.116" fill="#258c77" stroke="white" stroke-width=".6"/>
+<text x="395" y="1151" class="pin" text-anchor="end" transform="rotate(0 395 1151)">203  AIN_34</text></g>
+<g><title>Pad 204: AIN_33 — Detector current into the local CSA summing node.</title>
+<rect x="425.016" y="1158.78" width="16.3813" height="9.116" fill="#258c77" stroke="white" stroke-width=".6"/>
+<text x="395" y="1167.34" class="pin" text-anchor="end" transform="rotate(0 395 1167.34)">204  AIN_33</text></g>
+<g><title>Pad 205: AIN_32 — Detector current into the local CSA summing node.</title>
+<rect x="425.016" y="1174.95" width="16.3813" height="9.116" fill="#258c77" stroke="white" stroke-width=".6"/>
+<text x="395" y="1183.5" class="pin" text-anchor="end" transform="rotate(0 395 1183.5)">205  AIN_32</text></g>
+<g><title>Pad 206: ESD_VSS — Common digital and ESD VSS conductor in the extracted frame.</title>
+<rect x="425.016" y="1191.29" width="16.3813" height="9.116" fill="#b17c31" stroke="white" stroke-width=".6"/>
+<text x="395" y="1199.84" class="pin" text-anchor="end" transform="rotate(0 395 1199.84)">206  ESD_VSS</text></g>
+<g><title>Pad 207: AVSS — Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.</title>
+<rect x="425.016" y="1207.45" width="16.3813" height="9.116" fill="#b17c31" stroke="white" stroke-width=".6"/>
+<text x="395" y="1216.01" class="pin" text-anchor="end" transform="rotate(0 395 1216.01)">207  AVSS</text></g>
+<g><title>Pad 208: AVDD — Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.</title>
+<rect x="425.016" y="1223.79" width="16.3813" height="9.116" fill="#b17c31" stroke="white" stroke-width=".6"/>
+<text x="395" y="1232.35" class="pin" text-anchor="end" transform="rotate(0 395 1232.35)">208  AVDD</text></g>
+<text x="850" y="620" text-anchor="middle" class="note">32 west and 32 east sensor inputs</text>
+<text x="850" y="670" text-anchor="middle" class="note">One main pulse generator</text>
+<text x="850" y="710" text-anchor="middle" class="note">One shared bias reference and local returns</text>
+<text x="850" y="750" text-anchor="middle" class="note">South · 16 data bits and 4 check pins</text>
+<text x="850" y="815" text-anchor="middle" class="note">North · separate test clock access</text>
+<text x="850" y="855" text-anchor="middle" class="note">External references and passive controls</text>
+<text x="850" y="895" text-anchor="middle" class="note">1.8 V throughout</text>
+<circle cx="451.648" cy="1246.7938399999998" r="11" fill="none" stroke="#b45362" stroke-width="2"/><text x="471.648" y="1226.7938399999998" class="note">Pad 1 start</text>
+<rect x="100" y="1516" width="18" height="18" fill="#258c77"/><text x="128" y="1530" class="note">sensor (64)</text>
+<rect x="490" y="1516" width="18" height="18" fill="#b17c31"/><text x="518" y="1530" class="note">power (84)</text>
+<rect x="880" y="1516" width="18" height="18" fill="#b45362"/><text x="908" y="1530" class="note">reference (7)</text>
+<rect x="1270" y="1516" width="18" height="18" fill="#8761ad"/><text x="1298" y="1530" class="note">configuration (9)</text>
+<rect x="100" y="1556" width="18" height="18" fill="#346eae"/><text x="128" y="1570" class="note">link (22)</text>
+<rect x="490" y="1556" width="18" height="18" fill="#bd6a35"/><text x="518" y="1570" class="note">analogue test (14)</text>
+<rect x="880" y="1556" width="18" height="18" fill="#5691a6"/><text x="908" y="1570" class="note">digital test (8)</text>
+<text x="100" y="1640" class="note">SW → S1–54 → E55–104 → N105–158 → W159–208 → SW</text>
+<text x="100" y="1680" class="note">Opening centres from the placed stream. Review package fanout, ESD and ground connection before release.</text>
+<text x="100" y="1715" class="note">1.8 V core and I/O · Candidate parallel GPIO pinout · Bridge and sampling phase remain open.</text>
+</svg>

@@ -1,0 +1,1443 @@
+family,cell,category,core_mv,io_mv,source,width_um,height_um
+TCB018G3D3,AN2D0,combinational / physical core cell,3300,0,core33,3.36,5.04
+TCB018G3D3,AN2D1,combinational / physical core cell,3300,0,core33,3.36,5.04
+TCB018G3D3,AN2D2,combinational / physical core cell,3300,0,core33,3.92,5.04
+TCB018G3D3,AN2D4,combinational / physical core cell,3300,0,core33,7.28,5.04
+TCB018G3D3,AN3D0,combinational / physical core cell,3300,0,core33,3.92,5.04
+TCB018G3D3,AN3D1,combinational / physical core cell,3300,0,core33,3.92,5.04
+TCB018G3D3,AN3D2,combinational / physical core cell,3300,0,core33,5.04,5.04
+TCB018G3D3,AN3D4,combinational / physical core cell,3300,0,core33,8.4,5.04
+TCB018G3D3,AN4D0,combinational / physical core cell,3300,0,core33,5.04,5.04
+TCB018G3D3,AN4D1,combinational / physical core cell,3300,0,core33,5.04,5.04
+TCB018G3D3,AN4D2,combinational / physical core cell,3300,0,core33,5.6,5.04
+TCB018G3D3,AN4D4,combinational / physical core cell,3300,0,core33,10.08,5.04
+TCB018G3D3,ANTENNA,combinational / physical core cell,3300,0,core33,1.12,5.04
+TCB018G3D3,AO21D0,combinational / physical core cell,3300,0,core33,4.48,5.04
+TCB018G3D3,AO21D1,combinational / physical core cell,3300,0,core33,4.48,5.04
+TCB018G3D3,AO21D2,combinational / physical core cell,3300,0,core33,5.04,5.04
+TCB018G3D3,AO21D4,combinational / physical core cell,3300,0,core33,8.96,5.04
+TCB018G3D3,AO22D0,combinational / physical core cell,3300,0,core33,5.6,5.04
+TCB018G3D3,AO22D1,combinational / physical core cell,3300,0,core33,5.6,5.04
+TCB018G3D3,AO22D2,combinational / physical core cell,3300,0,core33,6.16,5.04
+TCB018G3D3,AO22D4,combinational / physical core cell,3300,0,core33,11.2,5.04
+TCB018G3D3,AOI211D0,combinational / physical core cell,3300,0,core33,3.92,5.04
+TCB018G3D3,AOI211D1,combinational / physical core cell,3300,0,core33,3.92,5.04
+TCB018G3D3,AOI211D2,combinational / physical core cell,3300,0,core33,7.84,5.04
+TCB018G3D3,AOI211D4,combinational / physical core cell,3300,0,core33,8.96,5.04
+TCB018G3D3,AOI21D0,combinational / physical core cell,3300,0,core33,3.36,5.04
+TCB018G3D3,AOI21D1,combinational / physical core cell,3300,0,core33,3.36,5.04
+TCB018G3D3,AOI21D2,combinational / physical core cell,3300,0,core33,6.16,5.04
+TCB018G3D3,AOI21D4,combinational / physical core cell,3300,0,core33,11.76,5.04
+TCB018G3D3,AOI221D0,combinational / physical core cell,3300,0,core33,5.6,5.04
+TCB018G3D3,AOI221D1,combinational / physical core cell,3300,0,core33,5.6,5.04
+TCB018G3D3,AOI221D2,combinational / physical core cell,3300,0,core33,9.52,5.04
+TCB018G3D3,AOI221D4,combinational / physical core cell,3300,0,core33,9.52,5.04
+TCB018G3D3,AOI222D0,combinational / physical core cell,3300,0,core33,6.16,5.04
+TCB018G3D3,AOI222D1,combinational / physical core cell,3300,0,core33,6.16,5.04
+TCB018G3D3,AOI222D2,combinational / physical core cell,3300,0,core33,11.2,5.04
+TCB018G3D3,AOI222D4,combinational / physical core cell,3300,0,core33,10.64,5.04
+TCB018G3D3,AOI22D0,combinational / physical core cell,3300,0,core33,4.48,5.04
+TCB018G3D3,AOI22D1,combinational / physical core cell,3300,0,core33,4.48,5.04
+TCB018G3D3,AOI22D2,combinational / physical core cell,3300,0,core33,7.28,5.04
+TCB018G3D3,AOI22D4,combinational / physical core cell,3300,0,core33,15.12,5.04
+TCB018G3D3,AOI31D0,combinational / physical core cell,3300,0,core33,3.92,5.04
+TCB018G3D3,AOI31D1,combinational / physical core cell,3300,0,core33,3.92,5.04
+TCB018G3D3,AOI31D2,combinational / physical core cell,3300,0,core33,7.84,5.04
+TCB018G3D3,AOI31D4,combinational / physical core cell,3300,0,core33,15.12,5.04
+TCB018G3D3,AOI32D0,combinational / physical core cell,3300,0,core33,5.04,5.04
+TCB018G3D3,AOI32D1,combinational / physical core cell,3300,0,core33,5.04,5.04
+TCB018G3D3,AOI32D2,combinational / physical core cell,3300,0,core33,8.96,5.04
+TCB018G3D3,AOI32D4,combinational / physical core cell,3300,0,core33,9.52,5.04
+TCB018G3D3,AOI33D0,combinational / physical core cell,3300,0,core33,5.6,5.04
+TCB018G3D3,AOI33D1,combinational / physical core cell,3300,0,core33,5.6,5.04
+TCB018G3D3,AOI33D2,combinational / physical core cell,3300,0,core33,10.64,5.04
+TCB018G3D3,AOI33D4,combinational / physical core cell,3300,0,core33,9.52,5.04
+TCB018G3D3,BHD,combinational / physical core cell,3300,0,core33,3.36,5.04
+TCB018G3D3,BUFFD0,combinational / physical core cell,3300,0,core33,2.8,5.04
+TCB018G3D3,BUFFD1,combinational / physical core cell,3300,0,core33,2.8,5.04
+TCB018G3D3,BUFFD12,combinational / physical core cell,3300,0,core33,14.0,5.04
+TCB018G3D3,BUFFD16,combinational / physical core cell,3300,0,core33,18.48,5.04
+TCB018G3D3,BUFFD2,combinational / physical core cell,3300,0,core33,3.36,5.04
+TCB018G3D3,BUFFD3,combinational / physical core cell,3300,0,core33,4.48,5.04
+TCB018G3D3,BUFFD4,combinational / physical core cell,3300,0,core33,5.6,5.04
+TCB018G3D3,BUFFD6,combinational / physical core cell,3300,0,core33,7.28,5.04
+TCB018G3D3,BUFFD8,combinational / physical core cell,3300,0,core33,10.08,5.04
+TCB018G3D3,BUFTD0,combinational / physical core cell,3300,0,core33,6.16,5.04
+TCB018G3D3,BUFTD1,combinational / physical core cell,3300,0,core33,6.16,5.04
+TCB018G3D3,BUFTD12,combinational / physical core cell,3300,0,core33,17.92,5.04
+TCB018G3D3,BUFTD2,combinational / physical core cell,3300,0,core33,7.28,5.04
+TCB018G3D3,BUFTD3,combinational / physical core cell,3300,0,core33,7.84,5.04
+TCB018G3D3,BUFTD4,combinational / physical core cell,3300,0,core33,8.96,5.04
+TCB018G3D3,BUFTD6,combinational / physical core cell,3300,0,core33,12.88,5.04
+TCB018G3D3,BUFTD8,combinational / physical core cell,3300,0,core33,14.56,5.04
+TCB018G3D3,CKBD0,clock gate/buffer,3300,0,core33,2.8,5.04
+TCB018G3D3,CKBD1,clock gate/buffer,3300,0,core33,2.8,5.04
+TCB018G3D3,CKBD12,clock gate/buffer,3300,0,core33,13.44,5.04
+TCB018G3D3,CKBD16,clock gate/buffer,3300,0,core33,17.36,5.04
+TCB018G3D3,CKBD2,clock gate/buffer,3300,0,core33,3.36,5.04
+TCB018G3D3,CKBD3,clock gate/buffer,3300,0,core33,4.48,5.04
+TCB018G3D3,CKBD4,clock gate/buffer,3300,0,core33,5.6,5.04
+TCB018G3D3,CKBD6,clock gate/buffer,3300,0,core33,7.28,5.04
+TCB018G3D3,CKBD8,clock gate/buffer,3300,0,core33,9.52,5.04
+TCB018G3D3,CKLNQD1,clock gate/buffer,3300,0,core33,11.2,5.04
+TCB018G3D3,CKLNQD12,clock gate/buffer,3300,0,core33,21.84,5.04
+TCB018G3D3,CKLNQD2,clock gate/buffer,3300,0,core33,11.76,5.04
+TCB018G3D3,CKLNQD3,clock gate/buffer,3300,0,core33,12.88,5.04
+TCB018G3D3,CKLNQD4,clock gate/buffer,3300,0,core33,13.44,5.04
+TCB018G3D3,CKLNQD6,clock gate/buffer,3300,0,core33,16.8,5.04
+TCB018G3D3,CKLNQD8,clock gate/buffer,3300,0,core33,18.48,5.04
+TCB018G3D3,CKMUX2D0,clock gate/buffer,3300,0,core33,5.6,5.04
+TCB018G3D3,CKMUX2D1,clock gate/buffer,3300,0,core33,5.6,5.04
+TCB018G3D3,CKMUX2D2,clock gate/buffer,3300,0,core33,6.72,5.04
+TCB018G3D3,CKMUX2D4,clock gate/buffer,3300,0,core33,10.64,5.04
+TCB018G3D3,CKND0,clock gate/buffer,3300,0,core33,1.68,5.04
+TCB018G3D3,CKND1,clock gate/buffer,3300,0,core33,1.68,5.04
+TCB018G3D3,CKND12,clock gate/buffer,3300,0,core33,10.64,5.04
+TCB018G3D3,CKND16,clock gate/buffer,3300,0,core33,14.0,5.04
+TCB018G3D3,CKND2,clock gate/buffer,3300,0,core33,2.24,5.04
+TCB018G3D3,CKND2D0,clock gate/buffer,3300,0,core33,2.24,5.04
+TCB018G3D3,CKND2D1,clock gate/buffer,3300,0,core33,2.24,5.04
+TCB018G3D3,CKND2D2,clock gate/buffer,3300,0,core33,3.92,5.04
+TCB018G3D3,CKND2D3,clock gate/buffer,3300,0,core33,6.16,5.04
+TCB018G3D3,CKND2D4,clock gate/buffer,3300,0,core33,7.84,5.04
+TCB018G3D3,CKND3,clock gate/buffer,3300,0,core33,3.36,5.04
+TCB018G3D3,CKND4,clock gate/buffer,3300,0,core33,3.92,5.04
+TCB018G3D3,CKND6,clock gate/buffer,3300,0,core33,5.6,5.04
+TCB018G3D3,CKND8,clock gate/buffer,3300,0,core33,7.28,5.04
+TCB018G3D3,CKXOR2D0,clock gate/buffer,3300,0,core33,5.6,5.04
+TCB018G3D3,CKXOR2D1,clock gate/buffer,3300,0,core33,5.6,5.04
+TCB018G3D3,CKXOR2D2,clock gate/buffer,3300,0,core33,6.72,5.04
+TCB018G3D3,CKXOR2D4,clock gate/buffer,3300,0,core33,13.44,5.04
+TCB018G3D3,DCAP,combinational / physical core cell,3300,0,core33,1.68,5.04
+TCB018G3D3,DEL1,combinational / physical core cell,3300,0,core33,5.6,5.04
+TCB018G3D3,DEL2,combinational / physical core cell,3300,0,core33,6.72,5.04
+TCB018G3D3,DEL3,combinational / physical core cell,3300,0,core33,9.52,5.04
+TCB018G3D3,DEL4,combinational / physical core cell,3300,0,core33,11.76,5.04
+TCB018G3D3,DFCND1,flip-flop,3300,0,core33,15.12,5.04
+TCB018G3D3,DFCND2,flip-flop,3300,0,core33,16.8,5.04
+TCB018G3D3,DFCND4,flip-flop,3300,0,core33,22.4,5.04
+TCB018G3D3,DFCNQD1,flip-flop,3300,0,core33,14.0,5.04
+TCB018G3D3,DFCNQD2,flip-flop,3300,0,core33,15.12,5.04
+TCB018G3D3,DFCNQD4,flip-flop,3300,0,core33,17.92,5.04
+TCB018G3D3,DFCSND1,flip-flop,3300,0,core33,17.36,5.04
+TCB018G3D3,DFCSND2,flip-flop,3300,0,core33,19.6,5.04
+TCB018G3D3,DFCSND4,flip-flop,3300,0,core33,22.96,5.04
+TCB018G3D3,DFD1,flip-flop,3300,0,core33,12.88,5.04
+TCB018G3D3,DFD2,flip-flop,3300,0,core33,14.56,5.04
+TCB018G3D3,DFD4,flip-flop,3300,0,core33,19.6,5.04
+TCB018G3D3,DFKCND1,flip-flop,3300,0,core33,13.44,5.04
+TCB018G3D3,DFKCND2,flip-flop,3300,0,core33,15.12,5.04
+TCB018G3D3,DFKCND4,flip-flop,3300,0,core33,20.16,5.04
+TCB018G3D3,DFKCNQD1,flip-flop,3300,0,core33,12.32,5.04
+TCB018G3D3,DFKCNQD2,flip-flop,3300,0,core33,13.44,5.04
+TCB018G3D3,DFKCNQD4,flip-flop,3300,0,core33,15.12,5.04
+TCB018G3D3,DFKCSND1,flip-flop,3300,0,core33,16.24,5.04
+TCB018G3D3,DFKCSND2,flip-flop,3300,0,core33,17.92,5.04
+TCB018G3D3,DFKCSND4,flip-flop,3300,0,core33,22.96,5.04
+TCB018G3D3,DFKSND1,flip-flop,3300,0,core33,15.68,5.04
+TCB018G3D3,DFKSND2,flip-flop,3300,0,core33,17.36,5.04
+TCB018G3D3,DFKSND4,flip-flop,3300,0,core33,22.4,5.04
+TCB018G3D3,DFQD1,flip-flop,3300,0,core33,11.76,5.04
+TCB018G3D3,DFQD2,flip-flop,3300,0,core33,12.32,5.04
+TCB018G3D3,DFQD4,flip-flop,3300,0,core33,14.56,5.04
+TCB018G3D3,DFSND1,flip-flop,3300,0,core33,15.68,5.04
+TCB018G3D3,DFSND2,flip-flop,3300,0,core33,17.36,5.04
+TCB018G3D3,DFSND4,flip-flop,3300,0,core33,20.72,5.04
+TCB018G3D3,DFXD1,flip-flop,3300,0,core33,16.8,5.04
+TCB018G3D3,DFXD2,flip-flop,3300,0,core33,18.48,5.04
+TCB018G3D3,DFXD4,flip-flop,3300,0,core33,23.52,5.04
+TCB018G3D3,FA1D1,combinational / physical core cell,3300,0,core33,18.48,5.04
+TCB018G3D3,FA1D2,combinational / physical core cell,3300,0,core33,19.6,5.04
+TCB018G3D3,FA1D4,combinational / physical core cell,3300,0,core33,25.76,5.04
+TCB018G3D3,HA1D1,combinational / physical core cell,3300,0,core33,10.64,5.04
+TCB018G3D3,HA1D2,combinational / physical core cell,3300,0,core33,11.76,5.04
+TCB018G3D3,HA1D4,combinational / physical core cell,3300,0,core33,18.48,5.04
+TCB018G3D3,IIND4D0,combinational / physical core cell,3300,0,core33,6.16,5.04
+TCB018G3D3,IIND4D1,combinational / physical core cell,3300,0,core33,6.16,5.04
+TCB018G3D3,IIND4D2,combinational / physical core cell,3300,0,core33,11.2,5.04
+TCB018G3D3,IIND4D4,combinational / physical core cell,3300,0,core33,19.6,5.04
+TCB018G3D3,IINR4D0,combinational / physical core cell,3300,0,core33,6.16,5.04
+TCB018G3D3,IINR4D1,combinational / physical core cell,3300,0,core33,8.4,5.04
+TCB018G3D3,IINR4D2,combinational / physical core cell,3300,0,core33,14.0,5.04
+TCB018G3D3,IINR4D4,combinational / physical core cell,3300,0,core33,25.76,5.04
+TCB018G3D3,IND2D0,combinational / physical core cell,3300,0,core33,3.36,5.04
+TCB018G3D3,IND2D1,combinational / physical core cell,3300,0,core33,3.36,5.04
+TCB018G3D3,IND2D2,combinational / physical core cell,3300,0,core33,5.04,5.04
+TCB018G3D3,IND2D4,combinational / physical core cell,3300,0,core33,10.08,5.04
+TCB018G3D3,IND3D0,combinational / physical core cell,3300,0,core33,3.92,5.04
+TCB018G3D3,IND3D1,combinational / physical core cell,3300,0,core33,3.92,5.04
+TCB018G3D3,IND3D2,combinational / physical core cell,3300,0,core33,7.84,5.04
+TCB018G3D3,IND3D4,combinational / physical core cell,3300,0,core33,13.44,5.04
+TCB018G3D3,IND4D0,combinational / physical core cell,3300,0,core33,5.04,5.04
+TCB018G3D3,IND4D1,combinational / physical core cell,3300,0,core33,5.04,5.04
+TCB018G3D3,IND4D2,combinational / physical core cell,3300,0,core33,10.08,5.04
+TCB018G3D3,IND4D4,combinational / physical core cell,3300,0,core33,17.92,5.04
+TCB018G3D3,INR2D0,combinational / physical core cell,3300,0,core33,3.36,5.04
+TCB018G3D3,INR2D1,combinational / physical core cell,3300,0,core33,3.36,5.04
+TCB018G3D3,INR2D2,combinational / physical core cell,3300,0,core33,5.04,5.04
+TCB018G3D3,INR2D4,combinational / physical core cell,3300,0,core33,8.96,5.04
+TCB018G3D3,INR3D0,combinational / physical core cell,3300,0,core33,4.48,5.04
+TCB018G3D3,INR3D1,combinational / physical core cell,3300,0,core33,6.16,5.04
+TCB018G3D3,INR3D2,combinational / physical core cell,3300,0,core33,6.72,5.04
+TCB018G3D3,INR3D4,combinational / physical core cell,3300,0,core33,12.88,5.04
+TCB018G3D3,INR4D0,combinational / physical core cell,3300,0,core33,5.04,5.04
+TCB018G3D3,INR4D1,combinational / physical core cell,3300,0,core33,7.84,5.04
+TCB018G3D3,INR4D2,combinational / physical core cell,3300,0,core33,12.32,5.04
+TCB018G3D3,INR4D4,combinational / physical core cell,3300,0,core33,23.52,5.04
+TCB018G3D3,INVD0,combinational / physical core cell,3300,0,core33,1.68,5.04
+TCB018G3D3,INVD1,combinational / physical core cell,3300,0,core33,1.68,5.04
+TCB018G3D3,INVD12,combinational / physical core cell,3300,0,core33,10.64,5.04
+TCB018G3D3,INVD16,combinational / physical core cell,3300,0,core33,14.0,5.04
+TCB018G3D3,INVD2,combinational / physical core cell,3300,0,core33,2.24,5.04
+TCB018G3D3,INVD3,combinational / physical core cell,3300,0,core33,3.36,5.04
+TCB018G3D3,INVD4,combinational / physical core cell,3300,0,core33,3.92,5.04
+TCB018G3D3,INVD6,combinational / physical core cell,3300,0,core33,5.6,5.04
+TCB018G3D3,INVD8,combinational / physical core cell,3300,0,core33,7.28,5.04
+TCB018G3D3,LHCND1,latch,3300,0,core33,12.32,5.04
+TCB018G3D3,LHCND2,latch,3300,0,core33,13.44,5.04
+TCB018G3D3,LHCND4,latch,3300,0,core33,17.36,5.04
+TCB018G3D3,LHCSND1,latch,3300,0,core33,12.88,5.04
+TCB018G3D3,LHCSND2,latch,3300,0,core33,14.0,5.04
+TCB018G3D3,LHCSND4,latch,3300,0,core33,19.04,5.04
+TCB018G3D3,LHD1,latch,3300,0,core33,9.52,5.04
+TCB018G3D3,LHD2,latch,3300,0,core33,11.2,5.04
+TCB018G3D3,LHD4,latch,3300,0,core33,14.56,5.04
+TCB018G3D3,LHQD1,latch,3300,0,core33,8.4,5.04
+TCB018G3D3,LHQD2,latch,3300,0,core33,9.52,5.04
+TCB018G3D3,LHQD4,latch,3300,0,core33,11.2,5.04
+TCB018G3D3,LHSND1,latch,3300,0,core33,11.2,5.04
+TCB018G3D3,LHSND2,latch,3300,0,core33,12.32,5.04
+TCB018G3D3,LHSND4,latch,3300,0,core33,17.36,5.04
+TCB018G3D3,LHSNQD4,latch,3300,0,core33,13.44,5.04
+TCB018G3D3,LNCND1,latch,3300,0,core33,12.32,5.04
+TCB018G3D3,LNCND2,latch,3300,0,core33,13.44,5.04
+TCB018G3D3,LNCND4,latch,3300,0,core33,17.36,5.04
+TCB018G3D3,LNCSND1,latch,3300,0,core33,12.88,5.04
+TCB018G3D3,LNCSND2,latch,3300,0,core33,14.0,5.04
+TCB018G3D3,LNCSND4,latch,3300,0,core33,19.04,5.04
+TCB018G3D3,LND1,latch,3300,0,core33,9.52,5.04
+TCB018G3D3,LND2,latch,3300,0,core33,11.2,5.04
+TCB018G3D3,LND4,latch,3300,0,core33,14.56,5.04
+TCB018G3D3,LNSND1,latch,3300,0,core33,11.2,5.04
+TCB018G3D3,LNSND2,latch,3300,0,core33,12.32,5.04
+TCB018G3D3,LNSND4,latch,3300,0,core33,17.36,5.04
+TCB018G3D3,MAOI222D0,combinational / physical core cell,3300,0,core33,5.04,5.04
+TCB018G3D3,MAOI222D1,combinational / physical core cell,3300,0,core33,5.04,5.04
+TCB018G3D3,MAOI222D2,combinational / physical core cell,3300,0,core33,8.4,5.04
+TCB018G3D3,MAOI222D4,combinational / physical core cell,3300,0,core33,10.08,5.04
+TCB018G3D3,MAOI22D0,combinational / physical core cell,3300,0,core33,5.04,5.04
+TCB018G3D3,MAOI22D1,combinational / physical core cell,3300,0,core33,5.04,5.04
+TCB018G3D3,MAOI22D2,combinational / physical core cell,3300,0,core33,7.28,5.04
+TCB018G3D3,MAOI22D4,combinational / physical core cell,3300,0,core33,8.96,5.04
+TCB018G3D3,MOAI22D0,combinational / physical core cell,3300,0,core33,5.04,5.04
+TCB018G3D3,MOAI22D1,combinational / physical core cell,3300,0,core33,5.04,5.04
+TCB018G3D3,MOAI22D2,combinational / physical core cell,3300,0,core33,7.28,5.04
+TCB018G3D3,MOAI22D4,combinational / physical core cell,3300,0,core33,8.96,5.04
+TCB018G3D3,MUX2D0,combinational / physical core cell,3300,0,core33,5.6,5.04
+TCB018G3D3,MUX2D1,combinational / physical core cell,3300,0,core33,5.6,5.04
+TCB018G3D3,MUX2D2,combinational / physical core cell,3300,0,core33,6.72,5.04
+TCB018G3D3,MUX2D4,combinational / physical core cell,3300,0,core33,11.2,5.04
+TCB018G3D3,MUX2ND0,combinational / physical core cell,3300,0,core33,5.04,5.04
+TCB018G3D3,MUX2ND1,combinational / physical core cell,3300,0,core33,7.28,5.04
+TCB018G3D3,MUX2ND2,combinational / physical core cell,3300,0,core33,7.84,5.04
+TCB018G3D3,MUX2ND4,combinational / physical core cell,3300,0,core33,12.88,5.04
+TCB018G3D3,MUX3D0,combinational / physical core cell,3300,0,core33,9.52,5.04
+TCB018G3D3,MUX3D1,combinational / physical core cell,3300,0,core33,9.52,5.04
+TCB018G3D3,MUX3D2,combinational / physical core cell,3300,0,core33,10.64,5.04
+TCB018G3D3,MUX3D4,combinational / physical core cell,3300,0,core33,16.8,5.04
+TCB018G3D3,MUX3ND0,combinational / physical core cell,3300,0,core33,8.96,5.04
+TCB018G3D3,MUX3ND1,combinational / physical core cell,3300,0,core33,11.2,5.04
+TCB018G3D3,MUX3ND2,combinational / physical core cell,3300,0,core33,11.76,5.04
+TCB018G3D3,MUX3ND4,combinational / physical core cell,3300,0,core33,17.36,5.04
+TCB018G3D3,MUX4D0,combinational / physical core cell,3300,0,core33,13.44,5.04
+TCB018G3D3,MUX4D1,combinational / physical core cell,3300,0,core33,13.44,5.04
+TCB018G3D3,MUX4D2,combinational / physical core cell,3300,0,core33,20.16,5.04
+TCB018G3D3,MUX4D4,combinational / physical core cell,3300,0,core33,21.84,5.04
+TCB018G3D3,MUX4ND0,combinational / physical core cell,3300,0,core33,12.32,5.04
+TCB018G3D3,MUX4ND1,combinational / physical core cell,3300,0,core33,14.0,5.04
+TCB018G3D3,MUX4ND2,combinational / physical core cell,3300,0,core33,15.12,5.04
+TCB018G3D3,MUX4ND4,combinational / physical core cell,3300,0,core33,25.2,5.04
+TCB018G3D3,ND2D0,combinational / physical core cell,3300,0,core33,2.24,5.04
+TCB018G3D3,ND2D1,combinational / physical core cell,3300,0,core33,2.24,5.04
+TCB018G3D3,ND2D2,combinational / physical core cell,3300,0,core33,3.92,5.04
+TCB018G3D3,ND2D3,combinational / physical core cell,3300,0,core33,6.16,5.04
+TCB018G3D3,ND2D4,combinational / physical core cell,3300,0,core33,7.84,5.04
+TCB018G3D3,ND3D0,combinational / physical core cell,3300,0,core33,3.36,5.04
+TCB018G3D3,ND3D1,combinational / physical core cell,3300,0,core33,3.36,5.04
+TCB018G3D3,ND3D2,combinational / physical core cell,3300,0,core33,5.6,5.04
+TCB018G3D3,ND3D3,combinational / physical core cell,3300,0,core33,8.96,5.04
+TCB018G3D3,ND3D4,combinational / physical core cell,3300,0,core33,11.76,5.04
+TCB018G3D3,ND4D0,combinational / physical core cell,3300,0,core33,3.92,5.04
+TCB018G3D3,ND4D1,combinational / physical core cell,3300,0,core33,3.92,5.04
+TCB018G3D3,ND4D2,combinational / physical core cell,3300,0,core33,8.4,5.04
+TCB018G3D3,ND4D3,combinational / physical core cell,3300,0,core33,11.2,5.04
+TCB018G3D3,ND4D4,combinational / physical core cell,3300,0,core33,15.68,5.04
+TCB018G3D3,NR2D0,combinational / physical core cell,3300,0,core33,2.24,5.04
+TCB018G3D3,NR2D1,combinational / physical core cell,3300,0,core33,2.24,5.04
+TCB018G3D3,NR2D2,combinational / physical core cell,3300,0,core33,3.92,5.04
+TCB018G3D3,NR2D3,combinational / physical core cell,3300,0,core33,5.6,5.04
+TCB018G3D3,NR2D4,combinational / physical core cell,3300,0,core33,7.28,5.04
+TCB018G3D3,NR3D0,combinational / physical core cell,3300,0,core33,3.36,5.04
+TCB018G3D3,NR3D1,combinational / physical core cell,3300,0,core33,5.04,5.04
+TCB018G3D3,NR3D2,combinational / physical core cell,3300,0,core33,8.4,5.04
+TCB018G3D3,NR3D3,combinational / physical core cell,3300,0,core33,13.44,5.04
+TCB018G3D3,NR3D4,combinational / physical core cell,3300,0,core33,16.24,5.04
+TCB018G3D3,NR4D0,combinational / physical core cell,3300,0,core33,3.92,5.04
+TCB018G3D3,NR4D1,combinational / physical core cell,3300,0,core33,6.16,5.04
+TCB018G3D3,NR4D2,combinational / physical core cell,3300,0,core33,10.64,5.04
+TCB018G3D3,NR4D3,combinational / physical core cell,3300,0,core33,17.36,5.04
+TCB018G3D3,NR4D4,combinational / physical core cell,3300,0,core33,21.28,5.04
+TCB018G3D3,OA21D0,combinational / physical core cell,3300,0,core33,4.48,5.04
+TCB018G3D3,OA21D1,combinational / physical core cell,3300,0,core33,4.48,5.04
+TCB018G3D3,OA21D2,combinational / physical core cell,3300,0,core33,5.04,5.04
+TCB018G3D3,OA21D4,combinational / physical core cell,3300,0,core33,9.52,5.04
+TCB018G3D3,OA22D0,combinational / physical core cell,3300,0,core33,5.6,5.04
+TCB018G3D3,OA22D1,combinational / physical core cell,3300,0,core33,5.6,5.04
+TCB018G3D3,OA22D2,combinational / physical core cell,3300,0,core33,6.72,5.04
+TCB018G3D3,OA22D4,combinational / physical core cell,3300,0,core33,11.76,5.04
+TCB018G3D3,OAI211D0,combinational / physical core cell,3300,0,core33,3.92,5.04
+TCB018G3D3,OAI211D1,combinational / physical core cell,3300,0,core33,3.92,5.04
+TCB018G3D3,OAI211D2,combinational / physical core cell,3300,0,core33,8.4,5.04
+TCB018G3D3,OAI211D4,combinational / physical core cell,3300,0,core33,15.68,5.04
+TCB018G3D3,OAI21D0,combinational / physical core cell,3300,0,core33,3.36,5.04
+TCB018G3D3,OAI21D1,combinational / physical core cell,3300,0,core33,3.36,5.04
+TCB018G3D3,OAI21D2,combinational / physical core cell,3300,0,core33,6.16,5.04
+TCB018G3D3,OAI21D4,combinational / physical core cell,3300,0,core33,11.76,5.04
+TCB018G3D3,OAI221D0,combinational / physical core cell,3300,0,core33,5.6,5.04
+TCB018G3D3,OAI221D1,combinational / physical core cell,3300,0,core33,5.6,5.04
+TCB018G3D3,OAI221D2,combinational / physical core cell,3300,0,core33,10.08,5.04
+TCB018G3D3,OAI221D4,combinational / physical core cell,3300,0,core33,10.08,5.04
+TCB018G3D3,OAI222D0,combinational / physical core cell,3300,0,core33,6.72,5.04
+TCB018G3D3,OAI222D1,combinational / physical core cell,3300,0,core33,6.72,5.04
+TCB018G3D3,OAI222D2,combinational / physical core cell,3300,0,core33,11.76,5.04
+TCB018G3D3,OAI222D4,combinational / physical core cell,3300,0,core33,11.2,5.04
+TCB018G3D3,OAI22D0,combinational / physical core cell,3300,0,core33,4.48,5.04
+TCB018G3D3,OAI22D1,combinational / physical core cell,3300,0,core33,4.48,5.04
+TCB018G3D3,OAI22D2,combinational / physical core cell,3300,0,core33,7.84,5.04
+TCB018G3D3,OAI22D4,combinational / physical core cell,3300,0,core33,15.12,5.04
+TCB018G3D3,OAI31D0,combinational / physical core cell,3300,0,core33,4.48,5.04
+TCB018G3D3,OAI31D1,combinational / physical core cell,3300,0,core33,4.48,5.04
+TCB018G3D3,OAI31D2,combinational / physical core cell,3300,0,core33,7.84,5.04
+TCB018G3D3,OAI31D4,combinational / physical core cell,3300,0,core33,15.68,5.04
+TCB018G3D3,OAI32D0,combinational / physical core cell,3300,0,core33,5.04,5.04
+TCB018G3D3,OAI32D1,combinational / physical core cell,3300,0,core33,5.04,5.04
+TCB018G3D3,OAI32D2,combinational / physical core cell,3300,0,core33,9.52,5.04
+TCB018G3D3,OAI32D4,combinational / physical core cell,3300,0,core33,10.08,5.04
+TCB018G3D3,OAI33D0,combinational / physical core cell,3300,0,core33,6.16,5.04
+TCB018G3D3,OAI33D1,combinational / physical core cell,3300,0,core33,6.16,5.04
+TCB018G3D3,OAI33D2,combinational / physical core cell,3300,0,core33,11.2,5.04
+TCB018G3D3,OAI33D4,combinational / physical core cell,3300,0,core33,10.08,5.04
+TCB018G3D3,OR2D0,combinational / physical core cell,3300,0,core33,3.36,5.04
+TCB018G3D3,OR2D1,combinational / physical core cell,3300,0,core33,3.36,5.04
+TCB018G3D3,OR2D2,combinational / physical core cell,3300,0,core33,3.92,5.04
+TCB018G3D3,OR2D4,combinational / physical core cell,3300,0,core33,6.72,5.04
+TCB018G3D3,OR3D0,combinational / physical core cell,3300,0,core33,4.48,5.04
+TCB018G3D3,OR3D1,combinational / physical core cell,3300,0,core33,4.48,5.04
+TCB018G3D3,OR3D2,combinational / physical core cell,3300,0,core33,5.04,5.04
+TCB018G3D3,OR3D4,combinational / physical core cell,3300,0,core33,7.84,5.04
+TCB018G3D3,OR4D0,combinational / physical core cell,3300,0,core33,5.04,5.04
+TCB018G3D3,OR4D1,combinational / physical core cell,3300,0,core33,5.04,5.04
+TCB018G3D3,OR4D2,combinational / physical core cell,3300,0,core33,5.6,5.04
+TCB018G3D3,OR4D4,combinational / physical core cell,3300,0,core33,10.64,5.04
+TCB018G3D3,SDFCND1,flip-flop,3300,0,core33,19.04,5.04
+TCB018G3D3,SDFCND2,flip-flop,3300,0,core33,21.84,5.04
+TCB018G3D3,SDFCND4,flip-flop,3300,0,core33,26.32,5.04
+TCB018G3D3,SDFCNQD1,flip-flop,3300,0,core33,17.92,5.04
+TCB018G3D3,SDFCNQD2,flip-flop,3300,0,core33,20.16,5.04
+TCB018G3D3,SDFCNQD4,flip-flop,3300,0,core33,21.84,5.04
+TCB018G3D3,SDFCSND1,flip-flop,3300,0,core33,21.28,5.04
+TCB018G3D3,SDFCSND2,flip-flop,3300,0,core33,22.96,5.04
+TCB018G3D3,SDFCSND4,flip-flop,3300,0,core33,27.44,5.04
+TCB018G3D3,SDFD1,flip-flop,3300,0,core33,16.8,5.04
+TCB018G3D3,SDFD2,flip-flop,3300,0,core33,18.48,5.04
+TCB018G3D3,SDFD4,flip-flop,3300,0,core33,21.84,5.04
+TCB018G3D3,SDFKCND1,flip-flop,3300,0,core33,19.6,5.04
+TCB018G3D3,SDFKCND2,flip-flop,3300,0,core33,20.72,5.04
+TCB018G3D3,SDFKCND4,flip-flop,3300,0,core33,25.2,5.04
+TCB018G3D3,SDFKCNQD1,flip-flop,3300,0,core33,18.48,5.04
+TCB018G3D3,SDFKCNQD2,flip-flop,3300,0,core33,19.04,5.04
+TCB018G3D3,SDFKCNQD4,flip-flop,3300,0,core33,21.84,5.04
+TCB018G3D3,SDFKCSND1,flip-flop,3300,0,core33,21.84,5.04
+TCB018G3D3,SDFKCSND2,flip-flop,3300,0,core33,23.52,5.04
+TCB018G3D3,SDFKCSND4,flip-flop,3300,0,core33,26.88,5.04
+TCB018G3D3,SDFKSND1,flip-flop,3300,0,core33,21.28,5.04
+TCB018G3D3,SDFKSND2,flip-flop,3300,0,core33,22.96,5.04
+TCB018G3D3,SDFKSND4,flip-flop,3300,0,core33,26.32,5.04
+TCB018G3D3,SDFQD1,flip-flop,3300,0,core33,15.68,5.04
+TCB018G3D3,SDFQD2,flip-flop,3300,0,core33,16.8,5.04
+TCB018G3D3,SDFQD4,flip-flop,3300,0,core33,18.48,5.04
+TCB018G3D3,SDFSND1,flip-flop,3300,0,core33,19.6,5.04
+TCB018G3D3,SDFSND2,flip-flop,3300,0,core33,21.28,5.04
+TCB018G3D3,SDFSND4,flip-flop,3300,0,core33,24.64,5.04
+TCB018G3D3,SDFXD1,flip-flop,3300,0,core33,22.96,5.04
+TCB018G3D3,SDFXD2,flip-flop,3300,0,core33,24.64,5.04
+TCB018G3D3,SDFXD4,flip-flop,3300,0,core33,29.12,5.04
+TCB018G3D3,TIEH,combinational / physical core cell,3300,0,core33,1.68,5.04
+TCB018G3D3,TIEL,combinational / physical core cell,3300,0,core33,1.68,5.04
+TCB018G3D3,XNR2D0,combinational / physical core cell,3300,0,core33,6.16,5.04
+TCB018G3D3,XNR2D1,combinational / physical core cell,3300,0,core33,6.16,5.04
+TCB018G3D3,XNR2D2,combinational / physical core cell,3300,0,core33,6.72,5.04
+TCB018G3D3,XNR2D4,combinational / physical core cell,3300,0,core33,12.88,5.04
+TCB018G3D3,XNR3D0,combinational / physical core cell,3300,0,core33,10.64,5.04
+TCB018G3D3,XNR3D1,combinational / physical core cell,3300,0,core33,10.64,5.04
+TCB018G3D3,XNR3D2,combinational / physical core cell,3300,0,core33,11.76,5.04
+TCB018G3D3,XNR3D4,combinational / physical core cell,3300,0,core33,17.36,5.04
+TCB018G3D3,XOR2D0,combinational / physical core cell,3300,0,core33,6.16,5.04
+TCB018G3D3,XOR2D1,combinational / physical core cell,3300,0,core33,6.16,5.04
+TCB018G3D3,XOR2D2,combinational / physical core cell,3300,0,core33,6.72,5.04
+TCB018G3D3,XOR2D4,combinational / physical core cell,3300,0,core33,12.88,5.04
+TCB018G3D3,XOR3D0,combinational / physical core cell,3300,0,core33,10.64,5.04
+TCB018G3D3,XOR3D1,combinational / physical core cell,3300,0,core33,10.64,5.04
+TCB018G3D3,XOR3D2,combinational / physical core cell,3300,0,core33,11.76,5.04
+TCB018G3D3,XOR3D4,combinational / physical core cell,3300,0,core33,17.36,5.04
+TCB018G3D3 physical,FILL1,combinational / physical core cell,3300,0,core33_lef,0.56,5.04
+TCB018G3D3 physical,FILL16,combinational / physical core cell,3300,0,core33_lef,8.96,5.04
+TCB018G3D3 physical,FILL2,combinational / physical core cell,3300,0,core33_lef,1.12,5.04
+TCB018G3D3 physical,FILL32,combinational / physical core cell,3300,0,core33_lef,17.92,5.04
+TCB018G3D3 physical,FILL4,combinational / physical core cell,3300,0,core33_lef,2.24,5.04
+TCB018G3D3 physical,FILL64,combinational / physical core cell,3300,0,core33_lef,35.84,5.04
+TCB018G3D3 physical,FILL8,combinational / physical core cell,3300,0,core33_lef,4.48,5.04
+TCB018GBWP7T,AN2D0BWP7T,combinational / physical core cell,1800,0,core18,2.8,3.92
+TCB018GBWP7T,AN2D1BWP7T,combinational / physical core cell,1800,0,core18,2.8,3.92
+TCB018GBWP7T,AN2D2BWP7T,combinational / physical core cell,1800,0,core18,3.92,3.92
+TCB018GBWP7T,AN2D4BWP7T,combinational / physical core cell,1800,0,core18,6.72,3.92
+TCB018GBWP7T,AN2XD1BWP7T,combinational / physical core cell,1800,0,core18,3.36,3.92
+TCB018GBWP7T,AN3D0BWP7T,combinational / physical core cell,1800,0,core18,3.36,3.92
+TCB018GBWP7T,AN3D1BWP7T,combinational / physical core cell,1800,0,core18,3.36,3.92
+TCB018GBWP7T,AN3D2BWP7T,combinational / physical core cell,1800,0,core18,4.48,3.92
+TCB018GBWP7T,AN3D4BWP7T,combinational / physical core cell,1800,0,core18,8.4,3.92
+TCB018GBWP7T,AN3XD1BWP7T,combinational / physical core cell,1800,0,core18,3.92,3.92
+TCB018GBWP7T,AN4D0BWP7T,combinational / physical core cell,1800,0,core18,3.92,3.92
+TCB018GBWP7T,AN4D1BWP7T,combinational / physical core cell,1800,0,core18,3.92,3.92
+TCB018GBWP7T,AN4D2BWP7T,combinational / physical core cell,1800,0,core18,5.04,3.92
+TCB018GBWP7T,AN4D4BWP7T,combinational / physical core cell,1800,0,core18,10.08,3.92
+TCB018GBWP7T,AN4XD1BWP7T,combinational / physical core cell,1800,0,core18,4.48,3.92
+TCB018GBWP7T,ANTENNABWP7T,combinational / physical core cell,1800,0,core18,1.12,3.92
+TCB018GBWP7T,AO211D0BWP7T,combinational / physical core cell,1800,0,core18,3.92,3.92
+TCB018GBWP7T,AO211D1BWP7T,combinational / physical core cell,1800,0,core18,4.48,3.92
+TCB018GBWP7T,AO211D2BWP7T,combinational / physical core cell,1800,0,core18,5.04,3.92
+TCB018GBWP7T,AO21D0BWP7T,combinational / physical core cell,1800,0,core18,3.36,3.92
+TCB018GBWP7T,AO21D1BWP7T,combinational / physical core cell,1800,0,core18,3.92,3.92
+TCB018GBWP7T,AO21D2BWP7T,combinational / physical core cell,1800,0,core18,4.48,3.92
+TCB018GBWP7T,AO221D0BWP7T,combinational / physical core cell,1800,0,core18,5.04,3.92
+TCB018GBWP7T,AO221D1BWP7T,combinational / physical core cell,1800,0,core18,5.6,3.92
+TCB018GBWP7T,AO221D2BWP7T,combinational / physical core cell,1800,0,core18,6.72,3.92
+TCB018GBWP7T,AO222D0BWP7T,combinational / physical core cell,1800,0,core18,6.16,3.92
+TCB018GBWP7T,AO222D1BWP7T,combinational / physical core cell,1800,0,core18,6.72,3.92
+TCB018GBWP7T,AO222D2BWP7T,combinational / physical core cell,1800,0,core18,7.28,3.92
+TCB018GBWP7T,AO22D0BWP7T,combinational / physical core cell,1800,0,core18,4.48,3.92
+TCB018GBWP7T,AO22D1BWP7T,combinational / physical core cell,1800,0,core18,5.04,3.92
+TCB018GBWP7T,AO22D2BWP7T,combinational / physical core cell,1800,0,core18,5.6,3.92
+TCB018GBWP7T,AO31D0BWP7T,combinational / physical core cell,1800,0,core18,4.48,3.92
+TCB018GBWP7T,AO31D1BWP7T,combinational / physical core cell,1800,0,core18,4.48,3.92
+TCB018GBWP7T,AO31D2BWP7T,combinational / physical core cell,1800,0,core18,5.04,3.92
+TCB018GBWP7T,AO32D0BWP7T,combinational / physical core cell,1800,0,core18,5.6,3.92
+TCB018GBWP7T,AO32D1BWP7T,combinational / physical core cell,1800,0,core18,5.6,3.92
+TCB018GBWP7T,AO32D2BWP7T,combinational / physical core cell,1800,0,core18,6.72,3.92
+TCB018GBWP7T,AO33D0BWP7T,combinational / physical core cell,1800,0,core18,5.6,3.92
+TCB018GBWP7T,AO33D1BWP7T,combinational / physical core cell,1800,0,core18,6.16,3.92
+TCB018GBWP7T,AO33D2BWP7T,combinational / physical core cell,1800,0,core18,6.72,3.92
+TCB018GBWP7T,AOI211D0BWP7T,combinational / physical core cell,1800,0,core18,3.36,3.92
+TCB018GBWP7T,AOI211D1BWP7T,combinational / physical core cell,1800,0,core18,3.36,3.92
+TCB018GBWP7T,AOI211D2BWP7T,combinational / physical core cell,1800,0,core18,6.16,3.92
+TCB018GBWP7T,AOI211XD0BWP7T,combinational / physical core cell,1800,0,core18,3.36,3.92
+TCB018GBWP7T,AOI211XD1BWP7T,combinational / physical core cell,1800,0,core18,6.72,3.92
+TCB018GBWP7T,AOI211XD2BWP7T,combinational / physical core cell,1800,0,core18,12.88,3.92
+TCB018GBWP7T,AOI21D0BWP7T,combinational / physical core cell,1800,0,core18,2.8,3.92
+TCB018GBWP7T,AOI21D1BWP7T,combinational / physical core cell,1800,0,core18,3.36,3.92
+TCB018GBWP7T,AOI21D2BWP7T,combinational / physical core cell,1800,0,core18,5.04,3.92
+TCB018GBWP7T,AOI221D0BWP7T,combinational / physical core cell,1800,0,core18,4.48,3.92
+TCB018GBWP7T,AOI221D1BWP7T,combinational / physical core cell,1800,0,core18,5.04,3.92
+TCB018GBWP7T,AOI221D2BWP7T,combinational / physical core cell,1800,0,core18,8.96,3.92
+TCB018GBWP7T,AOI222D0BWP7T,combinational / physical core cell,1800,0,core18,5.04,3.92
+TCB018GBWP7T,AOI222D1BWP7T,combinational / physical core cell,1800,0,core18,5.6,3.92
+TCB018GBWP7T,AOI222D2BWP7T,combinational / physical core cell,1800,0,core18,10.08,3.92
+TCB018GBWP7T,AOI22D0BWP7T,combinational / physical core cell,1800,0,core18,3.36,3.92
+TCB018GBWP7T,AOI22D1BWP7T,combinational / physical core cell,1800,0,core18,3.92,3.92
+TCB018GBWP7T,AOI22D2BWP7T,combinational / physical core cell,1800,0,core18,6.72,3.92
+TCB018GBWP7T,AOI31D0BWP7T,combinational / physical core cell,1800,0,core18,3.36,3.92
+TCB018GBWP7T,AOI31D1BWP7T,combinational / physical core cell,1800,0,core18,3.92,3.92
+TCB018GBWP7T,AOI31D2BWP7T,combinational / physical core cell,1800,0,core18,6.72,3.92
+TCB018GBWP7T,AOI32D0BWP7T,combinational / physical core cell,1800,0,core18,4.48,3.92
+TCB018GBWP7T,AOI32D1BWP7T,combinational / physical core cell,1800,0,core18,4.48,3.92
+TCB018GBWP7T,AOI32D2BWP7T,combinational / physical core cell,1800,0,core18,8.4,3.92
+TCB018GBWP7T,AOI33D0BWP7T,combinational / physical core cell,1800,0,core18,5.04,3.92
+TCB018GBWP7T,AOI33D1BWP7T,combinational / physical core cell,1800,0,core18,5.04,3.92
+TCB018GBWP7T,AOI33D2BWP7T,combinational / physical core cell,1800,0,core18,9.52,3.92
+TCB018GBWP7T,BHDBWP7T,combinational / physical core cell,1800,0,core18,2.8,3.92
+TCB018GBWP7T,BUFFD0BWP7T,combinational / physical core cell,1800,0,core18,2.24,3.92
+TCB018GBWP7T,BUFFD10BWP7T,combinational / physical core cell,1800,0,core18,10.64,3.92
+TCB018GBWP7T,BUFFD12BWP7T,combinational / physical core cell,1800,0,core18,12.32,3.92
+TCB018GBWP7T,BUFFD1BWP7T,combinational / physical core cell,1800,0,core18,2.24,3.92
+TCB018GBWP7T,BUFFD1P5BWP7T,combinational / physical core cell,1800,0,core18,2.8,3.92
+TCB018GBWP7T,BUFFD2BWP7T,combinational / physical core cell,1800,0,core18,3.36,3.92
+TCB018GBWP7T,BUFFD2P5BWP7T,combinational / physical core cell,1800,0,core18,3.92,3.92
+TCB018GBWP7T,BUFFD3BWP7T,combinational / physical core cell,1800,0,core18,3.92,3.92
+TCB018GBWP7T,BUFFD4BWP7T,combinational / physical core cell,1800,0,core18,5.04,3.92
+TCB018GBWP7T,BUFFD5BWP7T,combinational / physical core cell,1800,0,core18,6.16,3.92
+TCB018GBWP7T,BUFFD6BWP7T,combinational / physical core cell,1800,0,core18,6.72,3.92
+TCB018GBWP7T,BUFFD8BWP7T,combinational / physical core cell,1800,0,core18,8.96,3.92
+TCB018GBWP7T,BUFTD0BWP7T,combinational / physical core cell,1800,0,core18,5.6,3.92
+TCB018GBWP7T,BUFTD1BWP7T,combinational / physical core cell,1800,0,core18,5.6,3.92
+TCB018GBWP7T,BUFTD2BWP7T,combinational / physical core cell,1800,0,core18,6.16,3.92
+TCB018GBWP7T,BUFTD3BWP7T,combinational / physical core cell,1800,0,core18,7.28,3.92
+TCB018GBWP7T,BUFTD4BWP7T,combinational / physical core cell,1800,0,core18,7.84,3.92
+TCB018GBWP7T,BUFTD6BWP7T,combinational / physical core cell,1800,0,core18,11.2,3.92
+TCB018GBWP7T,BUFTD8BWP7T,combinational / physical core cell,1800,0,core18,12.88,3.92
+TCB018GBWP7T,CKAN2D0BWP7T,clock gate/buffer,1800,0,core18,2.8,3.92
+TCB018GBWP7T,CKAN2D1BWP7T,clock gate/buffer,1800,0,core18,2.8,3.92
+TCB018GBWP7T,CKAN2D2BWP7T,clock gate/buffer,1800,0,core18,3.92,3.92
+TCB018GBWP7T,CKAN2D4BWP7T,clock gate/buffer,1800,0,core18,6.72,3.92
+TCB018GBWP7T,CKAN2D8BWP7T,clock gate/buffer,1800,0,core18,10.08,3.92
+TCB018GBWP7T,CKBD0BWP7T,clock gate/buffer,1800,0,core18,2.24,3.92
+TCB018GBWP7T,CKBD10BWP7T,clock gate/buffer,1800,0,core18,11.76,3.92
+TCB018GBWP7T,CKBD12BWP7T,clock gate/buffer,1800,0,core18,12.32,3.92
+TCB018GBWP7T,CKBD1BWP7T,clock gate/buffer,1800,0,core18,2.24,3.92
+TCB018GBWP7T,CKBD2BWP7T,clock gate/buffer,1800,0,core18,3.36,3.92
+TCB018GBWP7T,CKBD3BWP7T,clock gate/buffer,1800,0,core18,4.48,3.92
+TCB018GBWP7T,CKBD4BWP7T,clock gate/buffer,1800,0,core18,5.04,3.92
+TCB018GBWP7T,CKBD6BWP7T,clock gate/buffer,1800,0,core18,7.28,3.92
+TCB018GBWP7T,CKBD8BWP7T,clock gate/buffer,1800,0,core18,8.96,3.92
+TCB018GBWP7T,CKLHQD1BWP7T,clock gate/buffer,1800,0,core18,11.2,3.92
+TCB018GBWP7T,CKLHQD2BWP7T,clock gate/buffer,1800,0,core18,11.76,3.92
+TCB018GBWP7T,CKLHQD4BWP7T,clock gate/buffer,1800,0,core18,14.0,3.92
+TCB018GBWP7T,CKLHQD6BWP7T,clock gate/buffer,1800,0,core18,15.68,3.92
+TCB018GBWP7T,CKLHQD8BWP7T,clock gate/buffer,1800,0,core18,17.36,3.92
+TCB018GBWP7T,CKLNQD1BWP7T,clock gate/buffer,1800,0,core18,9.52,3.92
+TCB018GBWP7T,CKLNQD2BWP7T,clock gate/buffer,1800,0,core18,10.64,3.92
+TCB018GBWP7T,CKLNQD4BWP7T,clock gate/buffer,1800,0,core18,13.44,3.92
+TCB018GBWP7T,CKLNQD6BWP7T,clock gate/buffer,1800,0,core18,16.24,3.92
+TCB018GBWP7T,CKLNQD8BWP7T,clock gate/buffer,1800,0,core18,16.8,3.92
+TCB018GBWP7T,CKMUX2D0BWP7T,clock gate/buffer,1800,0,core18,5.04,3.92
+TCB018GBWP7T,CKMUX2D1BWP7T,clock gate/buffer,1800,0,core18,5.04,3.92
+TCB018GBWP7T,CKMUX2D2BWP7T,clock gate/buffer,1800,0,core18,6.16,3.92
+TCB018GBWP7T,CKND0BWP7T,clock gate/buffer,1800,0,core18,1.68,3.92
+TCB018GBWP7T,CKND10BWP7T,clock gate/buffer,1800,0,core18,7.28,3.92
+TCB018GBWP7T,CKND12BWP7T,clock gate/buffer,1800,0,core18,8.96,3.92
+TCB018GBWP7T,CKND1BWP7T,clock gate/buffer,1800,0,core18,1.68,3.92
+TCB018GBWP7T,CKND2BWP7T,clock gate/buffer,1800,0,core18,2.24,3.92
+TCB018GBWP7T,CKND2D0BWP7T,clock gate/buffer,1800,0,core18,2.24,3.92
+TCB018GBWP7T,CKND2D1BWP7T,clock gate/buffer,1800,0,core18,2.24,3.92
+TCB018GBWP7T,CKND2D2BWP7T,clock gate/buffer,1800,0,core18,3.92,3.92
+TCB018GBWP7T,CKND2D3BWP7T,clock gate/buffer,1800,0,core18,5.04,3.92
+TCB018GBWP7T,CKND2D4BWP7T,clock gate/buffer,1800,0,core18,6.72,3.92
+TCB018GBWP7T,CKND2D8BWP7T,clock gate/buffer,1800,0,core18,12.32,3.92
+TCB018GBWP7T,CKND3BWP7T,clock gate/buffer,1800,0,core18,3.36,3.92
+TCB018GBWP7T,CKND4BWP7T,clock gate/buffer,1800,0,core18,3.92,3.92
+TCB018GBWP7T,CKND6BWP7T,clock gate/buffer,1800,0,core18,5.04,3.92
+TCB018GBWP7T,CKND8BWP7T,clock gate/buffer,1800,0,core18,6.72,3.92
+TCB018GBWP7T,CKXOR2D0BWP7T,clock gate/buffer,1800,0,core18,5.04,3.92
+TCB018GBWP7T,CKXOR2D1BWP7T,clock gate/buffer,1800,0,core18,5.04,3.92
+TCB018GBWP7T,CKXOR2D2BWP7T,clock gate/buffer,1800,0,core18,6.16,3.92
+TCB018GBWP7T,CKXOR2D4BWP7T,clock gate/buffer,1800,0,core18,12.32,3.92
+TCB018GBWP7T,DCAP16BWP7T,combinational / physical core cell,1800,0,core18,8.96,3.92
+TCB018GBWP7T,DCAP32BWP7T,combinational / physical core cell,1800,0,core18,17.92,3.92
+TCB018GBWP7T,DCAP4BWP7T,combinational / physical core cell,1800,0,core18,2.24,3.92
+TCB018GBWP7T,DCAP64BWP7T,combinational / physical core cell,1800,0,core18,35.84,3.92
+TCB018GBWP7T,DCAP8BWP7T,combinational / physical core cell,1800,0,core18,4.48,3.92
+TCB018GBWP7T,DCAPBWP7T,combinational / physical core cell,1800,0,core18,1.68,3.92
+TCB018GBWP7T,DEL015BWP7T,combinational / physical core cell,1800,0,core18,2.24,3.92
+TCB018GBWP7T,DEL01BWP7T,combinational / physical core cell,1800,0,core18,2.24,3.92
+TCB018GBWP7T,DEL02BWP7T,combinational / physical core cell,1800,0,core18,2.24,3.92
+TCB018GBWP7T,DEL0BWP7T,combinational / physical core cell,1800,0,core18,4.48,3.92
+TCB018GBWP7T,DEL1BWP7T,combinational / physical core cell,1800,0,core18,5.6,3.92
+TCB018GBWP7T,DEL2BWP7T,combinational / physical core cell,1800,0,core18,6.72,3.92
+TCB018GBWP7T,DEL3BWP7T,combinational / physical core cell,1800,0,core18,9.52,3.92
+TCB018GBWP7T,DEL4BWP7T,combinational / physical core cell,1800,0,core18,10.64,3.92
+TCB018GBWP7T,DFCND0BWP7T,flip-flop,1800,0,core18,12.88,3.92
+TCB018GBWP7T,DFCND1BWP7T,flip-flop,1800,0,core18,12.88,3.92
+TCB018GBWP7T,DFCND2BWP7T,flip-flop,1800,0,core18,14.56,3.92
+TCB018GBWP7T,DFCNQD1BWP7T,flip-flop,1800,0,core18,12.32,3.92
+TCB018GBWP7T,DFCNQD2BWP7T,flip-flop,1800,0,core18,12.88,3.92
+TCB018GBWP7T,DFD0BWP7T,flip-flop,1800,0,core18,11.2,3.92
+TCB018GBWP7T,DFD1BWP7T,flip-flop,1800,0,core18,11.2,3.92
+TCB018GBWP7T,DFD2BWP7T,flip-flop,1800,0,core18,12.88,3.92
+TCB018GBWP7T,DFKCND0BWP7T,flip-flop,1800,0,core18,12.32,3.92
+TCB018GBWP7T,DFKCND1BWP7T,flip-flop,1800,0,core18,12.32,3.92
+TCB018GBWP7T,DFKCND2BWP7T,flip-flop,1800,0,core18,14.0,3.92
+TCB018GBWP7T,DFKCNQD1BWP7T,flip-flop,1800,0,core18,11.2,3.92
+TCB018GBWP7T,DFKCNQD2BWP7T,flip-flop,1800,0,core18,11.76,3.92
+TCB018GBWP7T,DFKSND0BWP7T,flip-flop,1800,0,core18,13.44,3.92
+TCB018GBWP7T,DFKSND1BWP7T,flip-flop,1800,0,core18,13.44,3.92
+TCB018GBWP7T,DFKSND2BWP7T,flip-flop,1800,0,core18,15.12,3.92
+TCB018GBWP7T,DFNCND0BWP7T,flip-flop,1800,0,core18,12.88,3.92
+TCB018GBWP7T,DFNCND1BWP7T,flip-flop,1800,0,core18,12.88,3.92
+TCB018GBWP7T,DFNCND2BWP7T,flip-flop,1800,0,core18,14.56,3.92
+TCB018GBWP7T,DFND0BWP7T,flip-flop,1800,0,core18,11.2,3.92
+TCB018GBWP7T,DFND1BWP7T,flip-flop,1800,0,core18,11.2,3.92
+TCB018GBWP7T,DFND2BWP7T,flip-flop,1800,0,core18,12.88,3.92
+TCB018GBWP7T,DFNSND0BWP7T,flip-flop,1800,0,core18,13.44,3.92
+TCB018GBWP7T,DFNSND1BWP7T,flip-flop,1800,0,core18,13.44,3.92
+TCB018GBWP7T,DFNSND2BWP7T,flip-flop,1800,0,core18,15.12,3.92
+TCB018GBWP7T,DFQD0BWP7T,flip-flop,1800,0,core18,10.64,3.92
+TCB018GBWP7T,DFQD1BWP7T,flip-flop,1800,0,core18,10.64,3.92
+TCB018GBWP7T,DFQD2BWP7T,flip-flop,1800,0,core18,11.2,3.92
+TCB018GBWP7T,DFSND0BWP7T,flip-flop,1800,0,core18,13.44,3.92
+TCB018GBWP7T,DFSND1BWP7T,flip-flop,1800,0,core18,13.44,3.92
+TCB018GBWP7T,DFSND2BWP7T,flip-flop,1800,0,core18,15.12,3.92
+TCB018GBWP7T,DFSNQD1BWP7T,flip-flop,1800,0,core18,12.88,3.92
+TCB018GBWP7T,DFSNQD2BWP7T,flip-flop,1800,0,core18,13.44,3.92
+TCB018GBWP7T,DFXD0BWP7T,flip-flop,1800,0,core18,14.56,3.92
+TCB018GBWP7T,DFXD1BWP7T,flip-flop,1800,0,core18,14.56,3.92
+TCB018GBWP7T,DFXD2BWP7T,flip-flop,1800,0,core18,16.24,3.92
+TCB018GBWP7T,DFXQD1BWP7T,flip-flop,1800,0,core18,14.0,3.92
+TCB018GBWP7T,DFXQD2BWP7T,flip-flop,1800,0,core18,14.56,3.92
+TCB018GBWP7T,EDFCND0BWP7T,flip-flop,1800,0,core18,16.8,3.92
+TCB018GBWP7T,EDFCND1BWP7T,flip-flop,1800,0,core18,16.8,3.92
+TCB018GBWP7T,EDFCND2BWP7T,flip-flop,1800,0,core18,18.48,3.92
+TCB018GBWP7T,EDFCNQD1BWP7T,flip-flop,1800,0,core18,15.68,3.92
+TCB018GBWP7T,EDFCNQD2BWP7T,flip-flop,1800,0,core18,16.8,3.92
+TCB018GBWP7T,EDFD0BWP7T,flip-flop,1800,0,core18,14.56,3.92
+TCB018GBWP7T,EDFD1BWP7T,flip-flop,1800,0,core18,14.56,3.92
+TCB018GBWP7T,EDFD2BWP7T,flip-flop,1800,0,core18,16.24,3.92
+TCB018GBWP7T,EDFKCND0BWP7T,flip-flop,1800,0,core18,15.68,3.92
+TCB018GBWP7T,EDFKCND1BWP7T,flip-flop,1800,0,core18,15.68,3.92
+TCB018GBWP7T,EDFKCND2BWP7T,flip-flop,1800,0,core18,17.36,3.92
+TCB018GBWP7T,EDFKCNQD1BWP7T,flip-flop,1800,0,core18,15.12,3.92
+TCB018GBWP7T,EDFKCNQD2BWP7T,flip-flop,1800,0,core18,16.24,3.92
+TCB018GBWP7T,EDFQD0BWP7T,flip-flop,1800,0,core18,14.0,3.92
+TCB018GBWP7T,EDFQD1BWP7T,flip-flop,1800,0,core18,14.0,3.92
+TCB018GBWP7T,EDFQD2BWP7T,flip-flop,1800,0,core18,14.56,3.92
+TCB018GBWP7T,FA1D0BWP7T,combinational / physical core cell,1800,0,core18,12.88,3.92
+TCB018GBWP7T,FA1D1BWP7T,combinational / physical core cell,1800,0,core18,15.68,3.92
+TCB018GBWP7T,FA1D2BWP7T,combinational / physical core cell,1800,0,core18,16.24,3.92
+TCB018GBWP7T,GAN2D1BWP7T,combinational / physical core cell,1800,0,core18,4.48,3.92
+TCB018GBWP7T,GAN2D2BWP7T,combinational / physical core cell,1800,0,core18,4.48,3.92
+TCB018GBWP7T,GAOI21D1BWP7T,combinational / physical core cell,1800,0,core18,4.48,3.92
+TCB018GBWP7T,GAOI21D2BWP7T,combinational / physical core cell,1800,0,core18,6.72,3.92
+TCB018GBWP7T,GAOI22D1BWP7T,combinational / physical core cell,1800,0,core18,4.48,3.92
+TCB018GBWP7T,GBUFFD1BWP7T,combinational / physical core cell,1800,0,core18,2.24,3.92
+TCB018GBWP7T,GBUFFD2BWP7T,combinational / physical core cell,1800,0,core18,4.48,3.92
+TCB018GBWP7T,GBUFFD3BWP7T,combinational / physical core cell,1800,0,core18,4.48,3.92
+TCB018GBWP7T,GBUFFD8BWP7T,combinational / physical core cell,1800,0,core18,13.44,3.92
+TCB018GBWP7T,GDCAP10BWP7T,combinational / physical core cell,1800,0,core18,22.4,3.92
+TCB018GBWP7T,GDCAP2BWP7T,combinational / physical core cell,1800,0,core18,4.48,3.92
+TCB018GBWP7T,GDCAP3BWP7T,combinational / physical core cell,1800,0,core18,6.72,3.92
+TCB018GBWP7T,GDCAP4BWP7T,combinational / physical core cell,1800,0,core18,8.96,3.92
+TCB018GBWP7T,GDCAPBWP7T,combinational / physical core cell,1800,0,core18,2.24,3.92
+TCB018GBWP7T,GDFCNQD1BWP7T,flip-flop,1800,0,core18,15.68,3.92
+TCB018GBWP7T,GDFQD1BWP7T,flip-flop,1800,0,core18,13.44,3.92
+TCB018GBWP7T,GFILL10BWP7T,combinational / physical core cell,1800,0,core18,22.4,3.92
+TCB018GBWP7T,GFILL2BWP7T,combinational / physical core cell,1800,0,core18,4.48,3.92
+TCB018GBWP7T,GFILL3BWP7T,combinational / physical core cell,1800,0,core18,6.72,3.92
+TCB018GBWP7T,GFILL4BWP7T,combinational / physical core cell,1800,0,core18,8.96,3.92
+TCB018GBWP7T,GFILLBWP7T,combinational / physical core cell,1800,0,core18,2.24,3.92
+TCB018GBWP7T,GINVD1BWP7T,combinational / physical core cell,1800,0,core18,2.24,3.92
+TCB018GBWP7T,GINVD2BWP7T,combinational / physical core cell,1800,0,core18,2.24,3.92
+TCB018GBWP7T,GINVD3BWP7T,combinational / physical core cell,1800,0,core18,4.48,3.92
+TCB018GBWP7T,GINVD8BWP7T,combinational / physical core cell,1800,0,core18,8.96,3.92
+TCB018GBWP7T,GMUX2D1BWP7T,combinational / physical core cell,1800,0,core18,6.72,3.92
+TCB018GBWP7T,GMUX2D2BWP7T,combinational / physical core cell,1800,0,core18,8.96,3.92
+TCB018GBWP7T,GMUX2ND1BWP7T,combinational / physical core cell,1800,0,core18,8.96,3.92
+TCB018GBWP7T,GMUX2ND2BWP7T,combinational / physical core cell,1800,0,core18,8.96,3.92
+TCB018GBWP7T,GND2D1BWP7T,combinational / physical core cell,1800,0,core18,2.24,3.92
+TCB018GBWP7T,GND2D2BWP7T,combinational / physical core cell,1800,0,core18,4.48,3.92
+TCB018GBWP7T,GND2D3BWP7T,combinational / physical core cell,1800,0,core18,6.72,3.92
+TCB018GBWP7T,GND3D1BWP7T,combinational / physical core cell,1800,0,core18,4.48,3.92
+TCB018GBWP7T,GND3D2BWP7T,combinational / physical core cell,1800,0,core18,6.72,3.92
+TCB018GBWP7T,GNR2D1BWP7T,combinational / physical core cell,1800,0,core18,2.24,3.92
+TCB018GBWP7T,GNR2D2BWP7T,combinational / physical core cell,1800,0,core18,4.48,3.92
+TCB018GBWP7T,GNR3D1BWP7T,combinational / physical core cell,1800,0,core18,4.48,3.92
+TCB018GBWP7T,GNR3D2BWP7T,combinational / physical core cell,1800,0,core18,6.72,3.92
+TCB018GBWP7T,GOAI21D1BWP7T,combinational / physical core cell,1800,0,core18,4.48,3.92
+TCB018GBWP7T,GOAI21D2BWP7T,combinational / physical core cell,1800,0,core18,6.72,3.92
+TCB018GBWP7T,GOR2D1BWP7T,combinational / physical core cell,1800,0,core18,4.48,3.92
+TCB018GBWP7T,GOR2D2BWP7T,combinational / physical core cell,1800,0,core18,4.48,3.92
+TCB018GBWP7T,GSDFCNQD1BWP7T,flip-flop,1800,0,core18,20.16,3.92
+TCB018GBWP7T,GTIEHBWP7T,combinational / physical core cell,1800,0,core18,2.24,3.92
+TCB018GBWP7T,GTIELBWP7T,combinational / physical core cell,1800,0,core18,2.24,3.92
+TCB018GBWP7T,GXNR2D1BWP7T,combinational / physical core cell,1800,0,core18,6.72,3.92
+TCB018GBWP7T,GXNR2D2BWP7T,combinational / physical core cell,1800,0,core18,8.96,3.92
+TCB018GBWP7T,GXOR2D1BWP7T,combinational / physical core cell,1800,0,core18,6.72,3.92
+TCB018GBWP7T,GXOR2D2BWP7T,combinational / physical core cell,1800,0,core18,8.96,3.92
+TCB018GBWP7T,HA1D0BWP7T,combinational / physical core cell,1800,0,core18,8.4,3.92
+TCB018GBWP7T,HA1D1BWP7T,combinational / physical core cell,1800,0,core18,8.96,3.92
+TCB018GBWP7T,HA1D2BWP7T,combinational / physical core cell,1800,0,core18,10.64,3.92
+TCB018GBWP7T,IAO21D0BWP7T,combinational / physical core cell,1800,0,core18,3.36,3.92
+TCB018GBWP7T,IAO21D1BWP7T,combinational / physical core cell,1800,0,core18,3.92,3.92
+TCB018GBWP7T,IAO21D2BWP7T,combinational / physical core cell,1800,0,core18,5.04,3.92
+TCB018GBWP7T,IAO22D0BWP7T,combinational / physical core cell,1800,0,core18,4.48,3.92
+TCB018GBWP7T,IAO22D1BWP7T,combinational / physical core cell,1800,0,core18,5.04,3.92
+TCB018GBWP7T,IAO22D2BWP7T,combinational / physical core cell,1800,0,core18,6.16,3.92
+TCB018GBWP7T,IIND4D0BWP7T,combinational / physical core cell,1800,0,core18,5.04,3.92
+TCB018GBWP7T,IIND4D1BWP7T,combinational / physical core cell,1800,0,core18,5.6,3.92
+TCB018GBWP7T,IIND4D2BWP7T,combinational / physical core cell,1800,0,core18,9.52,3.92
+TCB018GBWP7T,IINR4D0BWP7T,combinational / physical core cell,1800,0,core18,5.04,3.92
+TCB018GBWP7T,IINR4D1BWP7T,combinational / physical core cell,1800,0,core18,7.28,3.92
+TCB018GBWP7T,IINR4D2BWP7T,combinational / physical core cell,1800,0,core18,15.68,3.92
+TCB018GBWP7T,IND2D0BWP7T,combinational / physical core cell,1800,0,core18,2.8,3.92
+TCB018GBWP7T,IND2D1BWP7T,combinational / physical core cell,1800,0,core18,2.8,3.92
+TCB018GBWP7T,IND2D2BWP7T,combinational / physical core cell,1800,0,core18,4.48,3.92
+TCB018GBWP7T,IND2D4BWP7T,combinational / physical core cell,1800,0,core18,8.4,3.92
+TCB018GBWP7T,IND3D0BWP7T,combinational / physical core cell,1800,0,core18,3.36,3.92
+TCB018GBWP7T,IND3D1BWP7T,combinational / physical core cell,1800,0,core18,3.36,3.92
+TCB018GBWP7T,IND3D2BWP7T,combinational / physical core cell,1800,0,core18,6.72,3.92
+TCB018GBWP7T,IND4D0BWP7T,combinational / physical core cell,1800,0,core18,3.92,3.92
+TCB018GBWP7T,IND4D1BWP7T,combinational / physical core cell,1800,0,core18,4.48,3.92
+TCB018GBWP7T,IND4D2BWP7T,combinational / physical core cell,1800,0,core18,8.4,3.92
+TCB018GBWP7T,INR2D0BWP7T,combinational / physical core cell,1800,0,core18,2.8,3.92
+TCB018GBWP7T,INR2D1BWP7T,combinational / physical core cell,1800,0,core18,2.8,3.92
+TCB018GBWP7T,INR2D2BWP7T,combinational / physical core cell,1800,0,core18,4.48,3.92
+TCB018GBWP7T,INR2D4BWP7T,combinational / physical core cell,1800,0,core18,8.4,3.92
+TCB018GBWP7T,INR2XD0BWP7T,combinational / physical core cell,1800,0,core18,2.8,3.92
+TCB018GBWP7T,INR2XD1BWP7T,combinational / physical core cell,1800,0,core18,4.48,3.92
+TCB018GBWP7T,INR2XD2BWP7T,combinational / physical core cell,1800,0,core18,6.16,3.92
+TCB018GBWP7T,INR2XD4BWP7T,combinational / physical core cell,1800,0,core18,12.88,3.92
+TCB018GBWP7T,INR3D0BWP7T,combinational / physical core cell,1800,0,core18,3.92,3.92
+TCB018GBWP7T,INR3D1BWP7T,combinational / physical core cell,1800,0,core18,5.04,3.92
+TCB018GBWP7T,INR3D2BWP7T,combinational / physical core cell,1800,0,core18,6.72,3.92
+TCB018GBWP7T,INR4D0BWP7T,combinational / physical core cell,1800,0,core18,4.48,3.92
+TCB018GBWP7T,INR4D1BWP7T,combinational / physical core cell,1800,0,core18,6.72,3.92
+TCB018GBWP7T,INR4D2BWP7T,combinational / physical core cell,1800,0,core18,14.56,3.92
+TCB018GBWP7T,INVD0BWP7T,combinational / physical core cell,1800,0,core18,1.68,3.92
+TCB018GBWP7T,INVD10BWP7T,combinational / physical core cell,1800,0,core18,8.4,3.92
+TCB018GBWP7T,INVD12BWP7T,combinational / physical core cell,1800,0,core18,9.52,3.92
+TCB018GBWP7T,INVD1BWP7T,combinational / physical core cell,1800,0,core18,1.68,3.92
+TCB018GBWP7T,INVD1P5BWP7T,combinational / physical core cell,1800,0,core18,2.24,3.92
+TCB018GBWP7T,INVD2BWP7T,combinational / physical core cell,1800,0,core18,2.24,3.92
+TCB018GBWP7T,INVD2P5BWP7T,combinational / physical core cell,1800,0,core18,2.8,3.92
+TCB018GBWP7T,INVD3BWP7T,combinational / physical core cell,1800,0,core18,3.36,3.92
+TCB018GBWP7T,INVD4BWP7T,combinational / physical core cell,1800,0,core18,3.92,3.92
+TCB018GBWP7T,INVD5BWP7T,combinational / physical core cell,1800,0,core18,4.48,3.92
+TCB018GBWP7T,INVD6BWP7T,combinational / physical core cell,1800,0,core18,5.04,3.92
+TCB018GBWP7T,INVD8BWP7T,combinational / physical core cell,1800,0,core18,6.72,3.92
+TCB018GBWP7T,IOA21D0BWP7T,combinational / physical core cell,1800,0,core18,3.36,3.92
+TCB018GBWP7T,IOA21D1BWP7T,combinational / physical core cell,1800,0,core18,3.36,3.92
+TCB018GBWP7T,IOA21D2BWP7T,combinational / physical core cell,1800,0,core18,5.04,3.92
+TCB018GBWP7T,IOA22D0BWP7T,combinational / physical core cell,1800,0,core18,4.48,3.92
+TCB018GBWP7T,IOA22D1BWP7T,combinational / physical core cell,1800,0,core18,5.04,3.92
+TCB018GBWP7T,IOA22D2BWP7T,combinational / physical core cell,1800,0,core18,6.16,3.92
+TCB018GBWP7T,LHCND1BWP7T,latch,1800,0,core18,10.64,3.92
+TCB018GBWP7T,LHCND2BWP7T,latch,1800,0,core18,12.32,3.92
+TCB018GBWP7T,LHCNQD1BWP7T,latch,1800,0,core18,10.08,3.92
+TCB018GBWP7T,LHCNQD2BWP7T,latch,1800,0,core18,10.08,3.92
+TCB018GBWP7T,LHD1BWP7T,latch,1800,0,core18,8.4,3.92
+TCB018GBWP7T,LHD2BWP7T,latch,1800,0,core18,10.08,3.92
+TCB018GBWP7T,LHQD1BWP7T,latch,1800,0,core18,7.84,3.92
+TCB018GBWP7T,LHQD2BWP7T,latch,1800,0,core18,8.4,3.92
+TCB018GBWP7T,LHSND1BWP7T,latch,1800,0,core18,10.08,3.92
+TCB018GBWP7T,LHSND2BWP7T,latch,1800,0,core18,11.76,3.92
+TCB018GBWP7T,LHSNQD1BWP7T,latch,1800,0,core18,9.52,3.92
+TCB018GBWP7T,LHSNQD2BWP7T,latch,1800,0,core18,10.08,3.92
+TCB018GBWP7T,LNCND1BWP7T,latch,1800,0,core18,10.64,3.92
+TCB018GBWP7T,LNCND2BWP7T,latch,1800,0,core18,12.32,3.92
+TCB018GBWP7T,LNCNQD1BWP7T,latch,1800,0,core18,9.52,3.92
+TCB018GBWP7T,LNCNQD2BWP7T,latch,1800,0,core18,10.08,3.92
+TCB018GBWP7T,LND1BWP7T,latch,1800,0,core18,8.4,3.92
+TCB018GBWP7T,LND2BWP7T,latch,1800,0,core18,10.08,3.92
+TCB018GBWP7T,LNQD1BWP7T,latch,1800,0,core18,7.84,3.92
+TCB018GBWP7T,LNQD2BWP7T,latch,1800,0,core18,8.4,3.92
+TCB018GBWP7T,LNSND1BWP7T,latch,1800,0,core18,10.08,3.92
+TCB018GBWP7T,LNSND2BWP7T,latch,1800,0,core18,11.76,3.92
+TCB018GBWP7T,LNSNQD1BWP7T,latch,1800,0,core18,9.52,3.92
+TCB018GBWP7T,LNSNQD2BWP7T,latch,1800,0,core18,10.08,3.92
+TCB018GBWP7T,MAOI222D0BWP7T,combinational / physical core cell,1800,0,core18,4.48,3.92
+TCB018GBWP7T,MAOI222D1BWP7T,combinational / physical core cell,1800,0,core18,4.48,3.92
+TCB018GBWP7T,MAOI222D2BWP7T,combinational / physical core cell,1800,0,core18,7.28,3.92
+TCB018GBWP7T,MAOI22D0BWP7T,combinational / physical core cell,1800,0,core18,3.92,3.92
+TCB018GBWP7T,MAOI22D1BWP7T,combinational / physical core cell,1800,0,core18,4.48,3.92
+TCB018GBWP7T,MAOI22D2BWP7T,combinational / physical core cell,1800,0,core18,6.16,3.92
+TCB018GBWP7T,MOAI22D0BWP7T,combinational / physical core cell,1800,0,core18,3.92,3.92
+TCB018GBWP7T,MOAI22D1BWP7T,combinational / physical core cell,1800,0,core18,4.48,3.92
+TCB018GBWP7T,MOAI22D2BWP7T,combinational / physical core cell,1800,0,core18,6.16,3.92
+TCB018GBWP7T,MUX2D0BWP7T,combinational / physical core cell,1800,0,core18,5.04,3.92
+TCB018GBWP7T,MUX2D1BWP7T,combinational / physical core cell,1800,0,core18,5.04,3.92
+TCB018GBWP7T,MUX2D2BWP7T,combinational / physical core cell,1800,0,core18,5.6,3.92
+TCB018GBWP7T,MUX2ND0BWP7T,combinational / physical core cell,1800,0,core18,4.48,3.92
+TCB018GBWP7T,MUX2ND1BWP7T,combinational / physical core cell,1800,0,core18,6.16,3.92
+TCB018GBWP7T,MUX2ND2BWP7T,combinational / physical core cell,1800,0,core18,7.28,3.92
+TCB018GBWP7T,MUX3D0BWP7T,combinational / physical core cell,1800,0,core18,8.4,3.92
+TCB018GBWP7T,MUX3D1BWP7T,combinational / physical core cell,1800,0,core18,8.4,3.92
+TCB018GBWP7T,MUX3D2BWP7T,combinational / physical core cell,1800,0,core18,8.96,3.92
+TCB018GBWP7T,MUX3ND0BWP7T,combinational / physical core cell,1800,0,core18,7.84,3.92
+TCB018GBWP7T,MUX3ND1BWP7T,combinational / physical core cell,1800,0,core18,9.52,3.92
+TCB018GBWP7T,MUX3ND2BWP7T,combinational / physical core cell,1800,0,core18,10.64,3.92
+TCB018GBWP7T,MUX4D0BWP7T,combinational / physical core cell,1800,0,core18,11.2,3.92
+TCB018GBWP7T,MUX4D1BWP7T,combinational / physical core cell,1800,0,core18,11.2,3.92
+TCB018GBWP7T,MUX4D2BWP7T,combinational / physical core cell,1800,0,core18,18.48,3.92
+TCB018GBWP7T,MUX4ND0BWP7T,combinational / physical core cell,1800,0,core18,10.08,3.92
+TCB018GBWP7T,MUX4ND1BWP7T,combinational / physical core cell,1800,0,core18,13.44,3.92
+TCB018GBWP7T,MUX4ND2BWP7T,combinational / physical core cell,1800,0,core18,14.0,3.92
+TCB018GBWP7T,ND2D0BWP7T,combinational / physical core cell,1800,0,core18,2.24,3.92
+TCB018GBWP7T,ND2D1BWP7T,combinational / physical core cell,1800,0,core18,2.24,3.92
+TCB018GBWP7T,ND2D1P5BWP7T,combinational / physical core cell,1800,0,core18,3.92,3.92
+TCB018GBWP7T,ND2D2BWP7T,combinational / physical core cell,1800,0,core18,3.92,3.92
+TCB018GBWP7T,ND2D2P5BWP7T,combinational / physical core cell,1800,0,core18,5.04,3.92
+TCB018GBWP7T,ND2D3BWP7T,combinational / physical core cell,1800,0,core18,5.04,3.92
+TCB018GBWP7T,ND2D4BWP7T,combinational / physical core cell,1800,0,core18,6.72,3.92
+TCB018GBWP7T,ND2D5BWP7T,combinational / physical core cell,1800,0,core18,8.4,3.92
+TCB018GBWP7T,ND2D6BWP7T,combinational / physical core cell,1800,0,core18,9.52,3.92
+TCB018GBWP7T,ND2D8BWP7T,combinational / physical core cell,1800,0,core18,12.32,3.92
+TCB018GBWP7T,ND3D0BWP7T,combinational / physical core cell,1800,0,core18,2.8,3.92
+TCB018GBWP7T,ND3D1BWP7T,combinational / physical core cell,1800,0,core18,3.36,3.92
+TCB018GBWP7T,ND3D2BWP7T,combinational / physical core cell,1800,0,core18,5.04,3.92
+TCB018GBWP7T,ND3D3BWP7T,combinational / physical core cell,1800,0,core18,7.28,3.92
+TCB018GBWP7T,ND3D4BWP7T,combinational / physical core cell,1800,0,core18,10.08,3.92
+TCB018GBWP7T,ND4D0BWP7T,combinational / physical core cell,1800,0,core18,3.36,3.92
+TCB018GBWP7T,ND4D1BWP7T,combinational / physical core cell,1800,0,core18,3.92,3.92
+TCB018GBWP7T,ND4D2BWP7T,combinational / physical core cell,1800,0,core18,7.28,3.92
+TCB018GBWP7T,ND4D3BWP7T,combinational / physical core cell,1800,0,core18,9.52,3.92
+TCB018GBWP7T,ND4D4BWP7T,combinational / physical core cell,1800,0,core18,12.88,3.92
+TCB018GBWP7T,NR2D0BWP7T,combinational / physical core cell,1800,0,core18,2.24,3.92
+TCB018GBWP7T,NR2D1BWP7T,combinational / physical core cell,1800,0,core18,2.24,3.92
+TCB018GBWP7T,NR2D1P5BWP7T,combinational / physical core cell,1800,0,core18,3.92,3.92
+TCB018GBWP7T,NR2D2BWP7T,combinational / physical core cell,1800,0,core18,3.92,3.92
+TCB018GBWP7T,NR2D2P5BWP7T,combinational / physical core cell,1800,0,core18,5.04,3.92
+TCB018GBWP7T,NR2D3BWP7T,combinational / physical core cell,1800,0,core18,5.04,3.92
+TCB018GBWP7T,NR2D4BWP7T,combinational / physical core cell,1800,0,core18,6.72,3.92
+TCB018GBWP7T,NR2D5BWP7T,combinational / physical core cell,1800,0,core18,8.4,3.92
+TCB018GBWP7T,NR2D6BWP7T,combinational / physical core cell,1800,0,core18,9.52,3.92
+TCB018GBWP7T,NR2D8BWP7T,combinational / physical core cell,1800,0,core18,12.32,3.92
+TCB018GBWP7T,NR2XD0BWP7T,combinational / physical core cell,1800,0,core18,2.24,3.92
+TCB018GBWP7T,NR2XD1BWP7T,combinational / physical core cell,1800,0,core18,3.92,3.92
+TCB018GBWP7T,NR2XD2BWP7T,combinational / physical core cell,1800,0,core18,6.72,3.92
+TCB018GBWP7T,NR2XD3BWP7T,combinational / physical core cell,1800,0,core18,8.4,3.92
+TCB018GBWP7T,NR2XD4BWP7T,combinational / physical core cell,1800,0,core18,11.2,3.92
+TCB018GBWP7T,NR2XD8BWP7T,combinational / physical core cell,1800,0,core18,19.6,3.92
+TCB018GBWP7T,NR3D0BWP7T,combinational / physical core cell,1800,0,core18,2.8,3.92
+TCB018GBWP7T,NR3D1BWP7T,combinational / physical core cell,1800,0,core18,4.48,3.92
+TCB018GBWP7T,NR3D2BWP7T,combinational / physical core cell,1800,0,core18,10.08,3.92
+TCB018GBWP7T,NR3D3BWP7T,combinational / physical core cell,1800,0,core18,11.76,3.92
+TCB018GBWP7T,NR3D4BWP7T,combinational / physical core cell,1800,0,core18,16.24,3.92
+TCB018GBWP7T,NR4D0BWP7T,combinational / physical core cell,1800,0,core18,3.36,3.92
+TCB018GBWP7T,NR4D1BWP7T,combinational / physical core cell,1800,0,core18,5.6,3.92
+TCB018GBWP7T,NR4D2BWP7T,combinational / physical core cell,1800,0,core18,12.88,3.92
+TCB018GBWP7T,NR4D3BWP7T,combinational / physical core cell,1800,0,core18,15.68,3.92
+TCB018GBWP7T,NR4D4BWP7T,combinational / physical core cell,1800,0,core18,21.28,3.92
+TCB018GBWP7T,OA211D0BWP7T,combinational / physical core cell,1800,0,core18,4.48,3.92
+TCB018GBWP7T,OA211D1BWP7T,combinational / physical core cell,1800,0,core18,5.04,3.92
+TCB018GBWP7T,OA211D2BWP7T,combinational / physical core cell,1800,0,core18,5.6,3.92
+TCB018GBWP7T,OA21D0BWP7T,combinational / physical core cell,1800,0,core18,3.36,3.92
+TCB018GBWP7T,OA21D1BWP7T,combinational / physical core cell,1800,0,core18,3.92,3.92
+TCB018GBWP7T,OA21D2BWP7T,combinational / physical core cell,1800,0,core18,4.48,3.92
+TCB018GBWP7T,OA221D0BWP7T,combinational / physical core cell,1800,0,core18,5.04,3.92
+TCB018GBWP7T,OA221D1BWP7T,combinational / physical core cell,1800,0,core18,5.6,3.92
+TCB018GBWP7T,OA221D2BWP7T,combinational / physical core cell,1800,0,core18,6.72,3.92
+TCB018GBWP7T,OA222D0BWP7T,combinational / physical core cell,1800,0,core18,6.16,3.92
+TCB018GBWP7T,OA222D1BWP7T,combinational / physical core cell,1800,0,core18,6.72,3.92
+TCB018GBWP7T,OA222D2BWP7T,combinational / physical core cell,1800,0,core18,7.28,3.92
+TCB018GBWP7T,OA22D0BWP7T,combinational / physical core cell,1800,0,core18,4.48,3.92
+TCB018GBWP7T,OA22D1BWP7T,combinational / physical core cell,1800,0,core18,5.04,3.92
+TCB018GBWP7T,OA22D2BWP7T,combinational / physical core cell,1800,0,core18,6.16,3.92
+TCB018GBWP7T,OA31D0BWP7T,combinational / physical core cell,1800,0,core18,4.48,3.92
+TCB018GBWP7T,OA31D1BWP7T,combinational / physical core cell,1800,0,core18,4.48,3.92
+TCB018GBWP7T,OA31D2BWP7T,combinational / physical core cell,1800,0,core18,5.04,3.92
+TCB018GBWP7T,OA32D0BWP7T,combinational / physical core cell,1800,0,core18,5.6,3.92
+TCB018GBWP7T,OA32D1BWP7T,combinational / physical core cell,1800,0,core18,5.6,3.92
+TCB018GBWP7T,OA32D2BWP7T,combinational / physical core cell,1800,0,core18,6.72,3.92
+TCB018GBWP7T,OA33D0BWP7T,combinational / physical core cell,1800,0,core18,5.6,3.92
+TCB018GBWP7T,OA33D1BWP7T,combinational / physical core cell,1800,0,core18,6.16,3.92
+TCB018GBWP7T,OA33D2BWP7T,combinational / physical core cell,1800,0,core18,6.72,3.92
+TCB018GBWP7T,OAI211D0BWP7T,combinational / physical core cell,1800,0,core18,3.36,3.92
+TCB018GBWP7T,OAI211D1BWP7T,combinational / physical core cell,1800,0,core18,3.36,3.92
+TCB018GBWP7T,OAI211D2BWP7T,combinational / physical core cell,1800,0,core18,6.16,3.92
+TCB018GBWP7T,OAI21D0BWP7T,combinational / physical core cell,1800,0,core18,2.8,3.92
+TCB018GBWP7T,OAI21D1BWP7T,combinational / physical core cell,1800,0,core18,3.36,3.92
+TCB018GBWP7T,OAI21D2BWP7T,combinational / physical core cell,1800,0,core18,5.04,3.92
+TCB018GBWP7T,OAI221D0BWP7T,combinational / physical core cell,1800,0,core18,4.48,3.92
+TCB018GBWP7T,OAI221D1BWP7T,combinational / physical core cell,1800,0,core18,5.04,3.92
+TCB018GBWP7T,OAI221D2BWP7T,combinational / physical core cell,1800,0,core18,8.96,3.92
+TCB018GBWP7T,OAI222D0BWP7T,combinational / physical core cell,1800,0,core18,5.04,3.92
+TCB018GBWP7T,OAI222D1BWP7T,combinational / physical core cell,1800,0,core18,5.6,3.92
+TCB018GBWP7T,OAI222D2BWP7T,combinational / physical core cell,1800,0,core18,10.08,3.92
+TCB018GBWP7T,OAI22D0BWP7T,combinational / physical core cell,1800,0,core18,3.36,3.92
+TCB018GBWP7T,OAI22D1BWP7T,combinational / physical core cell,1800,0,core18,3.92,3.92
+TCB018GBWP7T,OAI22D2BWP7T,combinational / physical core cell,1800,0,core18,6.72,3.92
+TCB018GBWP7T,OAI31D0BWP7T,combinational / physical core cell,1800,0,core18,3.36,3.92
+TCB018GBWP7T,OAI31D1BWP7T,combinational / physical core cell,1800,0,core18,3.92,3.92
+TCB018GBWP7T,OAI31D2BWP7T,combinational / physical core cell,1800,0,core18,6.72,3.92
+TCB018GBWP7T,OAI32D0BWP7T,combinational / physical core cell,1800,0,core18,4.48,3.92
+TCB018GBWP7T,OAI32D1BWP7T,combinational / physical core cell,1800,0,core18,4.48,3.92
+TCB018GBWP7T,OAI32D2BWP7T,combinational / physical core cell,1800,0,core18,8.4,3.92
+TCB018GBWP7T,OAI33D0BWP7T,combinational / physical core cell,1800,0,core18,5.04,3.92
+TCB018GBWP7T,OAI33D1BWP7T,combinational / physical core cell,1800,0,core18,5.04,3.92
+TCB018GBWP7T,OAI33D2BWP7T,combinational / physical core cell,1800,0,core18,9.52,3.92
+TCB018GBWP7T,OR2D0BWP7T,combinational / physical core cell,1800,0,core18,2.8,3.92
+TCB018GBWP7T,OR2D1BWP7T,combinational / physical core cell,1800,0,core18,2.8,3.92
+TCB018GBWP7T,OR2D2BWP7T,combinational / physical core cell,1800,0,core18,3.92,3.92
+TCB018GBWP7T,OR2D4BWP7T,combinational / physical core cell,1800,0,core18,6.72,3.92
+TCB018GBWP7T,OR2D8BWP7T,combinational / physical core cell,1800,0,core18,10.64,3.92
+TCB018GBWP7T,OR2XD1BWP7T,combinational / physical core cell,1800,0,core18,3.36,3.92
+TCB018GBWP7T,OR3D0BWP7T,combinational / physical core cell,1800,0,core18,3.92,3.92
+TCB018GBWP7T,OR3D1BWP7T,combinational / physical core cell,1800,0,core18,3.92,3.92
+TCB018GBWP7T,OR3D2BWP7T,combinational / physical core cell,1800,0,core18,4.48,3.92
+TCB018GBWP7T,OR3D4BWP7T,combinational / physical core cell,1800,0,core18,7.28,3.92
+TCB018GBWP7T,OR3XD1BWP7T,combinational / physical core cell,1800,0,core18,3.92,3.92
+TCB018GBWP7T,OR4D0BWP7T,combinational / physical core cell,1800,0,core18,4.48,3.92
+TCB018GBWP7T,OR4D1BWP7T,combinational / physical core cell,1800,0,core18,4.48,3.92
+TCB018GBWP7T,OR4D2BWP7T,combinational / physical core cell,1800,0,core18,5.04,3.92
+TCB018GBWP7T,OR4D4BWP7T,combinational / physical core cell,1800,0,core18,8.96,3.92
+TCB018GBWP7T,OR4XD1BWP7T,combinational / physical core cell,1800,0,core18,4.48,3.92
+TCB018GBWP7T,SDFCND0BWP7T,flip-flop,1800,0,core18,16.8,3.92
+TCB018GBWP7T,SDFCND1BWP7T,flip-flop,1800,0,core18,16.8,3.92
+TCB018GBWP7T,SDFCND2BWP7T,flip-flop,1800,0,core18,17.92,3.92
+TCB018GBWP7T,SDFCNQD0BWP7T,flip-flop,1800,0,core18,15.68,3.92
+TCB018GBWP7T,SDFCNQD1BWP7T,flip-flop,1800,0,core18,15.68,3.92
+TCB018GBWP7T,SDFCNQD2BWP7T,flip-flop,1800,0,core18,16.24,3.92
+TCB018GBWP7T,SDFD0BWP7T,flip-flop,1800,0,core18,14.56,3.92
+TCB018GBWP7T,SDFD1BWP7T,flip-flop,1800,0,core18,14.56,3.92
+TCB018GBWP7T,SDFD2BWP7T,flip-flop,1800,0,core18,16.24,3.92
+TCB018GBWP7T,SDFKCND0BWP7T,flip-flop,1800,0,core18,16.24,3.92
+TCB018GBWP7T,SDFKCND1BWP7T,flip-flop,1800,0,core18,16.24,3.92
+TCB018GBWP7T,SDFKCND2BWP7T,flip-flop,1800,0,core18,17.92,3.92
+TCB018GBWP7T,SDFKCNQD0BWP7T,flip-flop,1800,0,core18,15.68,3.92
+TCB018GBWP7T,SDFKCNQD1BWP7T,flip-flop,1800,0,core18,15.68,3.92
+TCB018GBWP7T,SDFKCNQD2BWP7T,flip-flop,1800,0,core18,16.24,3.92
+TCB018GBWP7T,SDFKSND0BWP7T,flip-flop,1800,0,core18,17.36,3.92
+TCB018GBWP7T,SDFKSND1BWP7T,flip-flop,1800,0,core18,17.36,3.92
+TCB018GBWP7T,SDFKSND2BWP7T,flip-flop,1800,0,core18,19.04,3.92
+TCB018GBWP7T,SDFKSNQD0BWP7T,flip-flop,1800,0,core18,16.8,3.92
+TCB018GBWP7T,SDFKSNQD1BWP7T,flip-flop,1800,0,core18,16.8,3.92
+TCB018GBWP7T,SDFKSNQD2BWP7T,flip-flop,1800,0,core18,17.36,3.92
+TCB018GBWP7T,SDFNCND0BWP7T,flip-flop,1800,0,core18,16.8,3.92
+TCB018GBWP7T,SDFNCND1BWP7T,flip-flop,1800,0,core18,16.8,3.92
+TCB018GBWP7T,SDFNCND2BWP7T,flip-flop,1800,0,core18,17.92,3.92
+TCB018GBWP7T,SDFND0BWP7T,flip-flop,1800,0,core18,14.56,3.92
+TCB018GBWP7T,SDFND1BWP7T,flip-flop,1800,0,core18,14.56,3.92
+TCB018GBWP7T,SDFND2BWP7T,flip-flop,1800,0,core18,16.24,3.92
+TCB018GBWP7T,SDFNSND0BWP7T,flip-flop,1800,0,core18,16.8,3.92
+TCB018GBWP7T,SDFNSND1BWP7T,flip-flop,1800,0,core18,16.8,3.92
+TCB018GBWP7T,SDFNSND2BWP7T,flip-flop,1800,0,core18,17.92,3.92
+TCB018GBWP7T,SDFQD0BWP7T,flip-flop,1800,0,core18,13.44,3.92
+TCB018GBWP7T,SDFQD1BWP7T,flip-flop,1800,0,core18,14.0,3.92
+TCB018GBWP7T,SDFQD2BWP7T,flip-flop,1800,0,core18,14.56,3.92
+TCB018GBWP7T,SDFQND0BWP7T,flip-flop,1800,0,core18,14.0,3.92
+TCB018GBWP7T,SDFQND1BWP7T,flip-flop,1800,0,core18,14.0,3.92
+TCB018GBWP7T,SDFQND2BWP7T,flip-flop,1800,0,core18,14.56,3.92
+TCB018GBWP7T,SDFSND0BWP7T,flip-flop,1800,0,core18,16.8,3.92
+TCB018GBWP7T,SDFSND1BWP7T,flip-flop,1800,0,core18,16.8,3.92
+TCB018GBWP7T,SDFSND2BWP7T,flip-flop,1800,0,core18,17.92,3.92
+TCB018GBWP7T,SDFSNQD0BWP7T,flip-flop,1800,0,core18,16.24,3.92
+TCB018GBWP7T,SDFSNQD1BWP7T,flip-flop,1800,0,core18,16.24,3.92
+TCB018GBWP7T,SDFSNQD2BWP7T,flip-flop,1800,0,core18,16.24,3.92
+TCB018GBWP7T,SDFXD0BWP7T,flip-flop,1800,0,core18,19.6,3.92
+TCB018GBWP7T,SDFXD1BWP7T,flip-flop,1800,0,core18,19.6,3.92
+TCB018GBWP7T,SDFXD2BWP7T,flip-flop,1800,0,core18,21.28,3.92
+TCB018GBWP7T,SDFXQD0BWP7T,flip-flop,1800,0,core18,19.04,3.92
+TCB018GBWP7T,SDFXQD1BWP7T,flip-flop,1800,0,core18,19.04,3.92
+TCB018GBWP7T,SDFXQD2BWP7T,flip-flop,1800,0,core18,19.6,3.92
+TCB018GBWP7T,SEDFCND0BWP7T,flip-flop,1800,0,core18,20.72,3.92
+TCB018GBWP7T,SEDFCND1BWP7T,flip-flop,1800,0,core18,20.72,3.92
+TCB018GBWP7T,SEDFCND2BWP7T,flip-flop,1800,0,core18,21.84,3.92
+TCB018GBWP7T,SEDFCNQD0BWP7T,flip-flop,1800,0,core18,19.6,3.92
+TCB018GBWP7T,SEDFCNQD1BWP7T,flip-flop,1800,0,core18,19.6,3.92
+TCB018GBWP7T,SEDFCNQD2BWP7T,flip-flop,1800,0,core18,20.16,3.92
+TCB018GBWP7T,SEDFD0BWP7T,flip-flop,1800,0,core18,19.04,3.92
+TCB018GBWP7T,SEDFD1BWP7T,flip-flop,1800,0,core18,19.04,3.92
+TCB018GBWP7T,SEDFD2BWP7T,flip-flop,1800,0,core18,20.16,3.92
+TCB018GBWP7T,SEDFKCND0BWP7T,flip-flop,1800,0,core18,20.16,3.92
+TCB018GBWP7T,SEDFKCND1BWP7T,flip-flop,1800,0,core18,20.16,3.92
+TCB018GBWP7T,SEDFKCND2BWP7T,flip-flop,1800,0,core18,21.28,3.92
+TCB018GBWP7T,SEDFKCNQD0BWP7T,flip-flop,1800,0,core18,19.04,3.92
+TCB018GBWP7T,SEDFKCNQD1BWP7T,flip-flop,1800,0,core18,19.04,3.92
+TCB018GBWP7T,SEDFKCNQD2BWP7T,flip-flop,1800,0,core18,19.6,3.92
+TCB018GBWP7T,SEDFQD0BWP7T,flip-flop,1800,0,core18,17.92,3.92
+TCB018GBWP7T,SEDFQD1BWP7T,flip-flop,1800,0,core18,17.92,3.92
+TCB018GBWP7T,SEDFQD2BWP7T,flip-flop,1800,0,core18,18.48,3.92
+TCB018GBWP7T,SEDFQND0BWP7T,flip-flop,1800,0,core18,17.92,3.92
+TCB018GBWP7T,SEDFQND1BWP7T,flip-flop,1800,0,core18,17.92,3.92
+TCB018GBWP7T,SEDFQND2BWP7T,flip-flop,1800,0,core18,18.48,3.92
+TCB018GBWP7T,TIEHBWP7T,combinational / physical core cell,1800,0,core18,1.68,3.92
+TCB018GBWP7T,TIELBWP7T,combinational / physical core cell,1800,0,core18,1.68,3.92
+TCB018GBWP7T,XNR2D0BWP7T,combinational / physical core cell,1800,0,core18,5.6,3.92
+TCB018GBWP7T,XNR2D1BWP7T,combinational / physical core cell,1800,0,core18,5.04,3.92
+TCB018GBWP7T,XNR2D2BWP7T,combinational / physical core cell,1800,0,core18,6.72,3.92
+TCB018GBWP7T,XNR3D0BWP7T,combinational / physical core cell,1800,0,core18,9.52,3.92
+TCB018GBWP7T,XNR3D1BWP7T,combinational / physical core cell,1800,0,core18,9.52,3.92
+TCB018GBWP7T,XNR3D2BWP7T,combinational / physical core cell,1800,0,core18,10.08,3.92
+TCB018GBWP7T,XNR4D0BWP7T,combinational / physical core cell,1800,0,core18,12.88,3.92
+TCB018GBWP7T,XNR4D1BWP7T,combinational / physical core cell,1800,0,core18,12.88,3.92
+TCB018GBWP7T,XNR4D2BWP7T,combinational / physical core cell,1800,0,core18,13.44,3.92
+TCB018GBWP7T,XOR2D0BWP7T,combinational / physical core cell,1800,0,core18,5.6,3.92
+TCB018GBWP7T,XOR2D1BWP7T,combinational / physical core cell,1800,0,core18,5.6,3.92
+TCB018GBWP7T,XOR2D2BWP7T,combinational / physical core cell,1800,0,core18,6.72,3.92
+TCB018GBWP7T,XOR3D0BWP7T,combinational / physical core cell,1800,0,core18,9.52,3.92
+TCB018GBWP7T,XOR3D1BWP7T,combinational / physical core cell,1800,0,core18,9.52,3.92
+TCB018GBWP7T,XOR3D2BWP7T,combinational / physical core cell,1800,0,core18,10.08,3.92
+TCB018GBWP7T,XOR4D0BWP7T,combinational / physical core cell,1800,0,core18,12.88,3.92
+TCB018GBWP7T,XOR4D1BWP7T,combinational / physical core cell,1800,0,core18,12.88,3.92
+TCB018GBWP7T,XOR4D2BWP7T,combinational / physical core cell,1800,0,core18,13.44,3.92
+TCB018GBWP7T physical,FILL16BWP7T,combinational / physical core cell,1800,0,core18_lef,8.96,3.92
+TCB018GBWP7T physical,FILL1BWP7T,combinational / physical core cell,1800,0,core18_lef,0.56,3.92
+TCB018GBWP7T physical,FILL2BWP7T,combinational / physical core cell,1800,0,core18_lef,1.12,3.92
+TCB018GBWP7T physical,FILL32BWP7T,combinational / physical core cell,1800,0,core18_lef,17.92,3.92
+TCB018GBWP7T physical,FILL4BWP7T,combinational / physical core cell,1800,0,core18_lef,2.24,3.92
+TCB018GBWP7T physical,FILL64BWP7T,combinational / physical core cell,1800,0,core18_lef,35.84,3.92
+TCB018GBWP7T physical,FILL8BWP7T,combinational / physical core cell,1800,0,core18_lef,4.48,3.92
+TCB018GBWP7T physical,TAPCELLBWP7T,combinational / physical core cell,1800,0,core18_lef,1.12,3.92
+TPA018NV,PCLAMP,ESD clamp,1800,3300,tpa,115.0,56.0
+TPA018NV,PDB1A,analogue pad protection,1800,3300,tpa,50.0,115.0
+TPA018NV,PDB1AC,analogue pad protection,1800,3300,tpa,50.0,115.0
+TPA018NV,PDB2A,analogue pad protection,1800,3300,tpa,50.0,115.0
+TPA018NV,PDB2AC,analogue pad protection,1800,3300,tpa,50.0,115.0
+TPA018NV,PDB3A,analogue pad protection,1800,3300,tpa,50.0,115.0
+TPA018NV,PDB3AC,analogue pad protection,1800,3300,tpa,50.0,115.0
+TPA018NV,PRCUTA,corner / filler / cut,1800,3300,tpa,25.0,115.0
+TPA018NV,PVDD3A,power / return,1800,3300,tpa,50.0,115.0
+TPA018NV,PVDD3AC,power / return,1800,3300,tpa,50.0,115.0
+TPA018NV,PVSS3A,power / return,1800,3300,tpa,50.0,115.0
+TPA018NV,PVSS3AC,power / return,1800,3300,tpa,50.0,115.0
+TPA018NV physical,PCORNERA,corner / filler / cut,1800,3300,tpa_lef,115.0,115.0
+TPA018NV physical,PFILLER0005A,corner / filler / cut,1800,3300,tpa_lef,0.005,115.0
+TPA018NV physical,PFILLER05A,corner / filler / cut,1800,3300,tpa_lef,0.5,115.0
+TPA018NV physical,PFILLER10A,corner / filler / cut,1800,3300,tpa_lef,10.0,115.0
+TPA018NV physical,PFILLER1A,corner / filler / cut,1800,3300,tpa_lef,1.0,115.0
+TPA018NV physical,PFILLER20A,corner / filler / cut,1800,3300,tpa_lef,20.0,115.0
+TPA018NV physical,PFILLER5A,corner / filler / cut,1800,3300,tpa_lef,5.0,115.0
+TPB018V CUP,PAD50LAU_OBV,bond landing,0,0,cup_lef,50.0,87.16
+TPB018V CUP,PAD50LAU_SM,bond landing,0,0,cup_lef,50.0,87.16
+TPB018V CUP,PAD50LAU_TRL,bond landing,0,0,cup_lef,50.0,87.16
+TPB018V CUP,PAD60LAU_OBV,bond landing,0,0,cup_lef,50.0,73.16
+TPB018V CUP,PAD60LAU_SL_OBV,bond landing,0,0,cup_lef,60.0,73.16
+TPB018V CUP,PAD60LAU_SL_SM,bond landing,0,0,cup_lef,60.0,102.4
+TPB018V CUP,PAD60LAU_SL_TRL,bond landing,0,0,cup_lef,60.0,102.4
+TPB018V CUP,PAD60LAU_SM,bond landing,0,0,cup_lef,50.0,102.4
+TPB018V CUP,PAD60LAU_TRL,bond landing,0,0,cup_lef,50.0,102.4
+TPB018V CUP,PAD60LU_OBV,bond landing,0,0,cup_lef,60.0,73.16
+TPB018V CUP,PAD60LU_SL_OBV,bond landing,0,0,cup_lef,60.0,73.16
+TPB018V CUP,PAD60LU_SL_SM,bond landing,0,0,cup_lef,60.0,102.4
+TPB018V CUP,PAD60LU_SL_TRL,bond landing,0,0,cup_lef,60.0,102.4
+TPB018V CUP,PAD60LU_SM,bond landing,0,0,cup_lef,60.0,102.4
+TPB018V CUP,PAD60LU_TRL,bond landing,0,0,cup_lef,60.0,102.4
+TPB018V CUP,PAD70LU_OBV,bond landing,0,0,cup_lef,70.0,81.0
+TPB018V CUP,PAD70LU_SM,bond landing,0,0,cup_lef,70.0,81.0
+TPB018V CUP,PAD70LU_TRL,bond landing,0,0,cup_lef,70.0,81.0
+TPB018V CUP,PAD80LU_OBV,bond landing,0,0,cup_lef,80.0,81.0
+TPB018V CUP,PAD80LU_SM,bond landing,0,0,cup_lef,80.0,81.0
+TPB018V CUP,PAD80LU_TRL,bond landing,0,0,cup_lef,80.0,81.0
+TPB018V wire bond,PAD50LA,bond landing,0,0,bond_lef,50.0,84.0
+TPB018V wire bond,PAD50LAR_OBV,bond landing,0,0,bond_lef,50.0,88.5
+TPB018V wire bond,PAD50LAR_SM,bond landing,0,0,bond_lef,50.0,84.0
+TPB018V wire bond,PAD50LAR_TRL,bond landing,0,0,bond_lef,50.0,84.0
+TPB018V wire bond,PAD50LA_OBV,bond landing,0,0,bond_lef,50.0,88.58
+TPB018V wire bond,PAD50LA_TRL,bond landing,0,0,bond_lef,50.0,84.0
+TPB018V wire bond,PAD60L,bond landing,0,0,bond_lef,50.0,102.4
+TPB018V wire bond,PAD60LA,bond landing,0,0,bond_lef,50.0,99.24
+TPB018V wire bond,PAD60LAR_OBV,bond landing,0,0,bond_lef,50.0,74.58
+TPB018V wire bond,PAD60LAR_SM,bond landing,0,0,bond_lef,50.0,99.24
+TPB018V wire bond,PAD60LAR_TRL,bond landing,0,0,bond_lef,50.0,99.24
+TPB018V wire bond,PAD60LA_OBV,bond landing,0,0,bond_lef,50.0,74.58
+TPB018V wire bond,PAD60LA_TRL,bond landing,0,0,bond_lef,50.0,99.24
+TPB018V wire bond,PAD60L_OBV,bond landing,0,0,bond_lef,60.0,74.58
+TPB018V wire bond,PAD60L_TRL,bond landing,0,0,bond_lef,60.0,102.4
+TPB018V wire bond,PAD70L,bond landing,0,0,bond_lef,70.0,72.5
+TPB018V wire bond,PAD70L_OBV,bond landing,0,0,bond_lef,70.0,74.58
+TPB018V wire bond,PAD70L_TRL,bond landing,0,0,bond_lef,70.0,72.5
+TPB018V wire bond,PAD80L,bond landing,0,0,bond_lef,80.0,72.5
+TPB018V wire bond,PAD80L_OBV,bond landing,0,0,bond_lef,80.0,74.58
+TPB018V wire bond,PAD80L_TRL,bond landing,0,0,bond_lef,80.0,72.5
+TPB973GV wire bond,PAD60A,bond landing,0,0,bond973_lef,60.0,81.26
+TPB973GV wire bond,PAD60AR,bond landing,0,0,bond973_lef,60.0,81.26
+TPB973GV wire bond,PAD60G,bond landing,0,0,bond973_lef,30.0,173.0
+TPB973GV wire bond,PAD60N,bond landing,0,0,bond973_lef,30.0,77.0
+TPB973GV wire bond,PAD70A,bond landing,0,0,bond973_lef,60.0,81.26
+TPB973GV wire bond,PAD70AR,bond landing,0,0,bond973_lef,60.0,81.26
+TPB973GV wire bond,PAD70G,bond landing,0,0,bond973_lef,30.0,185.0
+TPB973GV wire bond,PAD70N,bond landing,0,0,bond973_lef,30.0,83.0
+TPB973GV wire bond,PAD75A,bond landing,0,0,bond973_lef,60.0,81.26
+TPB973GV wire bond,PAD75AR,bond landing,0,0,bond973_lef,60.0,81.26
+TPB973GV wire bond,PAD75G,bond landing,0,0,bond973_lef,30.0,185.0
+TPB973GV wire bond,PAD75N,bond landing,0,0,bond973_lef,30.0,83.0
+TPD018NV,PDDW0204CDG,GPIO input/output,1800,3300,tpd33,60.0,115.0
+TPD018NV,PDDW0204SCDG,GPIO input/output,1800,3300,tpd33,60.0,115.0
+TPD018NV,PDDW0408CDG,GPIO input/output,1800,3300,tpd33,60.0,115.0
+TPD018NV,PDDW0408SCDG,GPIO input/output,1800,3300,tpd33,60.0,115.0
+TPD018NV,PDDW0812CDG,GPIO input/output,1800,3300,tpd33,60.0,115.0
+TPD018NV,PDDW0812SCDG,GPIO input/output,1800,3300,tpd33,60.0,115.0
+TPD018NV,PDDW1216CDG,GPIO input/output,1800,3300,tpd33,60.0,115.0
+TPD018NV,PDDW1216SCDG,GPIO input/output,1800,3300,tpd33,60.0,115.0
+TPD018NV,PDUW0204CDG,GPIO input/output,1800,3300,tpd33,60.0,115.0
+TPD018NV,PDUW0204SCDG,GPIO input/output,1800,3300,tpd33,60.0,115.0
+TPD018NV,PDUW0408CDG,GPIO input/output,1800,3300,tpd33,60.0,115.0
+TPD018NV,PDUW0408SCDG,GPIO input/output,1800,3300,tpd33,60.0,115.0
+TPD018NV,PDUW0812CDG,GPIO input/output,1800,3300,tpd33,60.0,115.0
+TPD018NV,PDUW0812SCDG,GPIO input/output,1800,3300,tpd33,60.0,115.0
+TPD018NV,PDUW1216CDG,GPIO input/output,1800,3300,tpd33,60.0,115.0
+TPD018NV,PDUW1216SCDG,GPIO input/output,1800,3300,tpd33,60.0,115.0
+TPD018NV,PRCUT,corner / filler / cut,1800,3300,tpd33,25.0,115.0
+TPD018NV,PRDW0204CDG,GPIO input/output,1800,3300,tpd33,60.0,115.0
+TPD018NV,PRDW0204SCDG,GPIO input/output,1800,3300,tpd33,60.0,115.0
+TPD018NV,PRDW0408CDG,GPIO input/output,1800,3300,tpd33,60.0,115.0
+TPD018NV,PRDW0408SCDG,GPIO input/output,1800,3300,tpd33,60.0,115.0
+TPD018NV,PRDW0812CDG,GPIO input/output,1800,3300,tpd33,60.0,115.0
+TPD018NV,PRDW0812SCDG,GPIO input/output,1800,3300,tpd33,60.0,115.0
+TPD018NV,PRDW1216CDG,GPIO input/output,1800,3300,tpd33,60.0,115.0
+TPD018NV,PRDW1216SCDG,GPIO input/output,1800,3300,tpd33,60.0,115.0
+TPD018NV,PRUW0204CDG,GPIO input/output,1800,3300,tpd33,60.0,115.0
+TPD018NV,PRUW0204SCDG,GPIO input/output,1800,3300,tpd33,60.0,115.0
+TPD018NV,PRUW0408CDG,GPIO input/output,1800,3300,tpd33,60.0,115.0
+TPD018NV,PRUW0408SCDG,GPIO input/output,1800,3300,tpd33,60.0,115.0
+TPD018NV,PRUW0812CDG,GPIO input/output,1800,3300,tpd33,60.0,115.0
+TPD018NV,PRUW0812SCDG,GPIO input/output,1800,3300,tpd33,60.0,115.0
+TPD018NV,PRUW1216CDG,GPIO input/output,1800,3300,tpd33,60.0,115.0
+TPD018NV,PRUW1216SCDG,GPIO input/output,1800,3300,tpd33,60.0,115.0
+TPD018NV,PVDD1ANA,power / return,1800,3300,tpd33,60.0,115.0
+TPD018NV,PVDD1CDG,power / return,1800,3300,tpd33,60.0,115.0
+TPD018NV,PVDD2ANA,power / return,1800,3300,tpd33,60.0,115.0
+TPD018NV,PVDD2CDG,power / return,1800,3300,tpd33,60.0,115.0
+TPD018NV,PVDD2POC,power / POC,1800,3300,tpd33,60.0,115.0
+TPD018NV,PVSS1ANA,power / return,1800,3300,tpd33,60.0,115.0
+TPD018NV,PVSS1CDG,power / return,1800,3300,tpd33,60.0,115.0
+TPD018NV,PVSS2ANA,power / return,1800,3300,tpd33,60.0,115.0
+TPD018NV,PVSS2CDG,power / return,1800,3300,tpd33,60.0,115.0
+TPD018NV,PVSS3CDG,power / return,1800,3300,tpd33,60.0,115.0
+TPD018NV,PXOE1CDG,crystal / oscillator interface,1800,3300,tpd33,130.0,115.0
+TPD018NV,PXOE2CDG,crystal / oscillator interface,1800,3300,tpd33,130.0,115.0
+TPD018NV physical,PCORNER,corner / filler / cut,1800,3300,tpd33_lef,115.0,115.0
+TPD018NV physical,PFILLER0005,corner / filler / cut,1800,3300,tpd33_lef,0.005,115.0
+TPD018NV physical,PFILLER05,corner / filler / cut,1800,3300,tpd33_lef,0.5,115.0
+TPD018NV physical,PFILLER1,corner / filler / cut,1800,3300,tpd33_lef,1.0,115.0
+TPD018NV physical,PFILLER10,corner / filler / cut,1800,3300,tpd33_lef,10.0,115.0
+TPD018NV physical,PFILLER20,corner / filler / cut,1800,3300,tpd33_lef,20.0,115.0
+TPD018NV physical,PFILLER5,corner / filler / cut,1800,3300,tpd33_lef,5.0,115.0
+TPH018NV3_SL,PCLAMP1ANA,ESD clamp,1800,1800,tph18,81.79,65.0
+TPH018NV3_SL,PCLAMP2ANA,ESD clamp,1800,1800,tph18,76.29,65.0
+TPH018NV3_SL,PCLAMPA,ESD clamp,1800,1800,tph18,76.29,65.0
+TPH018NV3_SL,PCLAMPAC,ESD clamp,1800,1800,tph18,81.79,65.0
+TPH018NV3_SL,PDB3A,analogue pad protection,1800,1800,tph18,60.0,85.0
+TPH018NV3_SL,PDB3AC,analogue pad protection,1800,1800,tph18,60.0,85.0
+TPH018NV3_SL,PDDW0204CDG,GPIO input/output,1800,1800,tph18,60.0,85.0
+TPH018NV3_SL,PDDW0204SCDG,GPIO input/output,1800,1800,tph18,60.0,85.0
+TPH018NV3_SL,PDDW0408CDG,GPIO input/output,1800,1800,tph18,60.0,85.0
+TPH018NV3_SL,PDDW0408SCDG,GPIO input/output,1800,1800,tph18,60.0,85.0
+TPH018NV3_SL,PDDW0812CDG,GPIO input/output,1800,1800,tph18,60.0,85.0
+TPH018NV3_SL,PDDW0812SCDG,GPIO input/output,1800,1800,tph18,60.0,85.0
+TPH018NV3_SL,PDDW1216CDG,GPIO input/output,1800,1800,tph18,60.0,85.0
+TPH018NV3_SL,PDDW1216SCDG,GPIO input/output,1800,1800,tph18,60.0,85.0
+TPH018NV3_SL,PDUW0204CDG,GPIO input/output,1800,1800,tph18,60.0,85.0
+TPH018NV3_SL,PDUW0204SCDG,GPIO input/output,1800,1800,tph18,60.0,85.0
+TPH018NV3_SL,PDUW0408CDG,GPIO input/output,1800,1800,tph18,60.0,85.0
+TPH018NV3_SL,PDUW0408SCDG,GPIO input/output,1800,1800,tph18,60.0,85.0
+TPH018NV3_SL,PDUW0812CDG,GPIO input/output,1800,1800,tph18,60.0,85.0
+TPH018NV3_SL,PDUW0812SCDG,GPIO input/output,1800,1800,tph18,60.0,85.0
+TPH018NV3_SL,PDUW1216CDG,GPIO input/output,1800,1800,tph18,60.0,85.0
+TPH018NV3_SL,PDUW1216SCDG,GPIO input/output,1800,1800,tph18,60.0,85.0
+TPH018NV3_SL,PENDCAP,corner / filler / cut,1800,1800,tph18,12.5,85.0
+TPH018NV3_SL,PENDCAPA,corner / filler / cut,1800,1800,tph18,12.5,85.0
+TPH018NV3_SL,PRCUT,corner / filler / cut,1800,1800,tph18,25.0,85.0
+TPH018NV3_SL,PRCUTA,corner / filler / cut,1800,1800,tph18,25.0,85.0
+TPH018NV3_SL,PRDW0204CDG,GPIO input/output,1800,1800,tph18,60.0,85.0
+TPH018NV3_SL,PRDW0204SCDG,GPIO input/output,1800,1800,tph18,60.0,85.0
+TPH018NV3_SL,PRDW0408CDG,GPIO input/output,1800,1800,tph18,60.0,85.0
+TPH018NV3_SL,PRDW0408SCDG,GPIO input/output,1800,1800,tph18,60.0,85.0
+TPH018NV3_SL,PRDW0812CDG,GPIO input/output,1800,1800,tph18,60.0,85.0
+TPH018NV3_SL,PRDW0812SCDG,GPIO input/output,1800,1800,tph18,60.0,85.0
+TPH018NV3_SL,PRDW1216CDG,GPIO input/output,1800,1800,tph18,60.0,85.0
+TPH018NV3_SL,PRDW1216SCDG,GPIO input/output,1800,1800,tph18,60.0,85.0
+TPH018NV3_SL,PRUW0204CDG,GPIO input/output,1800,1800,tph18,60.0,85.0
+TPH018NV3_SL,PRUW0204SCDG,GPIO input/output,1800,1800,tph18,60.0,85.0
+TPH018NV3_SL,PRUW0408CDG,GPIO input/output,1800,1800,tph18,60.0,85.0
+TPH018NV3_SL,PRUW0408SCDG,GPIO input/output,1800,1800,tph18,60.0,85.0
+TPH018NV3_SL,PRUW0812CDG,GPIO input/output,1800,1800,tph18,60.0,85.0
+TPH018NV3_SL,PRUW0812SCDG,GPIO input/output,1800,1800,tph18,60.0,85.0
+TPH018NV3_SL,PRUW1216CDG,GPIO input/output,1800,1800,tph18,60.0,85.0
+TPH018NV3_SL,PRUW1216SCDG,GPIO input/output,1800,1800,tph18,60.0,85.0
+TPH018NV3_SL,PVDD1ANA,power / return,1800,1800,tph18,60.0,85.0
+TPH018NV3_SL,PVDD1CDG,power / return,1800,1800,tph18,60.0,85.0
+TPH018NV3_SL,PVDD2ANA,power / return,1800,1800,tph18,60.0,85.0
+TPH018NV3_SL,PVDD2CDG,power / return,1800,1800,tph18,60.0,85.0
+TPH018NV3_SL,PVDD2POC,power / POC,1800,1800,tph18,60.0,85.0
+TPH018NV3_SL,PVDD3A,power / return,1800,1800,tph18,60.0,85.0
+TPH018NV3_SL,PVDD3AC,power / return,1800,1800,tph18,60.0,85.0
+TPH018NV3_SL,PVSS1ANA,power / return,1800,1800,tph18,60.0,85.0
+TPH018NV3_SL,PVSS1CDG,power / return,1800,1800,tph18,60.0,85.0
+TPH018NV3_SL,PVSS2A,power / return,1800,1800,tph18,60.0,85.0
+TPH018NV3_SL,PVSS2AC,power / return,1800,1800,tph18,60.0,85.0
+TPH018NV3_SL,PVSS2ANA,power / return,1800,1800,tph18,60.0,85.0
+TPH018NV3_SL,PVSS2CDG,power / return,1800,1800,tph18,60.0,85.0
+TPH018NV3_SL,PVSS3A,power / return,1800,1800,tph18,60.0,85.0
+TPH018NV3_SL,PVSS3AC,power / return,1800,1800,tph18,60.0,85.0
+TPH018NV3_SL,PVSS3CDG,power / return,1800,1800,tph18,60.0,85.0
+TPH018NV3_SL,PXOE1CDG,crystal / oscillator interface,1800,1800,tph18,120.0,85.0
+TPH018NV3_SL,PXOE2CDG,crystal / oscillator interface,1800,1800,tph18,120.0,85.0
+TPH018NV3_SL physical,PCORNER,corner / filler / cut,1800,1800,tph_lef,130.0,130.0
+TPH018NV3_SL physical,PCORNERA,corner / filler / cut,1800,1800,tph_lef,130.0,130.0
+TPH018NV3_SL physical,PFILLER0005,corner / filler / cut,1800,1800,tph_lef,0.005,85.0
+TPH018NV3_SL physical,PFILLER0005A,corner / filler / cut,1800,1800,tph_lef,0.005,85.0
+TPH018NV3_SL physical,PFILLER05,corner / filler / cut,1800,1800,tph_lef,0.5,85.0
+TPH018NV3_SL physical,PFILLER05A,corner / filler / cut,1800,1800,tph_lef,0.5,85.0
+TPH018NV3_SL physical,PFILLER1,corner / filler / cut,1800,1800,tph_lef,1.0,85.0
+TPH018NV3_SL physical,PFILLER10,corner / filler / cut,1800,1800,tph_lef,10.0,85.0
+TPH018NV3_SL physical,PFILLER10A,corner / filler / cut,1800,1800,tph_lef,10.0,85.0
+TPH018NV3_SL physical,PFILLER1A,corner / filler / cut,1800,1800,tph_lef,1.0,85.0
+TPH018NV3_SL physical,PFILLER20,corner / filler / cut,1800,1800,tph_lef,20.0,85.0
+TPH018NV3_SL physical,PFILLER20A,corner / filler / cut,1800,1800,tph_lef,20.0,85.0
+TPH018NV3_SL physical,PFILLER5,corner / filler / cut,1800,1800,tph_lef,5.0,85.0
+TPH018NV3_SL physical,PFILLER5A,corner / filler / cut,1800,1800,tph_lef,5.0,85.0
+TPI018NV dummy,PRADPT,dummy / support,0,0,tpi18_lef,5.0,160.0
+TPI018NV dummy,PRADPT115,dummy / support,0,0,tpi18_lef,30.0,160.0
+TPI973GV dummy,PRADPT,dummy / support,0,0,tpi973_lef,5.0,160.0
+TPI973GV dummy,PRADPT185,dummy / support,0,0,tpi973_lef,60.0,185.0
+TPI973GV dummy,PRBRIG185,dummy / support,0,0,tpi973_lef,65.0,235.0
+TPZ018NV,PCI33DGZ,GPIO input/output,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PCI33SDGZ,GPIO input/output,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PCI66DGZ,GPIO input/output,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PCI66SDGZ,GPIO input/output,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PDB02DGZ,GPIO input/output,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PDB02SDGZ,GPIO input/output,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PDB04DGZ,GPIO input/output,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PDB04SDGZ,GPIO input/output,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PDB08DGZ,GPIO input/output,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PDB08SDGZ,GPIO input/output,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PDB12DGZ,GPIO input/output,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PDB12SDGZ,GPIO input/output,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PDB16DGZ,GPIO input/output,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PDB16SDGZ,GPIO input/output,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PDB24DGZ,GPIO input/output,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PDB24SDGZ,GPIO input/output,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PDD02DGZ,GPIO input/output,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PDD02SDGZ,GPIO input/output,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PDD04DGZ,GPIO input/output,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PDD04SDGZ,GPIO input/output,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PDD08DGZ,GPIO input/output,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PDD08SDGZ,GPIO input/output,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PDD12DGZ,GPIO input/output,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PDD12SDGZ,GPIO input/output,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PDD16DGZ,GPIO input/output,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PDD16SDGZ,GPIO input/output,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PDD24DGZ,GPIO input/output,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PDD24SDGZ,GPIO input/output,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PDDDGZ,GPIO input/output,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PDDSDGZ,GPIO input/output,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PDDW02DGZ,GPIO input/output,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PDDW04DGZ,GPIO input/output,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PDDW08DGZ,GPIO input/output,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PDDW12DGZ,GPIO input/output,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PDDW16DGZ,GPIO input/output,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PDDW24DGZ,GPIO input/output,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PDDWDGZ,GPIO input/output,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PDIDGZ,input,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PDISDGZ,input,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PDO02CDG,output / three-state,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PDO04CDG,output / three-state,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PDO08CDG,output / three-state,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PDO12CDG,output / three-state,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PDO16CDG,output / three-state,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PDO24CDG,output / three-state,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PDT02DGZ,output / three-state,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PDT04DGZ,output / three-state,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PDT08DGZ,output / three-state,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PDT12DGZ,output / three-state,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PDT16DGZ,output / three-state,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PDT24DGZ,output / three-state,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PDU02DGZ,GPIO input/output,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PDU02SDGZ,GPIO input/output,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PDU04DGZ,GPIO input/output,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PDU04SDGZ,GPIO input/output,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PDU08DGZ,GPIO input/output,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PDU08SDGZ,GPIO input/output,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PDU12DGZ,GPIO input/output,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PDU12SDGZ,GPIO input/output,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PDU16DGZ,GPIO input/output,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PDU16SDGZ,GPIO input/output,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PDU24DGZ,GPIO input/output,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PDU24SDGZ,GPIO input/output,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PDUDGZ,GPIO input/output,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PDUSDGZ,GPIO input/output,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PDUW02DGZ,GPIO input/output,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PDUW04DGZ,GPIO input/output,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PDUW08DGZ,GPIO input/output,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PDUW12DGZ,GPIO input/output,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PDUW16DGZ,GPIO input/output,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PDUW24DGZ,GPIO input/output,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PDUWDGZ,GPIO input/output,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PDXO01DG,crystal / oscillator interface,1800,3300,tpz33,140.0,115.0
+TPZ018NV,PDXO02DG,crystal / oscillator interface,1800,3300,tpz33,140.0,115.0
+TPZ018NV,PDXO03DG,crystal / oscillator interface,1800,3300,tpz33,140.0,115.0
+TPZ018NV,PDXOE1DG,crystal / oscillator interface,1800,3300,tpz33,140.0,115.0
+TPZ018NV,PDXOE2DG,crystal / oscillator interface,1800,3300,tpz33,140.0,115.0
+TPZ018NV,PDXOE3DG,crystal / oscillator interface,1800,3300,tpz33,140.0,115.0
+TPZ018NV,PRB08DGZ,GPIO input/output,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PRB08SDGZ,GPIO input/output,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PRB12DGZ,GPIO input/output,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PRB12SDGZ,GPIO input/output,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PRB16DGZ,GPIO input/output,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PRB16SDGZ,GPIO input/output,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PRB24DGZ,GPIO input/output,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PRB24SDGZ,GPIO input/output,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PRCUT,corner / filler / cut,1800,3300,tpz33,25.0,115.0
+TPZ018NV,PRD08DGZ,GPIO input/output,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PRD08SDGZ,GPIO input/output,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PRD12DGZ,GPIO input/output,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PRD12SDGZ,GPIO input/output,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PRD16DGZ,GPIO input/output,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PRD16SDGZ,GPIO input/output,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PRD24DGZ,GPIO input/output,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PRD24SDGZ,GPIO input/output,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PRDW08DGZ,GPIO input/output,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PRDW12DGZ,GPIO input/output,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PRDW16DGZ,GPIO input/output,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PRDW24DGZ,GPIO input/output,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PRO08CDG,output / three-state,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PRO12CDG,output / three-state,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PRO16CDG,output / three-state,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PRO24CDG,output / three-state,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PRT08DGZ,output / three-state,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PRT12DGZ,output / three-state,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PRT16DGZ,output / three-state,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PRT24DGZ,output / three-state,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PRU08DGZ,GPIO input/output,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PRU08SDGZ,GPIO input/output,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PRU12DGZ,GPIO input/output,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PRU12SDGZ,GPIO input/output,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PRU16DGZ,GPIO input/output,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PRU16SDGZ,GPIO input/output,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PRU24DGZ,GPIO input/output,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PRU24SDGZ,GPIO input/output,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PRUW08DGZ,GPIO input/output,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PRUW12DGZ,GPIO input/output,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PRUW16DGZ,GPIO input/output,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PRUW24DGZ,GPIO input/output,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PVDD1ANA,power / return,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PVDD1DGZ,power / return,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PVDD2ANA,power / return,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PVDD2DGZ,power / return,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PVDD2POC,power / POC,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PVSS1ANA,power / return,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PVSS1DGZ,power / return,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PVSS2ANA,power / return,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PVSS2DGZ,power / return,1800,3300,tpz33,70.0,115.0
+TPZ018NV,PVSS3DGZ,power / return,1800,3300,tpz33,70.0,115.0
+TPZ018NV physical,PCORNER,corner / filler / cut,1800,3300,tpz33_lef,130.0,130.0
+TPZ018NV physical,PFILLER0005,corner / filler / cut,1800,3300,tpz33_lef,0.005,115.0
+TPZ018NV physical,PFILLER05,corner / filler / cut,1800,3300,tpz33_lef,0.5,115.0
+TPZ018NV physical,PFILLER1,corner / filler / cut,1800,3300,tpz33_lef,1.0,115.0
+TPZ018NV physical,PFILLER10,corner / filler / cut,1800,3300,tpz33_lef,10.0,115.0
+TPZ018NV physical,PFILLER20,corner / filler / cut,1800,3300,tpz33_lef,20.0,115.0
+TPZ018NV physical,PFILLER5,corner / filler / cut,1800,3300,tpz33_lef,5.0,115.0
+TPZ973GV,PCI33DGZ,GPIO input/output,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PCI33SDGZ,GPIO input/output,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PCI66DGZ,GPIO input/output,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PCI66SDGZ,GPIO input/output,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PDB02DGZ,GPIO input/output,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PDB02SDGZ,GPIO input/output,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PDB04DGZ,GPIO input/output,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PDB04SDGZ,GPIO input/output,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PDB08DGZ,GPIO input/output,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PDB08SDGZ,GPIO input/output,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PDB12DGZ,GPIO input/output,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PDB12SDGZ,GPIO input/output,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PDB16DGZ,GPIO input/output,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PDB16SDGZ,GPIO input/output,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PDB24DGZ,GPIO input/output,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PDB24SDGZ,GPIO input/output,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PDD02DGZ,GPIO input/output,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PDD02SDGZ,GPIO input/output,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PDD04DGZ,GPIO input/output,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PDD04SDGZ,GPIO input/output,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PDD08DGZ,GPIO input/output,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PDD08SDGZ,GPIO input/output,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PDD12DGZ,GPIO input/output,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PDD12SDGZ,GPIO input/output,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PDD16DGZ,GPIO input/output,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PDD16SDGZ,GPIO input/output,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PDD24DGZ,GPIO input/output,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PDD24SDGZ,GPIO input/output,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PDDDGZ,GPIO input/output,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PDDSDGZ,GPIO input/output,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PDDW02DGZ,GPIO input/output,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PDDW04DGZ,GPIO input/output,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PDDW08DGZ,GPIO input/output,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PDDW12DGZ,GPIO input/output,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PDDW16DGZ,GPIO input/output,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PDDW24DGZ,GPIO input/output,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PDDWDGZ,GPIO input/output,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PDIDGZ,input,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PDISDGZ,input,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PDO02CDG,output / three-state,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PDO04CDG,output / three-state,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PDO08CDG,output / three-state,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PDO12CDG,output / three-state,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PDO16CDG,output / three-state,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PDO24CDG,output / three-state,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PDT02DGZ,output / three-state,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PDT04DGZ,output / three-state,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PDT08DGZ,output / three-state,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PDT12DGZ,output / three-state,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PDT16DGZ,output / three-state,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PDT24DGZ,output / three-state,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PDU02DGZ,GPIO input/output,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PDU02SDGZ,GPIO input/output,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PDU04DGZ,GPIO input/output,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PDU04SDGZ,GPIO input/output,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PDU08DGZ,GPIO input/output,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PDU08SDGZ,GPIO input/output,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PDU12DGZ,GPIO input/output,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PDU12SDGZ,GPIO input/output,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PDU16DGZ,GPIO input/output,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PDU16SDGZ,GPIO input/output,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PDU24DGZ,GPIO input/output,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PDU24SDGZ,GPIO input/output,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PDUDGZ,GPIO input/output,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PDUSDGZ,GPIO input/output,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PDUW02DGZ,GPIO input/output,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PDUW04DGZ,GPIO input/output,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PDUW08DGZ,GPIO input/output,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PDUW12DGZ,GPIO input/output,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PDUW16DGZ,GPIO input/output,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PDUW24DGZ,GPIO input/output,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PDUWDGZ,GPIO input/output,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PDXO01DG,crystal / oscillator interface,1800,3300,tpz973,65.0,185.0
+TPZ973GV,PDXO02DG,crystal / oscillator interface,1800,3300,tpz973,65.0,185.0
+TPZ973GV,PDXO03DG,crystal / oscillator interface,1800,3300,tpz973,65.0,185.0
+TPZ973GV,PDXOE1DG,crystal / oscillator interface,1800,3300,tpz973,65.0,185.0
+TPZ973GV,PDXOE2DG,crystal / oscillator interface,1800,3300,tpz973,65.0,185.0
+TPZ973GV,PDXOE3DG,crystal / oscillator interface,1800,3300,tpz973,65.0,185.0
+TPZ973GV,PRB08DGZ,GPIO input/output,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PRB08SDGZ,GPIO input/output,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PRB12DGZ,GPIO input/output,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PRB12SDGZ,GPIO input/output,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PRB16DGZ,GPIO input/output,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PRB16SDGZ,GPIO input/output,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PRB24DGZ,GPIO input/output,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PRB24SDGZ,GPIO input/output,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PRCUT,corner / filler / cut,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PRD08DGZ,GPIO input/output,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PRD08SDGZ,GPIO input/output,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PRD12DGZ,GPIO input/output,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PRD12SDGZ,GPIO input/output,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PRD16DGZ,GPIO input/output,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PRD16SDGZ,GPIO input/output,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PRD24DGZ,GPIO input/output,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PRD24SDGZ,GPIO input/output,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PRDW08DGZ,GPIO input/output,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PRDW12DGZ,GPIO input/output,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PRDW16DGZ,GPIO input/output,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PRDW24DGZ,GPIO input/output,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PRO08CDG,output / three-state,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PRO12CDG,output / three-state,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PRO16CDG,output / three-state,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PRO24CDG,output / three-state,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PRT08DGZ,output / three-state,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PRT12DGZ,output / three-state,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PRT16DGZ,output / three-state,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PRT24DGZ,output / three-state,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PRU08DGZ,GPIO input/output,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PRU08SDGZ,GPIO input/output,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PRU12DGZ,GPIO input/output,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PRU12SDGZ,GPIO input/output,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PRU16DGZ,GPIO input/output,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PRU16SDGZ,GPIO input/output,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PRU24DGZ,GPIO input/output,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PRU24SDGZ,GPIO input/output,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PRUW08DGZ,GPIO input/output,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PRUW12DGZ,GPIO input/output,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PRUW16DGZ,GPIO input/output,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PRUW24DGZ,GPIO input/output,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PVDD1ANA,power / return,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PVDD1DGZ,power / return,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PVDD2ANA,power / return,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PVDD2DGZ,power / return,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PVDD2POC,power / POC,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PVSS1ANA,power / return,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PVSS1DGZ,power / return,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PVSS2ANA,power / return,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PVSS2DGZ,power / return,1800,3300,tpz973,30.0,185.0
+TPZ973GV,PVSS3DGZ,power / return,1800,3300,tpz973,30.0,185.0
+TPZ973GV physical,PCORNER,corner / filler / cut,1800,3300,tpz973_lef,185.0,185.0
+TPZ973GV physical,PFILLER0005,corner / filler / cut,1800,3300,tpz973_lef,0.005,185.0
+TPZ973GV physical,PFILLER05,corner / filler / cut,1800,3300,tpz973_lef,0.5,185.0
+TPZ973GV physical,PFILLER1,corner / filler / cut,1800,3300,tpz973_lef,1.0,185.0
+TPZ973GV physical,PFILLER10,corner / filler / cut,1800,3300,tpz973_lef,10.0,185.0
+TPZ973GV physical,PFILLER20,corner / filler / cut,1800,3300,tpz973_lef,20.0,185.0
+TPZ973GV physical,PFILLER5,corner / filler / cut,1800,3300,tpz973_lef,5.0,185.0

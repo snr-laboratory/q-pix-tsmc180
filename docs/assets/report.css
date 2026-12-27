@@ -52,6 +52,15 @@ dd { margin: 0; font-weight: 600; text-align: right; font-variant-numeric: tabul
 .finding-strip span { display: block; font-size: 12px; color: var(--muted); line-height: 1.6; margin-top: 10px; }
 .notice { background: var(--wash); border-left: 3px solid #96b6c0; padding: 15px 19px; font-size: 13px; line-height: 1.7; color: #3f5867; }
 .notice.emphasis { background: #fbf5ec; border-color: #bd8645; color: #735229; }
+.plot-policy { font-size:12px; color:var(--muted); }
+.sidebar nav a { padding-block:7px; }
+.sidebar-foot a { color:#a6eeeb; }
+.sidebar-foot a:hover { color:white; }
+.sidebar-meta { padding:19px 0; }
+.sidebar nav { margin-block:16px; }
+.sidebar-foot { padding-top:15px; }
+.controls > label { min-width:0; max-width:100%; }
+.controls select { max-width:100%; }
 section { border-top: 1px solid var(--line); padding: 43px 0 38px; }
 h2 { font-size: clamp(31px, 3.1vw, 44px); margin: 14px 0 23px; max-width: 850px; }
 h3 { font-size: 19px; line-height: 1.4; margin: 29px 0 11px; letter-spacing: -.015em; font-weight: 650; }
@@ -99,7 +108,11 @@ input[type="checkbox"] { accent-color: var(--teal); vertical-align: middle; marg
   #detector-state { height: 560px; }
 }
 @media (max-width: 700px) { #envelope-plot { min-height: 610px; } }
-.two-plots { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.two-plots { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px; }
+.two-plots > * { min-width:0; }
+.plot .plot-container { min-width:0; }
+.hero-grid > *, .limit-grid > *, .scorecard > * { min-width:0; }
+.plot-policy, .source-note, .scope-note, .notice, .score { overflow-wrap:anywhere; }
 .two-plots figure { margin-top: 10px; }
 .two-plots .plot { height: 340px; }
 .table-wrap { width: 100%; overflow-x: auto; margin: 20px 0; }
@@ -119,7 +132,10 @@ tbody tr:hover { background: #f7fafb; }
 details { border: 1px solid var(--line); background: #fbfcfc; padding: 16px 19px; margin: 22px 0; font-size: 13px; }
 summary { cursor: pointer; color: var(--ink); font-size: 13px; font-weight: 650; line-height: 1.5; }
 details[open] summary { margin-bottom: 14px; }
-details .plot { margin-top: 18px; }
+details .plot { margin-top:18px; max-width:100%; }
+/* Closed Plotly panels retain their last canvas size until the next toggle. */
+details:not([open]) > .plot { display:none; }
+details:not([open]) { overflow:clip; }
 .limit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .limit-grid article { border: 1px solid var(--line); padding: 17px 20px; background: var(--wash); }
 .limit-grid h3 { margin-top: 0; font-size: 16px; }

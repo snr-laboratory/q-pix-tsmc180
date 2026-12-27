@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 456" role="img" aria-labelledby="title desc">
+<title id="title">From the exposed via to the Q-Pix summing node</title>
+<desc id="desc">Section of a four-layer board with a front collector and rear traces. The via passes through two plane clearances. A bond connects a rear finger to the die landing, input protection and the SUM port. Dimensions are illustrative.</desc>
+<defs>
+ <style>
+ text{fill:#183749;font:15px system-ui,sans-serif}.h{font-size:18px;font-weight:650}.n{font-size:13px;fill:#476372}.cu{fill:#b66530}.gold{fill:#dd9e3d}.plane{fill:#257875}
+ .dim{stroke:#536c78;stroke-width:1.15;fill:none;marker-start:url(#a);marker-end:url(#a)}.lead{stroke:#597384;stroke-width:1.1;fill:none}.ink{stroke:#183749;stroke-width:1.5;fill:none}
+ </style>
+ <marker id="a" viewBox="0 0 8 8" orient="auto-start-reverse" markerHeight="6" markerWidth="6" refX="7" refY="4"><path d="M0 0L8 4L0 8Z" fill="#536c78"/></marker>
+</defs>
+<rect width="1120" height="456" fill="white"/>
+<rect x="18" y="10" width="1084" height="95" rx="4" fill="#edf6fa"/>
+<text x="38" y="40" class="h">Liquid argon</text>
+<text x="38" y="64" class="n">Remote focusing grid</text>
+<text x="38" y="82" class="n">outside this view</text>
+<text x="370" y="40" class="h">Collector on a 4 mm grid</text>
+<text x="370" y="64">Exposed annulus · 0.45 mm land · 0.20 mm drill</text>
+<path class="lead" d="M364 58H334L308 91"/>
+<circle cx="308" cy="91" r="2.5" fill="#536c78"/>
+<text x="1078" y="41" text-anchor="end" class="n">Four-layer example · section</text>
+<text x="1078" y="63" text-anchor="end" class="n">Geometry enlarged for clarity</text>
+<path fill="#f6f0df" d="M158 105H227V282H158ZM295 105H1080V282H295Z"/>
+<rect x="239" y="92" width="44" height="202" fill="#edf6fa"/>
+<path class="cu" d="M201 95H239V292H201V282H227V105H201ZM283 95H321V105H295V282H321V292H283Z"/>
+<path class="gold" d="M201 90H239V95H201ZM283 90H321V95H283Z"/>
+<path fill="#7695ab" d="M158 137H175V145H158ZM347 137H1080V145H347Z"/>
+<path class="plane" d="M158 243H175V251H158ZM347 243H1080V251H347Z"/>
+<path class="cu" d="M316 282H617V292H316Z"/>
+<path class="gold" d="M614 282H696V295H614Z"/>
+<text x="138" y="106" text-anchor="end">F.Cu</text>
+<text x="138" y="147" text-anchor="end">In1.Cu</text>
+<text x="138" y="250" text-anchor="end">In2.Cu</text>
+<text x="138" y="293" text-anchor="end">B.Cu</text>
+<path class="dim" d="M176 163H346"/>
+<path class="lead" d="M175 145V171M347 145V171"/>
+<text x="365" y="170">0.85 mm plane opening</text>
+<text x="365" y="192" class="n">0.20 mm radial clearance from the land</text>
+<text x="922" y="130" text-anchor="end" class="n">Power away from sensitive inputs</text>
+<text x="922" y="230" text-anchor="end" class="n">Continuous ground reference</text>
+<path class="dim" d="M1021 106V281"/>
+<text x="1007" y="196" text-anchor="end" class="h">1.6 mm FR-4</text>
+<path class="dim" d="M577 252V281"/>
+<text x="594" y="271" class="n">h ≈ 0.21 mm</text>
+<text x="206" y="325" text-anchor="middle">One plated via</text>
+<text x="453" y="325" text-anchor="middle">4 mil trace</text>
+<text x="642" y="325" text-anchor="end">Bond finger</text>
+<rect x="779" y="282" width="301" height="20" fill="#8ba3a5"/>
+<rect x="779" y="302" width="301" height="74" fill="#dce6ef"/>
+<text x="931" y="326" class="h" text-anchor="middle">Rear-mounted ASIC</text>
+<rect x="789" y="365" width="75" height="14" class="gold"/>
+<path d="M659 296C666 394 731 433 826 379" stroke="#bb7b1e" fill="none" stroke-width="4"/>
+<rect x="886" y="342" width="89" height="30" rx="3" fill="white" stroke="#648297"/>
+<text x="930" y="362" text-anchor="middle" class="n">PDB3AC</text>
+<path class="ink" d="M826 365V356H886M975 356H1006"/>
+<circle cx="1006" cy="356" r="3" fill="#183749"/>
+<text x="1015" y="361">SUM</text>
+<text x="851" y="410" text-anchor="middle" class="n">Die landing</text>
+<path class="lead" d="M851 395V382"/>
+<text x="678" y="432" text-anchor="middle" class="n">Bond wire</text>
+<text x="38" y="390" class="h">What the CSA sees</text>
+<text x="38" y="414">Add the PCB, bond, landing, protection and route to SUM.</text>
+<text x="38" y="436" class="n">The extracted receiver already includes its own devices and internal wiring.</text>
+</svg>

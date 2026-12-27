@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 392" role="img" aria-labelledby="title desc">
+<title id="title">Keep switching return current in the isolated P-well</title>
+<desc id="desc">Cross-section through a quiet input transistor in substrate, substrate guard, and a digital island with P-well and N-well taps. The clock uses the same principle in its own region.</desc>
+<style>
+text{font:16px system-ui,sans-serif;fill:#183547;text-anchor:middle}
+.head{font-size:20px;font-weight:700}.note{font-size:14px}.pin{font-weight:700}.a{fill:#127065}.d{fill:#574888}
+.tap{fill:#973a45}.n{fill:#245988}
+.m{fill:none;stroke:#506c78;stroke-width:5}.p{stroke:#9c766f;stroke-width:1.3}.nw{stroke:#446a9f;stroke-width:1.3}
+</style>
+<rect width="1140" height="392" fill="#fbfdfd"/>
+<text class="head a" x="223" y="38">Quiet analog front end</text>
+<text class="head d" x="767" y="38">Switching circuitry</text>
+<path d="M26 160H1114V356H26Z" fill="#eeded9" class="p"/>
+<path d="M472 160H1051V285Q1051 308 1028 308H495Q472 308 472 285Z" class="nw" fill="#9fc7e7"/>
+<path d="M550 160H884V235Q884 251 868 251H566Q550 251 550 235Z" class="p" fill="#f5ddcf"/>
+<path d="M472 160H550V235H472ZM884 160H1051V235H884Z" fill="#c7dfef"/>
+<path class="m" d="M82 161V90M167 161V115H82M245 161V108M386 161V90M511 161V90M616 161V90M703 161V115H616M779 161V108M918 161V90M1012 161V115H918"/>
+<path class="tap" d="M61 160H103V180H61ZM365 160H407V180H365ZM595 160H637V180H595ZM991 160H1033V180H991Z"/>
+<path class="n" d="M146 160H188V180H146ZM224 160H266V180H224ZM490 160H532V180H490ZM682 160H724V180H682ZM758 160H800V180H758ZM897 160H939V180H897Z"/>
+<path d="M191 142H221V158H191ZM727 142H755V158H727Z" fill="#ce7631"/>
+<path d="M206 142V91M741 142V91" stroke="#ce7631" stroke-width="3"/>
+<g class="pin">
+<text class="a" x="82" y="81">AVSS</text><text x="206" y="81">Input</text>
+<text class="a" x="386" y="81">AVSS</text><text class="d" x="511" y="81">DVDD</text>
+<text class="d" x="616" y="81">DVSS</text><text x="741" y="81">Gate</text><text class="d" x="918" y="81">DVDD</text>
+</g>
+<g class="note">
+<text x="82" y="201">P+ tap</text><text x="206" y="201">Analog NMOS</text>
+<text x="386" y="201">P+ guard</text><text x="511" y="201">N+ tap</text>
+<text x="616" y="201">P+ tap</text><text x="741" y="201">Digital NMOS</text>
+<text x="918" y="201">N+ tap</text><text x="1012" y="201">P+ source</text>
+</g>
+<text x="386" y="226" class="note">outside</text>
+<text x="703" y="233" class="pin">Isolated P-well</text>
+<text x="968" y="226" class="note">PMOS N-well</text>
+<text x="761" y="286" class="pin">Deep N-well and contacted N-well rim</text>
+<text x="570" y="338" class="pin">P-type substrate · analog ground</text>
+</svg>

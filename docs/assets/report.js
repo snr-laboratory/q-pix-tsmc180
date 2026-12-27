@@ -41,7 +41,7 @@
   function fail(error, context) {
     status.errors.push(`${context}: ${String(error)}`);
     const target = $(context);
-    if (target) target.innerHTML = `<p class="runtime-error">Figure unavailable: ${esc(String(error))}. The retained measurements remain linked in the evidence registry.</p>`;
+    if (target) target.innerHTML = `<p class="runtime-error">Figure unavailable: ${esc(String(error))}. See the numerical summary and measurement conditions below.</p>`;
   }
   const timeGroups = new Map();
   async function setTimeRange(group, range, resetY = false) {
@@ -136,12 +136,12 @@
   function sourceLinks() {
     const labels = {ota_pmos_front_bias: "CSA · PMOS input", input_preamplifier: "Differential preamplifier", comparator_preamplified: "Dynamic comparator and buffers", feedback_steer_cancel: "Replenisher and edge cancellation", capture_latch: "Static decision latch", feedback_control: "Feedback control", bias_reference_startup: "Bias mirrors", compare_preamplified_tb: "Comparator timing fixture", clock_buffer: "Clock buffer"};
     $("schematic-gallery").innerHTML = D.schematic_figures.filter(n => !n.startsWith("channel_")).map(n => `<a class="schematic-card" href="figures/${esc(n)}" target="_blank" rel="noopener"><img loading="lazy" src="figures/${esc(n)}" alt="${esc(labels[n.replace(".svg", "")])}"><span>${esc(labels[n.replace(".svg", "")])} ↗</span></a>`).join("");
-    $("build-meta").innerHTML = `<dt>Design branch</dt><dd>${esc(D.meta.branch)}</dd><dt>Base commit</dt><dd><code>${esc(D.meta.head)}</code></dd><dt>Source state</dt><dd>${esc(D.meta.source_state)}</dd><dt>Report built</dt><dd>${esc(D.meta.built_utc)}</dd><dt>Measurement coverage</dt><dd>30 reference nominal points · 10 physical-clock points · 2 full detector-current replays with separate calibrations · 10 analytic structured-rate cases · 6 reference noise fields · 46 stress cases</dd>`;
+    $("build-meta").innerHTML = `<dt>Design branch</dt><dd>${esc(D.meta.branch)}</dd><dt>Base commit</dt><dd><code>${esc(D.meta.head)}</code></dd><dt>Source state</dt><dd>${esc(D.meta.source_state)}</dd><dt>Study recorded</dt><dd>${esc(D.meta.built_utc)}</dd><dt>Measurement coverage</dt><dd>30 reference nominal points · 10 physical-clock points · 2 full detector-current replays with separate calibrations · 10 analytic structured-rate cases · 6 reference noise fields · 46 stress cases</dd>`;
     const tools = D.run_receipts.find(r => r.tool_versions)?.tool_versions;
     if (tools) $("build-meta").innerHTML += `<dt>Retained tool versions</dt><dd>${esc(tools.xschem.split("\n")[0])} · ${esc(tools.ngspice.split("\n").find(s => s.includes("ngspice-"))?.replace(/^\*+\s*/, "") || "See run receipts")}</dd>`;
     const modelFiles = ["docs/local-model.md", "docs/model-validation.md", "config/local_model.toml", "scripts/local_model.py"];
     $("model-evidence").innerHTML = modelFiles.map(path => {const p = D.provenance.find(x => x.path === path); return `<a href="${esc(p.href)}" target="_blank" rel="noopener">${esc(path)}</a>`;}).join(" · ");
-    table("source-registry", ["Source file", "Role", "Bytes", "SHA-256"], D.provenance.map(p => [`<a href="${esc(p.href)}" target="_blank" rel="noopener">${esc(p.path)}</a>`, esc(p.role), p.bytes.toLocaleString(), `<code title="${esc(p.sha256)}">${esc(p.sha256.slice(0, 16))}…</code>`]));
+    table("source-registry", ["Source file", "Role", "Bytes", "SHA-256"], D.provenance.filter(p => /^(analog|config|scripts|docs|etc)\//.test(p.path)).map(p => [`<a href="${esc(p.href)}" target="_blank" rel="noopener">${esc(p.path)}</a>`, esc(p.role), p.bytes.toLocaleString(), `<code title="${esc(p.sha256)}">${esc(p.sha256.slice(0, 16))}…</code>`]));
   }
   function symmetric(row) {
     return row.passed && D.cases.some(r => r.temperature_k !== row.temperature_k && r.frequency_hz === row.frequency_hz && r.detector_capacitance_f === row.detector_capacitance_f && r.passed);
@@ -227,7 +227,7 @@
     ], {xaxis: axis("Cycle boundary (µs)"), yaxis: axis("Integrated charge (fC)"), annotations: [{text: `Final ledger residual ${fmt(r.closure_fc, 5)} fC`, xref: "paper", yref: "paper", x: .99, y: .03, showarrow: false, xanchor: "right", font: {size: 10, color: C.muted}}]}));
     const domains = Object.keys(r.domains_uw);
     jobs.push(plot("power-domains", [{type: "bar", x: domains.map(n => ({ota: "CSA", comp: "Comparator", dac: "Replenisher", driver: "Local drivers/control", bias: "Bias mirrors"}[n] || n)).concat(["Positive interface work"]), y: Object.values(r.domains_uw).concat([r.power_plus_ports_uw - r.power_uw]), marker: {color: [C.teal, C.cold, C.warm, C.blue, C.gray, "#cf9b61"]}, hovertemplate: "%{x}<br>%{y:.5f} µW<extra></extra>"}], {yaxis: axis("Source draw (µW)"), margin: {l: 64, r: 25, t: 45, b: 75}, annotations: [titleNote(`${tempName(t)} · ${rate} MHz · ${cap} pF — ${r.power_cycles} complete cycles; ΔEdec = ${fmt(r.reservoir_delta_fj, 4)} fJ`)]}));
-    $("case-evidence").innerHTML = `<a href="${esc(r.result_href)}" target="_blank" rel="noopener">Original result and full run parameters ↗</a> · ${esc(r.case)}<br>Supply window ${fmt(r.power_start_us)}–${fmt(r.power_stop_us)} µs · ${r.power_cycles} complete cycles. Full transient ${fmt(scope.window_us[0])}–${fmt(scope.window_us[1])} µs; compact plot samples preserve time-bin extrema. Zoom and pan use the retained samples; full-resolution traces remain local. Model SHA-256 <code>${esc(r.model_sha256)}</code>.`;
+    $("case-evidence").innerHTML = `${esc(r.case)}<br>Supply window ${fmt(r.power_start_us)}–${fmt(r.power_stop_us)} µs · ${r.power_cycles} complete cycles. Full transient ${fmt(scope.window_us[0])}–${fmt(scope.window_us[1])} µs; compact plot samples preserve time-bin extrema. Zoom and pan use the retained samples; metrics use the original analysis. Model SHA-256 <code>${esc(r.model_sha256)}</code>.`;
     await Promise.all(jobs);
     await linkTime('case',['case-overview','case-detail','case-ledger'],scope.window_us,r.id);
     status.caseReady = r.id;
@@ -274,7 +274,7 @@
     if (request !== waveLogicRequest) return;
     await logicScope('wave-logic',scope);
     await linkTime('wave',['wave-current','wave-charge','wave-logic'],scope.window_us,row.scope_id);
-    $('wave-logic-evidence').textContent = `${tempName(temperature)} · ${rate} MHz · full ${scope.window_us[0]}–${scope.window_us[1]} µs native record. Compact overview with time-bin extrema; full-resolution traces remain local. CLK ref. is the diagnostic clock in this ideal-phase reference. Zoom and pan are available for the retained display samples.`;
+    $('wave-logic-evidence').textContent = `${tempName(temperature)} · ${rate} MHz · full ${scope.window_us[0]}–${scope.window_us[1]} µs native record. Compact overview with time-bin extrema; metrics use the original analysis. CLK ref. is the diagnostic clock in this ideal-phase reference. Zoom and pan are available for the retained display samples.`;
     status.waveLogicReady = row.scope_id;
   }
   async function waveMetrics() {
@@ -409,7 +409,7 @@
       'Independent pulse-width settings at 10 MHz; hardware-current and decoder calibration must match the width.');
     table('clock-mode-table',['Model','MHz','A','B','C','D','E','F'],D.latest.clock_modes.map(r=>[
       tempName(r.temperature_k),r.frequency_hz/1e6,...r.trim_words]),'Six ten-bit internal configuration words. Bits 9/8 bypass resistor segments; bits 7:0 select timing capacitors.');
-    $('clock-evidence').innerHTML = `<a href="${esc(row.result_href)}" target="_blank" rel="noopener">Selected native measurement and complete-cycle source ledger ↗</a> · Model <code>${esc(row.model_sha256)}</code>.<br>Assumed sharing: Pchannel + Pgenerator/Nchip + Pbank/${row.channels_per_bank}, with positive reference/control work retained. The generator was measured with seven other bank-input capacitors; changing Nchip here keeps that fanout fixed.`;
+    $('clock-evidence').innerHTML = `Model <code>${esc(row.model_sha256)}</code>.<br>Assumed sharing: Pchannel + Pgenerator/Nchip + Pbank/${row.channels_per_bank}, with positive reference/control work retained. The generator was measured with seven other bank-input capacitors; changing Nchip here keeps that fanout fixed.`;
     status.clockReady = `${temperature}-${rate}-${channels}`;
   }
   async function detector() {
@@ -463,7 +463,7 @@
         w.illustrative_energy_per_replenishment_j===null?'—':`${fmt(w.illustrative_energy_per_replenishment_j*1e12,3)} pJ/ch`,
         `${fmt(Object.values(w.domains).reduce((s,v)=>s+v.decoupling_energy_change_j,0)*1e15,5)} fJ`])),
       'Complete-clock windows with explicit VDD–VSS reservoirs; allocation does not subtract stored-energy changes or baseline power.');
-    $('detector-evidence').innerHTML=`<a href="${esc(row.result_href)}" target="_blank" rel="noopener">Complete native event measurement ↗</a> · <a href="${esc(row.calibration_href)}" target="_blank" rel="noopener">Independent calibration ↗</a><br>Ledger ${fmt(row.final_physical_ledger_error_c*1e15,6)} fC; maximum cycle-boundary residual ${fmt(row.physical_ledger_error_max_c*1e15,5)} fC. Supply window ${fmt(row.power_window_us[0],4)}–${fmt(row.power_window_us[1],4)} µs / ${row.power_cycles} complete cycles; ΔEdec ${fmt(row.reservoir_delta_fj,5)} fJ. Raw generator ${fmt(row.generator_uw,3)} µW and one bank ${fmt(row.bank_uw,3)} µW; all seven fixture sources plus positive interface work ${fmt(row.whole_fixture_plus_ports_uw,3)} µW before channel sharing. ΔEdec above is the full fixture reservoir change. Clock sequence/order/level screen ${row.clock_sequence_pass?'passes':'misses'}; CSA output ${fmt(row.output_range_mv[0],3)}–${fmt(row.output_range_mv[1],3)} mV. Longest consecutive EVENT sequence ${row.longest_consecutive_event_cycles} cycles; calibrated one-operation-per-cycle capacity ${fmt(row.maximum_replenishment_current_a*1e9,3)} nA. Model <code>${esc(row.model_sha256)}</code>.<br>Display ${o.display_points.toLocaleString()} of ${o.native_points.toLocaleString()} native transient points, retaining per-bin extrema. Source SHA-256 <code>${esc(D.latest.event_source.sha256)}</code>.`;
+    $('detector-evidence').innerHTML=`Ledger ${fmt(row.final_physical_ledger_error_c*1e15,6)} fC; maximum cycle-boundary residual ${fmt(row.physical_ledger_error_max_c*1e15,5)} fC. Supply window ${fmt(row.power_window_us[0],4)}–${fmt(row.power_window_us[1],4)} µs / ${row.power_cycles} complete cycles; ΔEdec ${fmt(row.reservoir_delta_fj,5)} fJ. Raw generator ${fmt(row.generator_uw,3)} µW and one bank ${fmt(row.bank_uw,3)} µW; all seven fixture sources plus positive interface work ${fmt(row.whole_fixture_plus_ports_uw,3)} µW before channel sharing. ΔEdec above is the full fixture reservoir change. Clock sequence/order/level screen ${row.clock_sequence_pass?'passes':'misses'}; CSA output ${fmt(row.output_range_mv[0],3)}–${fmt(row.output_range_mv[1],3)} mV. Longest consecutive EVENT sequence ${row.longest_consecutive_event_cycles} cycles; calibrated one-operation-per-cycle capacity ${fmt(row.maximum_replenishment_current_a*1e9,3)} nA. Model <code>${esc(row.model_sha256)}</code>.<br>Display ${o.display_points.toLocaleString()} of ${o.native_points.toLocaleString()} native transient points, retaining per-bin extrema. Source SHA-256 <code>${esc(D.latest.event_source.sha256)}</code>.`;
     status.detectorReady=temperature;
   }
   function latestGallery() {
@@ -533,7 +533,7 @@
     table('native-physical-table',['Native cell','Ports','LVS instances','Property errors','Raw DRC findings','Extraction'],
       study.physical.map(r=>[`<code>${esc(r.cell)}</code>`,r.matched_ports,r.matched_instances,0,r.drc_raw_results,'3 stages complete']));
     $('native-clock-gallery').innerHTML = study.figures.filter(n=>!n.includes('-phase.')).map(name=>`<a class="schematic-card" href="figures/${esc(name)}" target="_blank" rel="noopener"><img src="figures/${esc(name)}" alt="${esc(name.replace('.svg','').replaceAll('-',' '))}" loading="lazy"><span>${esc(name.replace('native-clock-','').replace('.svg',''))} ↗</span></a>`).join('');
-    $('native-clock-evidence').innerHTML = `<a href="${esc(row.result_href)}" target="_blank" rel="noopener">Verified native assessment and full source ledger ↗</a> · Input <code>${esc(row.input_sha256)}</code>.<br>Raw one-generator budget; channel count and complete-chip digital overhead are not allocated here. Native samples: ${row.native_points.toLocaleString()}. Informational solver notices: ${esc(row.notices.join(' '))}`;
+    $('native-clock-evidence').innerHTML = `Input <code>${esc(row.input_sha256)}</code>.<br>Raw one-generator budget; channel count and complete-chip digital overhead are not allocated here. Native samples: ${row.native_points.toLocaleString()}. Informational solver notices: ${esc(row.notices.join(' '))}`;
     status.nativeClockReady = row.id;
   }
 
@@ -564,7 +564,7 @@
     status.math = true;
   }
   function navigation() {
-    const links = [...document.querySelectorAll("nav a")];
+    const links = [...document.querySelectorAll(".sidebar nav a")];
     const observer = new IntersectionObserver(entries => {
       for (const e of entries) if (e.isIntersecting) {
         links.forEach(a => a.classList.toggle("active", a.hash === "#" + e.target.id));

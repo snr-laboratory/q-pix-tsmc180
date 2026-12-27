@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 794" role="img" aria-labelledby="title desc">
+<title id="title">Clock, data and configuration for a 64-pixel tile</title>
+<desc id="desc">The room temperature source feeds the cold MCLK receiver. One phase generator samples all 64 channels. Digital records go back to the room temperature FPGA over one data pair. The single-ended slow port shifts, checks and applies the settings. Readback and acknowledgment return on separate wires.</desc>
+<defs>
+<marker id="arr" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><path d="M0 0L9 3.5L0 7Z" fill="#285875"/></marker>
+<marker id="green" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><path d="M0 0L9 3.5L0 7Z" fill="#15776f"/></marker>
+</defs>
+<style>
+text{font-family:system-ui,sans-serif;text-anchor:middle;fill:#15384a;font-size:17px}.titles text{font-size:15px;letter-spacing:1.5px;text-anchor:start;font-weight:700}.title{font-size:17px;font-weight:700;letter-spacing:2px;text-anchor:start}.note{font-size:15px;fill:#3f5e6f}.box{stroke:#9fb8c4;stroke-width:1.6;fill:white;rx:7}.d,.a,.l,.tap{fill:none;stroke:#285875;stroke-width:2.3}.d{marker-end:url(#arr)}.a{stroke:#15776f;marker-end:url(#green)}.tap{stroke-dasharray:6 6;stroke-width:1.8}.tag{fill:#15776f;font-weight:600;font-size:16px}.strong{font-weight:700}
+</style>
+<rect width="1140" height="794" rx="12" fill="#f3f6f8"/>
+<rect x="408" width="732" height="794" rx="12" fill="#eaf5f1"/>
+<text class="title" x="26" y="38">ROOM TEMPERATURE</text><text class="title" x="435" y="38">IN LIQUID ARGON  /  ONE 5 mm DIE</text>
+<g class="box">
+<rect x="25" y="79" width="194" height="88"/><rect x="25" y="320" width="194" height="105"/>
+<rect x="437" y="79" width="146" height="88"/><rect x="629" y="79" width="119" height="88"/>
+<rect x="798" y="79" width="311" height="88"/>
+<rect x="798" y="221" width="311" height="98"/><rect x="609" y="336" width="139" height="88"/>
+<rect x="437" y="336" width="133" height="88"/>
+</g>
+<g class="strong">
+<text x="122" y="117">Clock source</text><text x="122" y="350">Receiver + FPGA</text>
+<text x="510" y="117">MCLK RX</text><text x="689" y="117">÷4 or ÷8</text>
+<text x="953" y="117">Six adjustable edges</text><text x="953" y="249">64 charge channels</text>
+<text x="678" y="370">Shared FIFO</text><text x="504" y="370">Burst TX</text>
+</g>
+<g class="note">
+<text x="122" y="142">40 MHz</text><text x="122" y="378">Check gap + CRC</text><text x="122" y="402">Reconstruct time</text>
+<text x="510" y="142">High-Z input</text><text x="689" y="142">10 or 5 MHz</text>
+<text x="953" y="142">Evaluate · capture · return</text>
+<text x="953" y="274">Integrate → decide → steer</text>
+<text x="953" y="298">Local feedback each tick</text>
+<text x="678" y="397">256 × 72 bits</text><text x="504" y="397">3 bits / 4 clocks</text>
+</g>
+<path class="l" d="M219 116H437M437 373H219"/>
+<path class="d" d="M219 128H436"/>
+<path class="d" d="M437 385H220"/>
+<path class="d" d="M583 122H628"/>
+<path class="d" d="M748 122H797"/>
+<path class="d" d="M609 380H571"/>
+<path class="a" d="M955 167V220"/>
+<path class="a" d="M798 263H678V335"/>
+<path class="d" d="M689 167V198H739V217H717V335"/>
+<path class="d" d="M601 123V222H504V335"/>
+<circle cx="601" cy="122" r="4" fill="#285875"/>
+<text x="329" y="97" class="strong">MCLK pair →</text>
+<text x="329" y="355" class="strong">← DATA pair</text>
+<text x="328" y="413" class="note">30 or 40 Mbit/s</text>
+<text x="629" y="251" class="note">EVENT</text><text x="626" y="288" class="note">32 ticks</text>
+<text x="801" y="200" class="note">Sample enable</text>
+<text x="471" y="243" class="note">MCLK</text>
+<path class="tap" d="M381 128V206H122V244"/>
+<circle cx="381" cy="128" r="4" fill="#285875"/>
+<text x="200" y="267" class="note">Optional warm 100 Ω</text><text x="200" y="288" class="note">adds a return pair</text>
+<circle cx="779" cy="263" r="4" fill="#15776f"/>
+<path class="a" d="M779 263V395H815"/>
+<rect x="816" y="357" width="293" height="77" rx="7" fill="#f8fcfb" stroke="#8bb6a5" stroke-width="1.5"/>
+<text x="962" y="389" class="tag">Two spy pairs + clock pair</text>
+<text x="962" y="414" class="note">Slow enables · parked at reset</text>
+<path class="l" d="M24 465H1110" opacity=".24"/>
+<g class="titles">
+<text x="25" y="496">SLOW CONTROL</text>
+<text x="437" y="496">STATIC SETTINGS  /  1.8 V SINGLE-ENDED CMOS</text>
+</g>
+<g class="box">
+<rect x="25" y="532" width="194" height="119"/>
+<rect x="437" y="532" width="179" height="119"/>
+<rect x="665" y="532" width="182" height="119"/>
+<rect x="896" y="532" width="213" height="119"/>
+</g>
+<g class="strong">
+<text x="122" y="566">Controller</text>
+<text x="526" y="566">Shift register</text>
+<text x="756" y="566">Shadow bank</text>
+<text x="1002" y="566">Active controls</text>
+</g>
+<g class="note">
+<text x="122" y="597">0.1–1 MHz</text>
+<text x="122" y="622">Idle during data runs</text>
+<text x="328" y="536">CFG_SCLK · CFG_SDI</text>
+<text x="328" y="556">CFG_CS_N · CFG_LOAD</text>
+<text x="328" y="638">CFG_SDO · CFG_ACK</text>
+<text x="526" y="597">1,088-bit frame</text>
+<text x="526" y="622">Read or write</text>
+<text x="756" y="597">Check CRC &amp; fields</text>
+<text x="756" y="622">Hold 1,024 bits</text>
+<text x="1002" y="597">Divider · phase trims</text>
+<text x="1002" y="622">Masks · link · spies</text>
+</g>
+<path class="d" d="M219 570H436"/>
+<path class="d" d="M437 614H220"/>
+<path class="d" d="M616 570H664"/>
+<path class="d" d="M847 570H895"/>
+<path class="l" d="M1002 651V674H527M756 651V674"/>
+<path class="d" d="M527 674V652"/>
+<circle cx="756" cy="674" r="3" fill="#285875"/>
+<text class="note" x="768" y="698">Readback and load acknowledgment</text>
+<text class="strong" x="565" y="741">Apply settings with MCLK running after acquisition stops and old records drain</text>
+<text class="note" x="565" y="768">RESET_N, RUN_EN and SYNC_IN are separate inputs. Supply, bias and other test wires are omitted.</text>
+</svg>

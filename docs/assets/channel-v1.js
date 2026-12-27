@@ -7,7 +7,7 @@ window.addEventListener('DOMContentLoaded',async()=>{
  const temp=r=>r.temperature_k===77?'77 K exploratory':'298.15 K factory';
  const style={paper_bgcolor:'white',plot_bgcolor:'#f8fbfc',font:{family:'system-ui',color:'#203e4c'},margin:{l:90,r:25,t:55,b:75},hovermode:'x unified'};
  const opts={responsive:true,displaylogo:false,scrollZoom:true,toImageButtonOptions:{format:'svg'}};
- document.getElementById('status').textContent='Native physical checks complete; electrical integration and calibration in progress.';
+ document.getElementById('status').textContent='One 160 × 124 µm receiver with a dedicated MOM clock and reference bank. The room-temperature replay uses a separately calibrated 10 MHz operating point.';
  document.getElementById('physical').textContent='The 1360 × 568-µm core includes the complete clock, shared bank and repeated channel. All 2637 physical MOS gates, 2238 MOM units and 91 resistor segments match their unchanged accepted geometry. Complete mask/module-tree comparison, 81-port strict LVS and local geometry DRC pass; PEX is complete.';
  document.getElementById('native-details').textContent=JSON.stringify({formalViews:d.formal,drc:d.physical.drc,matching:d.physical.matching_audit,mask:d.physical.mask_comparison,xrcCommentRounding:d.physical.xrc_coordinate_comment_rounding},null,2);
  const cal=d.calibrations.flatMap(c=>c.rows.map(r=>({...r,kind:c.kind}))),plot=[];
@@ -132,6 +132,6 @@ window.addEventListener('DOMContentLoaded',async()=>{
   select.addEventListener('change',()=>{noiseNote();if(details.open)redraw()});
   details.addEventListener('toggle',()=>{if(details.open)redraw()});noiseNote();
  }
- document.getElementById('evidence').textContent=JSON.stringify({scope:d.physical.scope,nativePexJob:d.physical.native_pex_job,tracking:d.tracking.map(r=>({title:r.title,job:r.row.native_job_id,requested:r.row.requested_execution,observed:r.row.observed_execution,actualThreads:r.row.actual_threads,timing:r.row.native_timing,warnings:r.row.native_warnings,floatingNodeGuards:r.row.numerical_floating_node_guards,initialReadback:r.row.full_checkpoint_readback,scope:r.scope})),noise:noise?.completions,files:d.provenance},null,2);
+ document.getElementById('evidence').textContent=JSON.stringify({scope:d.physical.scope,nativePexJob:d.physical.native_pex_job,tracking:d.tracking.map(r=>({title:r.title,job:r.row.native_job_id,requested:r.row.requested_execution,observed:r.row.observed_execution,actualThreads:r.row.actual_threads,timing:r.row.native_timing,warnings:r.row.native_warnings,floatingNodeGuards:r.row.numerical_floating_node_guards,initialReadback:r.row.full_checkpoint_readback,scope:r.scope})),noise:noise?.completions},null,2);
  window.CHANNEL_STATUS={ready:true,views,trackingCases:tracking.length,calibrationCases:calibration.length,noiseCases:noise?.rows.length??0,errors:window.CHANNEL_ERRORS};
 });

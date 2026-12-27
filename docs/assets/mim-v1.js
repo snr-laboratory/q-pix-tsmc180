@@ -10,14 +10,15 @@ document.addEventListener('DOMContentLoaded',async()=>{
  const opts={responsive:true,displaylogo:false,scrollZoom:true,toImageButtonOptions:{format:'svg'}};
  const style={paper_bgcolor:'white',plot_bgcolor:'#f8fbfc',font:{family:'system-ui',color:'#203e4c'},margin:{l:90,r:25,t:50,b:75},hovermode:'x unified'};
  const modules=[{name:'Clock phase',key:'clock',baseline:[1000,500]},{name:'Shared bias',key:'bias',baseline:[286,314]}];
- document.getElementById('status').textContent='Two compact flat native layouts: independent complete-mask proofs, zero cell-local geometry findings, strict LVS and completed PEX. Electrical checks and their limits are shown below.';
+ document.getElementById('status').textContent='The prototype with the star ground return passes all eight selected rate and temperature checks and the 10 MHz detector replay in both models. The clock and bias studies below show where the limits arise.';
  document.getElementById('formal-status').textContent=modules.map(m=>`${r[m.key+'_native'].cell}: ${r[m.key+'_formal']?'formal Modules schematic, symbol and layout independently verified':'formal-library promotion pending'}`).join('; ')+'.';
  document.getElementById('geometry-table').innerHTML=modules.map(m=>{
   const n=r[m.key+'_native'],old=m.baseline[0]*m.baseline[1];
-  return `<tr><td>${n.cell}</td><td>${m.baseline.join(' × ')} µm</td><td>${n.dimensions_um.join(' × ')} µm</td><td>${fmt((1-n.area_um2/old)*100,2)}%</td><td>Local geometry / strict LVS / 3-stage PEX pass</td></tr>`;
+  return `<tr><td title="${n.cell}">${m.name}</td><td>${m.baseline.join(' × ')} µm</td><td>${n.dimensions_um.join(' × ')} µm</td><td>${fmt((1-n.area_um2/old)*100,2)}%</td><td>Local geometry / strict LVS / 3-stage PEX pass</td></tr>`;
  }).join('');
- await Plotly.newPlot('area',[{x:modules.map(m=>m.name),y:modules.map(m=>m.baseline[0]*m.baseline[1]/1e6),type:'bar',name:'MOM baseline',marker:{color:colors[1]}},{x:modules.map(m=>m.name),y:modules.map(m=>r[m.key+'_native'].area_um2/1e6),type:'bar',name:'MIM derivative',marker:{color:colors[0]}}],{...style,height:450,barmode:'group',yaxis:{title:{text:'Module footprint (mm²)'},rangemode:'tozero'}},opts);
- const scopes=await window.QPIX_PLOTS.loadAll(d.scopes);
+ await Plotly.newPlot('area',[{x:modules.map(m=>m.name),y:modules.map(m=>m.baseline[0]*m.baseline[1]/1e6),type:'bar',name:'MOM baseline',marker:{color:colors[1]}},{x:modules.map(m=>m.name),y:modules.map(m=>r[m.key+'_native'].area_um2/1e6),type:'bar',name:'MIM arrays',marker:{color:colors[0]}}],{...style,height:450,barmode:'group',yaxis:{title:{text:'Module footprint (mm²)'},rangemode:'tozero'}},opts);
+ const extraNoise=d.noise_events_asset?await window.QPIX_PLOTS.load(d.noise_events_asset):{noise_pilots:[],scopes:[]};
+ const scopes=await window.QPIX_PLOTS.loadAll([...d.scopes,...extraNoise.scopes]);
  const views={};
  async function scopePlot(id,s){
   const layout={...style,height:s.signals.length*105+90,showlegend:false,margin:{l:165,r:25,t:35,b:55},grid:{rows:s.signals.length,columns:1,pattern:'independent'},annotations:[]},data=[];
@@ -54,9 +55,9 @@ document.addEventListener('DOMContentLoaded',async()=>{
  },Math.max(0,clocks.findIndex(s=>d.clock.some(row=>row.dataset===s.dataset&&row.role==='selected'))));
  const selected=d.clock.filter(row=>row.role==='selected'),rates=[5,10,20,50];
  const missing=[];for(const temperature of [298.15,77])for(const f of rates)if(!selected.some(row=>row.temperature_k===temperature&&row.frequency_hz===f*1e6))missing.push(`${temperature===77?'cold':'room'} ${f} MHz`);
- document.getElementById('clock-coverage').textContent=`Selected full-PEX coverage is explicit. Remaining nominal modes: ${missing.length?missing.join(', '):'none'}. Idle/reconfiguration, PVT, intrinsic jitter and chip distribution remain separate. Source trim probes and retained misses do not fill that coverage.`;
- if(r.clock_dc_failure)document.getElementById('clock-coverage').textContent+=' The first cold full-PEX default DC sequence reached its 600-s guard before a timing transient. Its gmin/source/dptran attempts and native log are retained; this is an initialization limit, not a demonstrated cold circuit failure.';
- if(r.clock_dc_controls)document.getElementById('clock-coverage').textContent+=' Subsequent DC-only pivot and free measured-starting-guess controls still loosened reltol to 0.005. Strict cold initialization and trim qualification remain open; the completed cold transient is a retained diagnostic.';
+ document.getElementById('clock-coverage').textContent=`Standalone clock only. Nominal modes without a passing full-PEX result: ${missing.length?missing.join(', '):'none'}. Idle/reconfiguration, PVT, intrinsic jitter and chip distribution remain separate. Source trim probes and retained misses do not fill that coverage.`;
+ if(r.clock_dc_failure)document.getElementById('clock-coverage').textContent+=' The initial cold standalone DC solve reached the 600 s limit before the timing transient. This leaves cold startup unresolved.';
+ if(r.clock_dc_controls)document.getElementById('clock-coverage').textContent+=' Subsequent DC-only pivot and free measured-starting-guess controls still loosened reltol to 0.005. Standalone cold initialization remains open. The initialized four-channel assembly has separate cold timing results.';
  function phase(real,imag){let prior=null,offset=0;return real.map((v,i)=>{const angle=Math.atan2(imag[i],v)*180/Math.PI;if(prior!==null){if(angle-prior>180)offset-=360;else if(angle-prior< -180)offset+=360;}prior=angle;return angle+offset})}
  const loops=r.bias_opac.rows.filter(row=>row.kind==='pex'&&row.analysis==='loop');
  const biasCurves=(await window.QPIX_PLOTS.load(d.bias_loop_curves)).curves;
@@ -80,20 +81,28 @@ document.addEventListener('DOMContentLoaded',async()=>{
  const cold=powers.find(row=>row.temperature_k===77&&row.channels===4),old=r.bias_power_reference.rows.find(row=>row.temperature_k===77&&row.channels===4);
  document.getElementById('power-limitation').textContent=`Cold four-load peak DUMMY error is ${fmt(cold.maximum_reference_errors_v.DUMMY*1e3,4)} mV, versus ${fmt(old.maximum_reference_errors_v.DUMMY*1e3,4)} mV with eight reservoir units. The provisional instantaneous ±2-mV screen remains a recorded miss. Quiet-reference movement stays below ${fmt(Math.max(cold.maximum_reference_errors_v.VCM_QUIET,cold.maximum_reference_errors_v.VTH_QUIET)*1e6,3)} µV. This deterministic load excursion is switching response, not random noise.`;
  const powerScopes=scopes.filter(s=>s.group==='power'||s.group==='reference');
- await selector('power-case',powerScopes,s=>`${s.group==='reference'?'Retained 8-unit':'Current 10-unit'} · ${s.name}`,async s=>{
+ await selector('power-case',powerScopes,s=>`${s.group==='reference'?'Earlier 8-unit':'Prototype 10-unit'} · ${s.name}`,async s=>{
   document.getElementById('power-note').textContent=`${s.group==='reference'?'Retained eight-unit reservoir':'Ten-unit reservoir'}: complete 5-µs noise-off port-load record. Every signal has a separate aligned time axis in this compact overview.`;
   await scopePlot('power-scope',s);
  },Math.max(0,powerScopes.findIndex(s=>s.group==='power'&&s.name==='pex-77K-4ch')));
  const four=r.four_channel_source;
  const workingFormal=r.four_channel_ground_formal;
  const fourPhysical=r.four_channel_physical;
- document.getElementById('four-channel-note').textContent=`Modules/${four.cell}: schematic, symbol and layout have verified formal copy, complete native mask/master-tree/111-port correspondence and unchanged full CDL. Local geometry errors: ${fourPhysical.drc.cell_local_geometry_errors}; strict LVS: ${fourPhysical.strict_lvs.overall_result}, ${fourPhysical.strict_lvs.property_error_count} property errors; PEX stages completed: ${fourPhysical.completed_pex_stages}. All three phases have four 92-µm receiver branches. Four-channel electrical acceptance remains pending.`;
- if(workingFormal)document.getElementById('four-channel-note').textContent=`The maintained working return is Modules/${workingFormal.cell}. Its schematic, symbol and layout have verified native copy, complete masks/master trees/111 ports and full CDL correspondence with the checked ${workingFormal.physical_source_cell} extraction. Only the outer subcircuit identifier changes. All module geometry, connections, values and port order remain exact. The V1 baseline remains a separate comparison. Four-channel electrical acceptance remains pending beyond the bounded results below.`;
+ document.getElementById('four-channel-note').textContent=`Modules/${four.cell}: schematic, symbol and layout have verified formal copy, complete native mask/master-tree/111-port correspondence and unchanged full CDL. Local geometry errors: ${fourPhysical.drc.cell_local_geometry_errors}; strict LVS: ${fourPhysical.strict_lvs.overall_result}, ${fourPhysical.strict_lvs.property_error_count} property errors; PEX stages completed: ${fourPhysical.completed_pex_stages}. All three phases have four 92-µm receiver branches. This is the original return-routing comparison.`;
+ if(workingFormal)document.getElementById('four-channel-note').textContent=`The star return is implemented in Modules/${workingFormal.cell}. Its schematic, symbol and layout have verified native copy, complete masks/master trees/111 ports and full CDL correspondence with the checked ${workingFormal.physical_source_cell} extraction. Only the outer subcircuit identifier changes. All module geometry, connections, values and port order remain exact. The original ground return provides the comparison. The bounded event and timing results below apply to this revision. Distribution over the full chip remains open.`;
  const fourCases=d.four_channel_cases;
+ // Use the electrical distinction in the chart. Preserve exact record IDs in tooltips.
+ function caseLabel(item){
+  const path=item.revision==='ground'?'star return':'original return';
+  const trial=item.id.replace(/^(warm|cold)-\d+m-/,'').replace(/-?star-return-?/,'')
+    .replace(/^tuned-short$/,'short tuning test').replace('one-active-first','one active')
+    .replace('mid-f','middle range F=').replaceAll('-',' ');
+  return item.measurements.temperature_k+' K · '+fmt(item.frequency_hz/1e6,0)+' MHz · '+path+(trial?' · '+trial:'');
+ }
  document.getElementById('four-rate-results').innerHTML=fourCases.flatMap((item,index)=>{
   if(item.revision!=='ground')return [];
   const m=item.measurements,widths=m.channels.map(ch=>(ch.clock_timing.mean_edge_delays_s[5]-ch.clock_timing.mean_edge_delays_s[4])*1e9);
-  return [`<tr><td><button type="button" data-rate-case="${index}">${item.id}</button></td><td>${fmt(m.temperature_k,2)}</td><td>${fmt(item.frequency_hz/1e6,0)}</td><td>${item.trim_words[5]}</td><td>${fmt(m.criteria.phase_target_s*1e9,3)} ± ${fmt(m.criteria.maximum_phase_width_error_s*1e9,3)}</td><td>${fmt(Math.min(...widths),5)}–${fmt(Math.max(...widths),5)}</td><td>${m.checks.loaded_timing?'Pass':'Outside bounds'}</td><td>${m.checks.capture&&m.checks.enable_gating?'Pass':'Outside bounds'}</td><td>${fmt(m.source_energy.total_fixture_power_w*1e6,2)}</td></tr>`];
+  return [`<tr><td><button type="button" data-rate-case="${index}" title="${item.id}">${caseLabel(item).split(" · ").slice(2).join(" · ")}</button></td><td>${fmt(m.temperature_k,2)}</td><td>${fmt(item.frequency_hz/1e6,0)}</td><td>${item.trim_words[5]}</td><td>${fmt(m.criteria.phase_target_s*1e9,3)} ± ${fmt(m.criteria.maximum_phase_width_error_s*1e9,3)}</td><td>${fmt(Math.min(...widths),5)}–${fmt(Math.max(...widths),5)}</td><td>${m.checks.loaded_timing?'Pass':'Outside bounds'}</td><td>${m.checks.capture&&m.checks.enable_gating?'Pass':'Outside bounds'}</td><td>${fmt(m.source_energy.total_fixture_power_w*1e6,2)}</td></tr>`];
  }).join('');
  function receiverSignals(s,i){
   const wanted=[[`INPUT_CURRENT_NA_${i}`,'Detector current (nA)'],[`SUM_${i}`,'SUM (V)'],[`CSA_OUT_${i}`,'CSA output (V)'],
@@ -107,14 +116,14 @@ document.addEventListener('DOMContentLoaded',async()=>{
  }
  const caseSelect=document.getElementById('four-channel-case'),channelSelect=document.getElementById('four-channel-channel');
  for(const button of document.querySelectorAll('[data-rate-case]'))button.addEventListener('click',()=>{caseSelect.value=button.dataset.rateCase;caseSelect.dispatchEvent(new Event('change'))});
- fourCases.forEach((item,i)=>{const o=document.createElement('option');o.value=String(i);o.textContent=`${item.id} · ${model(item.measurements)} · ${item.role}`;caseSelect.appendChild(o)});
+ fourCases.forEach((item,i)=>{const o=document.createElement('option');o.value=String(i);o.title=item.id;o.textContent=caseLabel(item);caseSelect.appendChild(o)});
  for(let i=0;i<4;i++){const o=document.createElement('option');o.value=String(i);o.textContent=`Channel ${i}`;channelSelect.appendChild(o)}
  async function drawFour(){
   const item=fourCases[Number(caseSelect.value)],row=item.measurements,i=Number(channelSelect.value);
   const s=scopes.find(s=>s.group==='four_channel'&&s.dataset===item.dataset);
   const failed=Object.entries(row.checks).filter(([,v])=>!v).map(([n])=>n.replaceAll('_',' '));
   const skew=Math.max(...row.receiver_skew.filter(r=>r.cycle>=row.criteria.timing_startup_cycles).map(r=>r.maximum_edge_skew_s));
-  document.getElementById('four-channel-electrical-note').textContent=`${item.id}: ${row.checks.loaded_timing?'loaded timing passes':'loaded timing outside screen'}, ${fmt(skew*1e12,3)} ps maximum receiver edge skew. ${failed.length?'Recorded screens outside bounds: '+failed.join(', ')+'.':'All bounded control screens pass.'} ${fmt(row.source_energy.total_fixture_power_w*1e6,2)} µW whole fixture; ${fmt(row.source_energy.total_per_actual_channel_power_w*1e6,2)} µW averaged over its four actual channels, including all shared support. ${row.source_energy.complete_clock_cycles} complete supply-work cycles. Requested / observed threads: ${row.requested_execution.requested_threads} / ${row.actual_threads}. ${row.native_timing.join(' ')}`;
+  document.getElementById('four-channel-electrical-note').textContent=`${caseLabel(item)} · ${row.checks.loaded_timing?'loaded timing passes':'loaded timing outside screen'}, ${fmt(skew*1e12,3)} ps maximum receiver edge skew. ${failed.length?'Recorded screens outside bounds: '+failed.join(', ')+'.':'All bounded control screens pass.'} ${fmt(row.source_energy.total_fixture_power_w*1e6,2)} µW whole fixture; ${fmt(row.source_energy.total_per_actual_channel_power_w*1e6,2)} µW averaged over its four actual channels, including all shared support. ${row.source_energy.complete_clock_cycles} complete supply-work cycles. Requested / observed threads: ${row.requested_execution.requested_threads} / ${row.actual_threads}. ${row.native_timing.join(' ')}`;
   if(row.ideal_ground_normalization)document.getElementById('four-channel-electrical-note').textContent+=` The ideal VSS reference normalizes ${row.ideal_ground_normalization.applied_v} V to exactly zero; all other ${row.initial_scalars-1} parsed starting scalars agree exactly.`;
   document.getElementById('four-channel-results').innerHTML=row.channels.map(ch=>`<tr><td>${ch.channel}</td><td>${fmt(ch.input_charge_c*1e15,4)}</td><td>${ch.enable_pulses} / ${ch.returns_before_input}</td><td>${fmt(ch.csa.maximum_from_initial_v*1e3,4)}</td><td>${fmt(ch.actual_receiver_references.VCM_QUIET.maximum_from_initial_v*1e3,4)} / ${fmt(ch.actual_receiver_references.VTH_QUIET.maximum_from_initial_v*1e3,4)}</td><td>${fmt((ch.clock_timing.mean_edge_delays_s[5]-ch.clock_timing.mean_edge_delays_s[4])*1e9,5)}</td></tr>`).join('');
   const summary=Array.from({length:4},(_,n)=>({name:`CH${n} CSA output (V)`,...s.signals['CSA_OUT_'+n]}));
@@ -137,7 +146,7 @@ document.addEventListener('DOMContentLoaded',async()=>{
  if(r.four_channel_ground_physical){
   const old=Math.max(...r.four_channel_base_resistance.clock_to_csa_transfer_resistance_ohm.flat());
   const next=Math.max(...r.four_channel_ground_resistance.clock_to_csa_transfer_resistance_ohm.flat());
-  document.getElementById('four-channel-ground-note').textContent=`The all-quiet baseline shows about 5 mV of local CSA-ground switching movement. Its extracted static clock-to-CSA return resistance is ${fmt(old,4)} Ω. The working return revision reduces that to ${fmt(next,4)} Ω (${fmt((1-next/old)*100,2)}%), with no change to transistor layouts or external bias settings. The diagnostic retains every native resistor, merges only actual positional port aliases, and checks current conservation, reciprocity and power balance. It is a static resistor-graph calculation, not a transient or substrate-isolation measurement. The revised full-PEX transient must establish the actual frontend improvement.`;
+  document.getElementById('four-channel-ground-note').textContent=`The all-quiet baseline shows about 5 mV of local CSA-ground switching movement. Its extracted static clock-to-CSA return resistance is ${fmt(old,4)} Ω. The star return reduces that to ${fmt(next,4)} Ω (${fmt((1-next/old)*100,2)}%), with no change to transistor layouts or external bias settings. The diagnostic retains every native resistor, merges only actual positional port aliases, and checks current conservation, reciprocity and power balance. It is a static resistor-graph calculation, not a transient or substrate-isolation measurement. The revised full-PEX transient must establish the actual frontend improvement.`;
  }
  const calibrated=r.four_channel_ground_warm_calibration;
  const coldCalibrated=r.four_channel_ground_cold_calibration;
@@ -235,16 +244,26 @@ document.addEventListener('DOMContentLoaded',async()=>{
   }
   const redraw=()=>drawSharing().catch(e=>window.MIM_ERRORS.push(String(e)));
   details.addEventListener('toggle',()=>{if(details.open)redraw()});select.addEventListener('change',redraw);fixture.addEventListener('change',redraw);channel.addEventListener('change',redraw);
- }else document.getElementById('sharing-note').textContent='Completed V2 matched sharing pairs will appear here as each operating point is qualified. Room and cold one-active/three-quiet pairs and cold staggered replenishment take priority over the remaining rate/noisy-event work.';
- const noisePilots=d.noise_pilots||[];
+ }else document.getElementById('sharing-note').textContent='Matched comparisons with the star return will appear here as each operating point is qualified. Room and cold one-active/three-quiet pairs and cold staggered replenishment take priority over the remaining rate/noisy-event work.';
+ const pilotBundle=d.noise_pilots_asset?await window.QPIX_PLOTS.load(d.noise_pilots_asset):{noise_pilots:d.noise_pilots||[]};
+ d.noise_pilots=pilotBundle.noise_pilots; // Public in-memory view; no duplicate web payload.
+ const noisePilots=[...pilotBundle.noise_pilots,...extraNoise.noise_pilots];
+ const filtered=extraNoise.filtered_comparisons||[];
+ if(filtered.length){
+  document.getElementById('four-filtered-comparison').hidden=false;
+  document.getElementById('four-filtered-results').innerHTML=filtered.flatMap(p=>p.record.rows.map(row=>
+   '<tr><td>'+p.title+'</td><td>'+row.channel+'</td><td>'+fmt(row.numerical.relative_to_filtered_truth_rms*100,4)+
+   '</td><td>'+fmt(row.noise_vs_nearzero.relative_to_filtered_truth_rms*100,4)+
+   '</td><td>'+fmt(row.noise_vs_off.relative_to_filtered_truth_rms*100,4)+'</td></tr>')).join('');
+ }
  if(noisePilots.length){
   const observations=noisePilots.flatMap(p=>p.record.rows.map(row=>({pilot:p,row})));
   document.getElementById('four-noise-results').innerHTML=observations.flatMap(({pilot:p,row})=>row.channels.map(ch=>{
    const q=ch.paired_charge_ledger;
-   return `<tr><td>${fmt(p.record.temperature_k,2)} K · ${fmt(p.record.frequency_hz/1e6,0)} MHz</td><td>${row.noise_scale===1?'Native noise':'Near-zero control'}</td><td>${ch.channel}</td><td>${row.noise_scale===1?'One-seed record':ch.numerical_control_agreement_passed?'Pass':'Outside bounds'}</td><td>${fmt(q.packet_bins.rms_charge_difference_c*1e15,6)}</td><td>${q.noise_on_enable_pulses-q.noise_off_enable_pulses}</td><td>${fmt(q.rms_diagnostic_increment_c*1e15,6)}</td><td>${fmt(q.detector_storage.rms_increment_difference_c*1e15,6)}</td><td>${fmt(row.source_energy.total_fixture_power_w*1e6,3)}</td></tr>`;
+   return `<tr><td>${fmt(p.record.temperature_k,2)} K · ${fmt(p.record.frequency_hz/1e6,0)} MHz</td><td>${row.noise_scale===1?'Native noise':'Near-zero control'}</td><td>${ch.channel}</td><td>${row.noise_scale===1?'One-seed record':ch.numerical_control_agreement_passed?'Pass':'Outside bounds'}</td><td>${fmt(q.packet_bins.rms_charge_difference_c*1e15,6)}</td><td>${ch.paired_against_nearzero?fmt(ch.paired_against_nearzero.paired_charge_ledger.packet_bins.rms_charge_difference_c*1e15,6):'—'}</td><td>${q.noise_on_enable_pulses-q.noise_off_enable_pulses}</td><td>${fmt(q.rms_diagnostic_increment_c*1e15,6)}</td><td>${fmt(q.detector_storage.rms_increment_difference_c*1e15,6)}</td><td>${fmt(row.source_energy.total_fixture_power_w*1e6,3)}</td></tr>`;
   })).join('');
   const cases=document.getElementById('four-noise-case'),channels=document.getElementById('four-noise-channel'),details=document.getElementById('four-noise-waveforms');
-  observations.forEach(({pilot:p,row},i)=>{const o=document.createElement('option');o.value=String(i);o.textContent=`${fmt(p.record.temperature_k,2)} K · ${fmt(p.record.frequency_hz/1e6,0)} MHz · ${row.name}`;cases.appendChild(o)});
+  observations.forEach(({pilot:p,row},i)=>{const o=document.createElement('option');o.value=String(i);o.textContent=`${p.title||'Short feedback pilot'} · ${fmt(p.record.temperature_k,2)} K · ${fmt(p.record.frequency_hz/1e6,0)} MHz · ${row.name}`;cases.appendChild(o)});
   cases.value=String(Math.max(0,observations.findIndex(v=>v.row.noise_scale===1)));
   for(let i=0;i<4;i++){const o=document.createElement('option');o.value=String(i);o.textContent=`Receiver ${i}`;channels.appendChild(o)}
   const rows=[['INPUT_CURRENT_NA','Detector current (nA)'],['CSA_OUT','CSA output (V)'],['CSA_OUT_BASELINE','Matched noise-off CSA (V)'],['CSA_DELTA_UV','CSA change (µV)'],
@@ -252,17 +271,18 @@ document.addEventListener('DOMContentLoaded',async()=>{
    ...['CLK_IN','RUN','RESET','EVAL','CAPTURE','CMP_OUT','HELD','FORCE','INHIBIT','EVENT','PHASE','EN'].map(n=>[n,n+' logic (0/1)']),
    ['COUNT_ONLY_DELTA_FC','Count-only change (fC)'],['DETECTOR_STORAGE_DELTA_FC','Detector storage change (fC)']];
   const describe=({pilot:p,row})=>{const n=row.actual_noise;
-   return `${fmt(p.record.temperature_k,2)} K / ${fmt(p.record.frequency_hz/1e6,0)} MHz: requested ${fmt(n.requested_minimum_frequency_hz/1e3,3)} kHz–${fmt(n.requested_maximum_frequency_hz/1e6,1)} MHz; actual ${fmt(n.native_reported.noisefmin/1e3,3)} kHz–${fmt(n.native_reported.noisefmax/1e6,1)} MHz, seed ${n.seed}. ${n.band_matches_request?'The reported band matches the request.':'The actual lower colored-noise corner is outside the requested band; low-frequency qualification remains open.'} ${fmt(row.source_energy.total_fixture_power_w*1e6,3)} µW whole fixture over ${row.source_energy.complete_clock_cycles} complete periods, or ${fmt(row.source_energy.total_per_actual_channel_power_w*1e6,3)} µW per actual receiver including shared support. ${row.native_timing.join(' ')}`;};
+   return `${fmt(p.record.temperature_k,2)} K / ${fmt(p.record.frequency_hz/1e6,0)} MHz: requested ${fmt(n.requested_minimum_frequency_hz/1e3,3)} kHz–${fmt(n.requested_maximum_frequency_hz/1e6,1)} MHz; actual ${fmt(n.native_reported.noisefmin/1e3,3)} kHz–${fmt(n.native_reported.noisefmax/1e6,1)} MHz, seed ${n.seed}. ${n.band_matches_request?'The reported band matches the request.':'The actual lower colored-noise corner is outside the requested band; low-frequency qualification remains open.'} ${fmt(row.source_energy.total_fixture_power_w*1e6,3)} µW whole fixture over ${row.source_energy.complete_clock_cycles} complete periods, or ${fmt(row.source_energy.total_per_actual_channel_power_w*1e6,3)} µW per actual receiver including shared support. ${row.native_timing.join(' ')} ${p.record.complete_pilot_inventory?'Both native cases are present.':'The matched pair is incomplete; stochastic interpretation remains pending.'}`;};
   document.getElementById('four-noise-note').textContent=observations.map(describe).join(' ');
   async function drawNoise(){
    const {pilot:p,row}=observations[Number(cases.value)],i=Number(channels.value);
    const s=scopes.find(s=>s.group==='four_channel_noise'&&s.dataset===p.id&&s.name===row.name&&s.channel===i);
-   await scopePlot('four-noise-scope',{...s,name:`${row.name} / receiver ${i}`,signals:rows.map(([key,name])=>({name,...s.signals[key],logicEdges:s.logic[key]}))});
-   window.MIM_NOISE_VIEW={mode:p.id,name:row.name,channel:i,rows:rows.length,window:s.window_us};
+   const visible=[...rows,['CSA_OUT_NEARZERO','Matched near-zero CSA (V)'],['COUNT_ONLY_FROM_NEARZERO_FC','Noise minus near-zero count charge (fC)']].filter(([key])=>s.signals[key]);
+   await scopePlot('four-noise-scope',{...s,name:`${row.name} / receiver ${i}`,signals:visible.map(([key,name])=>({name,...s.signals[key],logicEdges:s.logic[key]}))});
+   window.MIM_NOISE_VIEW={mode:p.id,name:row.name,channel:i,rows:visible.length,window:s.window_us};
   }
   const redraw=()=>drawNoise().catch(e=>window.MIM_ERRORS.push(String(e)));
   details.addEventListener('toggle',()=>{if(details.open)redraw()});cases.addEventListener('change',redraw);channels.addEventListener('change',redraw);
  }else document.getElementById('four-noise-note').textContent='The four-receiver noise pair is not yet published. Original single-core noise pilots remain separate evidence; they do not qualify this coupled assembly.';
- document.getElementById('provenance').textContent=JSON.stringify({native:{clock:r.clock_native,bias:r.bias_native},formal:{clock:r.clock_formal,bias:r.bias_formal},clock:d.clock,coldDcInitializationLimit:r.clock_dc_failure,coldDcControls:r.clock_dc_controls,biasOpac:r.bias_opac,biasStartup:r.bias_startup,biasPower:r.bias_power,fourChannel:{source:four,placement:r.four_channel_floorplan,inventory:r.four_channel_inventory,routing:r.four_channel_routing,physical:fourPhysical,workingFormal,workingFormalMasks:r.four_channel_ground_formal_masks,warmCalibration:calibrated,coldCalibration:coldCalibrated,warm10Calibration:warm10Calibrated,warmAutomatic:automatic,coldAutomatic:coldAutomatic,warm10Automatic:warm10Automatic,warm10NormalAutomatic:warm10NormalAutomatic,sharingPairs,noisePilots,coldNumerical:r.four_channel_ground_cold_numerical},files:d.provenance},null,2);
+ document.getElementById('provenance').textContent=JSON.stringify({native:{clock:r.clock_native,bias:r.bias_native},formal:{clock:r.clock_formal,bias:r.bias_formal},clock:d.clock,coldDcInitializationLimit:r.clock_dc_failure,coldDcControls:r.clock_dc_controls,biasOpac:r.bias_opac,biasStartup:r.bias_startup,biasPower:r.bias_power,fourChannel:{source:four,placement:r.four_channel_floorplan,inventory:r.four_channel_inventory,routing:r.four_channel_routing,physical:fourPhysical,workingFormal,workingFormalMasks:r.four_channel_ground_formal_masks,warmCalibration:calibrated,coldCalibration:coldCalibrated,warm10Calibration:warm10Calibrated,warmAutomatic:automatic,coldAutomatic:coldAutomatic,warm10Automatic:warm10Automatic,warm10NormalAutomatic:warm10NormalAutomatic,sharingPairs,noisePilots,coldNumerical:r.four_channel_ground_cold_numerical}},null,2);
  window.MIM_STATUS={ready:true,errors:window.MIM_ERRORS,views,clockObservations:d.clock.length,opacCases:r.bias_opac.rows.length,startupCases:r.bias_startup.rows.length,powerCases:powers.length,fourChannelCases:fourCases.length};
 });

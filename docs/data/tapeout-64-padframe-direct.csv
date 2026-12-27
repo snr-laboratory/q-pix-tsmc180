@@ -1,0 +1,201 @@
+number,side,slot,net,x_um,y_um,group,direction,domain,voltage,pitch_um,mode,pad_class,purpose
+1,S,1,AVDD,184.0,76.78,power,power,analog,1.8 V,0.0,acquisition,PVDD3AC / PAD60LAU_SL_TRL,Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.
+2,S,2,AVSS,279.0,76.78,power,power,analog,0 V,95.0,acquisition,PVSS3AC / PAD60LAU_SL_TRL,Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.
+3,S,3,ESD_VSS,386.0,76.78,power,power,ESD return,0 V,107.0,acquisition,PVSS2AC / PAD60LAU_SL_TRL,Common digital and ESD VSS conductor in the extracted frame.
+4,S,4,I_CLK_EXT,494.0,76.78,reference,in,AVDD / AVSS,"analog, 0 to 1.8 V",108.0,acquisition,PDB3AC / PAD60LAU_SL_TRL,Source 5 µA into the clock receiver NMOS reference. Separate from the three sink masters.
+5,S,5,ESD_VSS,601.0,76.78,power,power,ESD return,0 V,107.0,acquisition,PVSS2AC / PAD60LAU_SL_TRL,Common digital and ESD VSS conductor in the extracted frame.
+6,S,6,MCLK_P,709.0,76.78,link,in,Clock input,"1.2 V common mode, ±350 mV differential",108.0,acquisition,PDB3AC / PAD60LAU_SL_TRL,Differential MCLK at 40 MHz. Terminate at the tap or continue to the warm end.
+7,S,7,MCLK_N,816.0,76.78,link,in,Clock input,"1.2 V common mode, ±350 mV differential",107.0,acquisition,PDB3AC / PAD60LAU_SL_TRL,Differential MCLK at 40 MHz. Terminate at the tap or continue to the warm end.
+8,S,8,ESD_VSS,924.0,76.78,power,power,ESD return,0 V,108.0,acquisition,PVSS2AC / PAD60LAU_SL_TRL,Common digital and ESD VSS conductor in the extracted frame.
+9,S,9,AVSS,1031.0,76.78,power,power,analog,0 V,107.0,acquisition,PVSS3AC / PAD60LAU_SL_TRL,Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.
+10,S,10,AVDD,1126.0,76.78,power,power,analog,1.8 V,95.0,acquisition,PVDD3AC / PAD60LAU_SL_TRL,Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.
+11,S,11,DVSS,1211.0,76.78,power,power,digital,0 V,85.0,acquisition,PVSS1CDG / PAD60LU_SL_TRL,Common digital and ESD VSS conductor in the extracted frame.
+12,S,12,DVDD,1318.0,76.78,power,power,digital,1.8 V,107.0,acquisition,PVDD1CDG / PAD60LU_SL_TRL,Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.
+13,S,13,MCLK,1426.0,76.78,link,in,S logic and I/O,1.8-V LVCMOS,108.0,lab,PDDW0204SCDG / PAD60LU_SL_TRL,Optional single-ended bench clock. Park low for differential operation.
+14,S,14,CLK_SEL,1533.0,76.78,link,in,S logic and I/O,1.8-V LVCMOS,107.0,lab,PDDW0204SCDG / PAD60LU_SL_TRL,Select the bench clock while stopped. Default to the differential receiver.
+15,S,15,RESET_N,1641.0,76.78,configuration,in,S logic and I/O,1.8-V LVCMOS,108.0,acquisition,PDDW0204SCDG / PAD60LU_SL_TRL,"Asynchronous assertion, synchronized release in each clock domain; inhibits acquisition, never shorts Cf."
+16,S,16,RUN_EN,1748.0,76.78,configuration,in,S logic and I/O,1.8-V LVCMOS,107.0,acquisition,PDDW0204SCDG / PAD60LU_SL_TRL,"Hardware acquisition permit, default low; AND with valid active ACQ_ARM and settled-reference state."
+17,S,17,SYNC_IN,1855.0,76.78,configuration,in,S logic and I/O,1.8-V LVCMOS,107.0,acquisition,PDDW0204SCDG / PAD60LU_SL_TRL,Tagged epoch/synchronization request; no silent counter retiming during a live record.
+18,S,18,DVSS,1963.0,76.78,power,power,digital,0 V,108.0,acquisition,PVSS1CDG / PAD60LU_SL_TRL,Common digital and ESD VSS conductor in the extracted frame.
+19,S,19,VSSIO,2070.0,76.78,power,power,I/O,0 V,107.0,acquisition,PVSS2CDG / PAD60LU_SL_TRL,Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.
+20,S,20,VDDIO_POC,2178.0,76.78,power,power,I/O power-on control,1.8 V,108.0,acquisition,PVDD2POC / PAD60LU_SL_TRL,Bonded I/O power and the single POC source for the S domain.
+21,S,21,CFG_SCLK,2285.0,76.78,configuration,in,S logic and I/O,1.8-V LVCMOS,107.0,acquisition,PDDW0204SCDG / PAD60LU_SL_TRL,"Intermittent configuration clock, idle low; 0.1..1 MHz design target."
+22,S,22,CFG_SDI,2393.0,76.78,configuration,in,S logic and I/O,1.8-V LVCMOS,108.0,acquisition,PDDW0204SCDG / PAD60LU_SL_TRL,Sample on rising CFG_SCLK; MSB-first frame.
+23,S,23,CFG_SDO,2500.0,76.78,configuration,out,S logic and I/O,1.8-V LVCMOS,107.0,acquisition,PRDW0204SCDG / PAD60LU_SL_TRL,Readback changes on falling CFG_SCLK; high impedance when CFG_CS_N is high.
+24,S,24,CFG_CS_N,2607.0,76.78,configuration,in,S logic and I/O,1.8-V LVCMOS,107.0,acquisition,PDUW0204SCDG / PAD60LU_SL_TRL,Active-low frame select; default high.
+25,S,25,CFG_LOAD,2715.0,76.78,configuration,in,S logic and I/O,1.8-V LVCMOS,108.0,acquisition,PDDW0204SCDG / PAD60LU_SL_TRL,Rising request applies a valid frozen shadow image only after the safe-commit handshake.
+26,S,26,CFG_ACK,2822.0,76.78,configuration,out,S logic and I/O,1.8-V LVCMOS,107.0,acquisition,PRDW0204SCDG / PAD60LU_SL_TRL,Toggle on successful commit after restart holdoff.
+27,S,27,DVSS,2930.0,76.78,power,power,digital,0 V,108.0,acquisition,PVSS1CDG / PAD60LU_SL_TRL,Common digital and ESD VSS conductor in the extracted frame.
+28,S,28,DVDD,3037.0,76.78,power,power,digital,1.8 V,107.0,acquisition,PVDD1CDG / PAD60LU_SL_TRL,Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.
+29,S,29,VSSIO,3145.0,76.78,power,power,I/O,0 V,108.0,acquisition,PVSS2CDG / PAD60LU_SL_TRL,Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.
+30,S,30,VDDIO,3252.0,76.78,power,power,I/O,1.8 V,107.0,acquisition,PVDD2CDG / PAD60LU_SL_TRL,Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.
+31,S,31,DATA_P,3359.0,76.78,link,out,S logic and I/O,1.8 V CMOS driver into a series resistor,107.0,acquisition,PRDW0408SCDG / PAD60LU_SL_TRL,One side of the complementary burst pair. High impedance at idle. Fit 180 Ω by the die.
+32,S,32,DATA_N,3467.0,76.78,link,out,S logic and I/O,1.8 V CMOS driver into a series resistor,108.0,acquisition,PRDW0408SCDG / PAD60LU_SL_TRL,One side of the complementary burst pair. High impedance at idle. Fit 180 Ω by the die.
+33,S,33,VSSIO,3574.0,76.78,power,power,I/O,0 V,107.0,acquisition,PVSS2CDG / PAD60LU_SL_TRL,Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.
+34,S,34,VDDIO,3682.0,76.78,power,power,I/O,1.8 V,108.0,acquisition,PVDD2CDG / PAD60LU_SL_TRL,Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.
+35,S,35,ALERT_N,3789.0,76.78,link,out,S logic and I/O,1.8-V LVCMOS,107.0,acquisition,PRDW0204SCDG / PAD60LU_SL_TRL,Active-low sticky overflow or epoch fault. Provide a board pull-up.
+36,S,36,SPY_A,3896.0,76.78,digital test,out,S logic and I/O,1.8-V LVCMOS,107.0,lab,PRDW0408SCDG / PAD60LU_SL_TRL,Selected registered EVENT before record masking. Enable only during tests. High impedance at reset.
+37,S,37,SPY_B,4004.0,76.78,digital test,out,S logic and I/O,1.8-V LVCMOS,108.0,lab,PRDW0408SCDG / PAD60LU_SL_TRL,Selected registered EVENT before record masking. Enable only during tests. High impedance at reset.
+38,S,38,SPY_CLK,4111.0,76.78,digital test,out,S logic and I/O,1.8-V LVCMOS,107.0,lab,PRDW0408SCDG / PAD60LU_SL_TRL,Optional sample reference. Read both outputs on its falling edge. High impedance at reset.
+39,S,39,VSSIO,4219.0,76.78,power,power,I/O,0 V,108.0,acquisition,PVSS2CDG / PAD60LU_SL_TRL,Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.
+40,S,40,DVSS,4326.0,76.78,power,power,digital,0 V,107.0,acquisition,PVSS1CDG / PAD60LU_SL_TRL,Common digital and ESD VSS conductor in the extracted frame.
+41,S,41,AVDD,4411.0,76.78,power,power,analog,1.8 V,85.0,acquisition,PVDD3AC / PAD60LAU_SL_TRL,Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.
+42,S,42,AVSS,4506.0,76.78,power,power,analog,0 V,95.0,acquisition,PVSS3AC / PAD60LAU_SL_TRL,Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.
+43,S,43,ESD_VSS,4614.0,76.78,power,power,ESD return,0 V,108.0,acquisition,PVSS2AC / PAD60LAU_SL_TRL,Common digital and ESD VSS conductor in the extracted frame.
+44,S,44,AVSS,4721.0,76.78,power,power,analog,0 V,107.0,acquisition,PVSS3AC / PAD60LAU_SL_TRL,Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.
+45,S,45,AVDD,4816.0,76.78,power,power,analog,1.8 V,95.0,acquisition,PVDD3AC / PAD60LAU_SL_TRL,Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.
+46,E,1,AVDD,4923.22,184.0,power,power,analog,1.8 V,0.0,acquisition,PVDD3AC / PAD60LAU_SL_TRL,Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.
+47,E,2,AVSS,4923.22,279.0,power,power,analog,0 V,95.0,acquisition,PVSS3AC / PAD60LAU_SL_TRL,Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.
+48,E,3,ESD_VSS,4923.22,373.0,power,power,ESD return,0 V,94.0,acquisition,PVSS2AC / PAD60LAU_SL_TRL,Common digital and ESD VSS conductor in the extracted frame.
+49,E,4,AIN_00,4923.22,468.0,sensor,in,AVDD / AVSS,"analog, 0 to 1.8 V",95.0,acquisition,PDB3AC / PAD60LAU_SL_TRL,Detector current into the local CSA summing node.
+50,E,5,AIN_01,4923.22,562.0,sensor,in,AVDD / AVSS,"analog, 0 to 1.8 V",94.0,acquisition,PDB3AC / PAD60LAU_SL_TRL,Detector current into the local CSA summing node.
+51,E,6,AIN_02,4923.22,657.0,sensor,in,AVDD / AVSS,"analog, 0 to 1.8 V",95.0,acquisition,PDB3AC / PAD60LAU_SL_TRL,Detector current into the local CSA summing node.
+52,E,7,AIN_03,4923.22,751.0,sensor,in,AVDD / AVSS,"analog, 0 to 1.8 V",94.0,acquisition,PDB3AC / PAD60LAU_SL_TRL,Detector current into the local CSA summing node.
+53,E,8,AIN_04,4923.22,846.0,sensor,in,AVDD / AVSS,"analog, 0 to 1.8 V",95.0,acquisition,PDB3AC / PAD60LAU_SL_TRL,Detector current into the local CSA summing node.
+54,E,9,AIN_05,4923.22,940.0,sensor,in,AVDD / AVSS,"analog, 0 to 1.8 V",94.0,acquisition,PDB3AC / PAD60LAU_SL_TRL,Detector current into the local CSA summing node.
+55,E,10,AVDD,4923.22,1035.0,power,power,analog,1.8 V,95.0,acquisition,PVDD3AC / PAD60LAU_SL_TRL,Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.
+56,E,11,AVSS,4923.22,1129.0,power,power,analog,0 V,94.0,acquisition,PVSS3AC / PAD60LAU_SL_TRL,Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.
+57,E,12,ESD_VSS,4923.22,1224.0,power,power,ESD return,0 V,95.0,acquisition,PVSS2AC / PAD60LAU_SL_TRL,Common digital and ESD VSS conductor in the extracted frame.
+58,E,13,AIN_06,4923.22,1318.0,sensor,in,AVDD / AVSS,"analog, 0 to 1.8 V",94.0,acquisition,PDB3AC / PAD60LAU_SL_TRL,Detector current into the local CSA summing node.
+59,E,14,AIN_07,4923.22,1413.0,sensor,in,AVDD / AVSS,"analog, 0 to 1.8 V",95.0,acquisition,PDB3AC / PAD60LAU_SL_TRL,Detector current into the local CSA summing node.
+60,E,15,AIN_08,4923.22,1507.0,sensor,in,AVDD / AVSS,"analog, 0 to 1.8 V",94.0,acquisition,PDB3AC / PAD60LAU_SL_TRL,Detector current into the local CSA summing node.
+61,E,16,AIN_09,4923.22,1602.0,sensor,in,AVDD / AVSS,"analog, 0 to 1.8 V",95.0,acquisition,PDB3AC / PAD60LAU_SL_TRL,Detector current into the local CSA summing node.
+62,E,17,AIN_10,4923.22,1696.0,sensor,in,AVDD / AVSS,"analog, 0 to 1.8 V",94.0,acquisition,PDB3AC / PAD60LAU_SL_TRL,Detector current into the local CSA summing node.
+63,E,18,AIN_11,4923.22,1791.0,sensor,in,AVDD / AVSS,"analog, 0 to 1.8 V",95.0,acquisition,PDB3AC / PAD60LAU_SL_TRL,Detector current into the local CSA summing node.
+64,E,19,AIN_12,4923.22,1886.0,sensor,in,AVDD / AVSS,"analog, 0 to 1.8 V",95.0,acquisition,PDB3AC / PAD60LAU_SL_TRL,Detector current into the local CSA summing node.
+65,E,20,AVDD,4923.22,1980.0,power,power,analog,1.8 V,94.0,acquisition,PVDD3AC / PAD60LAU_SL_TRL,Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.
+66,E,21,AVSS,4923.22,2075.0,power,power,analog,0 V,95.0,acquisition,PVSS3AC / PAD60LAU_SL_TRL,Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.
+67,E,22,ESD_VSS,4923.22,2169.0,power,power,ESD return,0 V,94.0,acquisition,PVSS2AC / PAD60LAU_SL_TRL,Common digital and ESD VSS conductor in the extracted frame.
+68,E,23,AIN_13,4923.22,2264.0,sensor,in,AVDD / AVSS,"analog, 0 to 1.8 V",95.0,acquisition,PDB3AC / PAD60LAU_SL_TRL,Detector current into the local CSA summing node.
+69,E,24,AIN_14,4923.22,2358.0,sensor,in,AVDD / AVSS,"analog, 0 to 1.8 V",94.0,acquisition,PDB3AC / PAD60LAU_SL_TRL,Detector current into the local CSA summing node.
+70,E,25,AIN_15,4923.22,2453.0,sensor,in,AVDD / AVSS,"analog, 0 to 1.8 V",95.0,acquisition,PDB3AC / PAD60LAU_SL_TRL,Detector current into the local CSA summing node.
+71,E,26,AIN_16,4923.22,2547.0,sensor,in,AVDD / AVSS,"analog, 0 to 1.8 V",94.0,acquisition,PDB3AC / PAD60LAU_SL_TRL,Detector current into the local CSA summing node.
+72,E,27,AIN_17,4923.22,2642.0,sensor,in,AVDD / AVSS,"analog, 0 to 1.8 V",95.0,acquisition,PDB3AC / PAD60LAU_SL_TRL,Detector current into the local CSA summing node.
+73,E,28,AIN_18,4923.22,2736.0,sensor,in,AVDD / AVSS,"analog, 0 to 1.8 V",94.0,acquisition,PDB3AC / PAD60LAU_SL_TRL,Detector current into the local CSA summing node.
+74,E,29,AVDD,4923.22,2831.0,power,power,analog,1.8 V,95.0,acquisition,PVDD3AC / PAD60LAU_SL_TRL,Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.
+75,E,30,AVSS,4923.22,2925.0,power,power,analog,0 V,94.0,acquisition,PVSS3AC / PAD60LAU_SL_TRL,Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.
+76,E,31,ESD_VSS,4923.22,3020.0,power,power,ESD return,0 V,95.0,acquisition,PVSS2AC / PAD60LAU_SL_TRL,Common digital and ESD VSS conductor in the extracted frame.
+77,E,32,AIN_19,4923.22,3114.0,sensor,in,AVDD / AVSS,"analog, 0 to 1.8 V",94.0,acquisition,PDB3AC / PAD60LAU_SL_TRL,Detector current into the local CSA summing node.
+78,E,33,AIN_20,4923.22,3209.0,sensor,in,AVDD / AVSS,"analog, 0 to 1.8 V",95.0,acquisition,PDB3AC / PAD60LAU_SL_TRL,Detector current into the local CSA summing node.
+79,E,34,AIN_21,4923.22,3304.0,sensor,in,AVDD / AVSS,"analog, 0 to 1.8 V",95.0,acquisition,PDB3AC / PAD60LAU_SL_TRL,Detector current into the local CSA summing node.
+80,E,35,AIN_22,4923.22,3398.0,sensor,in,AVDD / AVSS,"analog, 0 to 1.8 V",94.0,acquisition,PDB3AC / PAD60LAU_SL_TRL,Detector current into the local CSA summing node.
+81,E,36,AIN_23,4923.22,3493.0,sensor,in,AVDD / AVSS,"analog, 0 to 1.8 V",95.0,acquisition,PDB3AC / PAD60LAU_SL_TRL,Detector current into the local CSA summing node.
+82,E,37,AIN_24,4923.22,3587.0,sensor,in,AVDD / AVSS,"analog, 0 to 1.8 V",94.0,acquisition,PDB3AC / PAD60LAU_SL_TRL,Detector current into the local CSA summing node.
+83,E,38,AIN_25,4923.22,3682.0,sensor,in,AVDD / AVSS,"analog, 0 to 1.8 V",95.0,acquisition,PDB3AC / PAD60LAU_SL_TRL,Detector current into the local CSA summing node.
+84,E,39,AVDD,4923.22,3776.0,power,power,analog,1.8 V,94.0,acquisition,PVDD3AC / PAD60LAU_SL_TRL,Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.
+85,E,40,AVSS,4923.22,3871.0,power,power,analog,0 V,95.0,acquisition,PVSS3AC / PAD60LAU_SL_TRL,Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.
+86,E,41,ESD_VSS,4923.22,3965.0,power,power,ESD return,0 V,94.0,acquisition,PVSS2AC / PAD60LAU_SL_TRL,Common digital and ESD VSS conductor in the extracted frame.
+87,E,42,AIN_26,4923.22,4060.0,sensor,in,AVDD / AVSS,"analog, 0 to 1.8 V",95.0,acquisition,PDB3AC / PAD60LAU_SL_TRL,Detector current into the local CSA summing node.
+88,E,43,AIN_27,4923.22,4154.0,sensor,in,AVDD / AVSS,"analog, 0 to 1.8 V",94.0,acquisition,PDB3AC / PAD60LAU_SL_TRL,Detector current into the local CSA summing node.
+89,E,44,AIN_28,4923.22,4249.0,sensor,in,AVDD / AVSS,"analog, 0 to 1.8 V",95.0,acquisition,PDB3AC / PAD60LAU_SL_TRL,Detector current into the local CSA summing node.
+90,E,45,AIN_29,4923.22,4343.0,sensor,in,AVDD / AVSS,"analog, 0 to 1.8 V",94.0,acquisition,PDB3AC / PAD60LAU_SL_TRL,Detector current into the local CSA summing node.
+91,E,46,AIN_30,4923.22,4438.0,sensor,in,AVDD / AVSS,"analog, 0 to 1.8 V",95.0,acquisition,PDB3AC / PAD60LAU_SL_TRL,Detector current into the local CSA summing node.
+92,E,47,AIN_31,4923.22,4532.0,sensor,in,AVDD / AVSS,"analog, 0 to 1.8 V",94.0,acquisition,PDB3AC / PAD60LAU_SL_TRL,Detector current into the local CSA summing node.
+93,E,48,ESD_VSS,4923.22,4627.0,power,power,ESD return,0 V,95.0,acquisition,PVSS2AC / PAD60LAU_SL_TRL,Common digital and ESD VSS conductor in the extracted frame.
+94,E,49,AVSS,4923.22,4721.0,power,power,analog,0 V,94.0,acquisition,PVSS3AC / PAD60LAU_SL_TRL,Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.
+95,E,50,AVDD,4923.22,4816.0,power,power,analog,1.8 V,95.0,acquisition,PVDD3AC / PAD60LAU_SL_TRL,Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.
+96,N,1,AVDD,4816.0,4923.22,power,power,analog,1.8 V,0.0,acquisition,PVDD3AC / PAD60LAU_SL_TRL,Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.
+97,N,2,AVSS,4730.0,4923.22,power,power,analog,0 V,86.0,acquisition,PVSS3AC / PAD60LAU_SL_TRL,Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.
+98,N,3,ESD_VSS,4644.0,4923.22,power,power,ESD return,0 V,86.0,acquisition,PVSS2AC / PAD60LAU_SL_TRL,Common digital and ESD VSS conductor in the extracted frame.
+99,N,4,VCM_EXT,4559.0,4923.22,reference,in,AVDD / AVSS,"analog, 0 to 1.8 V",85.0,acquisition,PDB3AC / PAD60LAU_SL_TRL,External quiet voltage master into the on-chip filter.
+100,N,5,VTH_EXT,4473.0,4923.22,reference,in,AVDD / AVSS,"analog, 0 to 1.8 V",86.0,acquisition,PDB3AC / PAD60LAU_SL_TRL,External quiet voltage master into the on-chip filter.
+101,N,6,I_CSA_EXT,4387.0,4923.22,reference,in,AVDD / AVSS,"analog, 0 to 1.8 V",86.0,acquisition,PDB3AC / PAD60LAU_SL_TRL,External current sink into shared bias mirror.
+102,N,7,I_CMP_EXT,4301.0,4923.22,reference,in,AVDD / AVSS,"analog, 0 to 1.8 V",86.0,acquisition,PDB3AC / PAD60LAU_SL_TRL,External current sink into shared bias mirror.
+103,N,8,I_REPL_EXT,4215.0,4923.22,reference,in,AVDD / AVSS,"analog, 0 to 1.8 V",86.0,acquisition,PDB3AC / PAD60LAU_SL_TRL,External current sink into shared bias mirror.
+104,N,9,AVDD,4130.0,4923.22,power,power,analog,1.8 V,85.0,acquisition,PVDD3AC / PAD60LAU_SL_TRL,Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.
+105,N,10,AVSS,4044.0,4923.22,power,power,analog,0 V,86.0,acquisition,PVSS3AC / PAD60LAU_SL_TRL,Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.
+106,N,11,ESD_VSS,3958.0,4923.22,power,power,ESD return,0 V,86.0,acquisition,PVSS2AC / PAD60LAU_SL_TRL,Common digital and ESD VSS conductor in the extracted frame.
+107,N,12,MON_REF,3872.0,4923.22,analogue test,out,AVDD / AVSS,"analog, 0 to 1.8 V",86.0,lab,PDB3AC / PAD60LAU_SL_TRL,Buffered observation of a selected quiet or dummy return node.
+108,N,13,VREF_L,3786.0,4923.22,reference,in,AVDD / AVSS,"analog, 0 to 1.8 V",86.0,acquisition,PDB3AC / PAD60LAU_SL_TRL,Optional DAC span endpoint.
+109,N,14,VREF_H,3700.0,4923.22,reference,in,AVDD / AVSS,"analog, 0 to 1.8 V",86.0,acquisition,PDB3AC / PAD60LAU_SL_TRL,Optional DAC span endpoint.
+110,N,15,REPL_SUM,3615.0,4923.22,analogue test,inout,AVDD / AVSS,"analog, 0 to 1.8 V",85.0,lab,PDB3AC / PAD60LAU_SL_TRL,Charge steering measurement at a controlled input voltage.
+111,N,16,REPL_DUMMY,3529.0,4923.22,analogue test,inout,AVDD / AVSS,"analog, 0 to 1.8 V",86.0,lab,PDB3AC / PAD60LAU_SL_TRL,Separate complementary return measurement.
+112,N,17,AVSS,3443.0,4923.22,power,power,analog,0 V,86.0,acquisition,PVSS3AC / PAD60LAU_SL_TRL,Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.
+113,N,18,AVDD,3357.0,4923.22,power,power,analog,1.8 V,86.0,acquisition,PVDD3AC / PAD60LAU_SL_TRL,Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.
+114,N,19,DVSS,3272.0,4923.22,power,power,digital,0 V,85.0,acquisition,PVSS1CDG / PAD60LU_SL_TRL,Common digital and ESD VSS conductor in the extracted frame.
+115,N,20,DVDD,3186.0,4923.22,power,power,digital,1.8 V,86.0,acquisition,PVDD1CDG / PAD60LU_SL_TRL,Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.
+116,N,21,HW_TEST_EN,3101.0,4923.22,digital test,in,N logic and I/O,1.8-V LVCMOS,85.0,lab,PDDW0204SCDG / PAD60LU_SL_TRL,"Hardware witness-only override, default low; forces main acquisition off before enabling test routing."
+117,N,22,EXT_EVAL,3015.0,4923.22,digital test,in,N logic and I/O,1.8-V LVCMOS,86.0,lab,PDDW0204SCDG / PAD60LU_SL_TRL,External witness evaluation phase in hardware test mode.
+118,N,23,EXT_CAPTURE,2929.0,4923.22,digital test,in,N logic and I/O,1.8-V LVCMOS,86.0,lab,PDDW0204SCDG / PAD60LU_SL_TRL,External witness capture phase in hardware test mode.
+119,N,24,EXT_PHASE,2843.0,4923.22,digital test,in,N logic and I/O,1.8-V LVCMOS,86.0,lab,PDDW0204SCDG / PAD60LU_SL_TRL,External witness replenishment phase in hardware test mode.
+120,N,25,VDDIO_POC,2757.0,4923.22,power,power,I/O power-on control,1.8 V,86.0,acquisition,PVDD2POC / PAD60LU_SL_TRL,Bonded I/O power and the single POC source for the N domain.
+121,N,26,VSSIO,2672.0,4923.22,power,power,I/O,0 V,85.0,acquisition,PVSS2CDG / PAD60LU_SL_TRL,Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.
+122,N,27,VDDIO,2586.0,4923.22,power,power,I/O,1.8 V,86.0,acquisition,PVDD2CDG / PAD60LU_SL_TRL,Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.
+123,N,28,WIT_EVENT,2500.0,4923.22,digital test,out,N logic and I/O,1.8-V LVCMOS,86.0,lab,PRDW0204SCDG / PAD60LU_SL_TRL,Retained decision from the independent witness.
+124,N,29,WIT_EN,2414.0,4923.22,digital test,out,N logic and I/O,1.8-V LVCMOS,86.0,lab,PRDW0204SCDG / PAD60LU_SL_TRL,Witness steering pulse. Add selectable pulse stretching for slow observation.
+125,N,30,VSSIO,2328.0,4923.22,power,power,I/O,0 V,86.0,acquisition,PVSS2CDG / PAD60LU_SL_TRL,Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.
+126,N,31,MON_NEAR,2243.0,4923.22,digital test,out,N logic and I/O,1.8-V LVCMOS,85.0,lab,PDDW0408SCDG / PAD60LU_SL_TRL,"Isolated, divided near-end phase monitor for relative timing."
+127,N,32,MON_FAR,2157.0,4923.22,digital test,out,N logic and I/O,1.8-V LVCMOS,86.0,lab,PDDW0408SCDG / PAD60LU_SL_TRL,"Matched, divided far-end monitor. De-embed both observation paths."
+128,N,33,VDDIO,2071.0,4923.22,power,power,I/O,1.8 V,86.0,acquisition,PVDD2CDG / PAD60LU_SL_TRL,Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.
+129,N,34,DVDD,1985.0,4923.22,power,power,digital,1.8 V,86.0,acquisition,PVDD1CDG / PAD60LU_SL_TRL,Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.
+130,N,35,DVSS,1899.0,4923.22,power,power,digital,0 V,86.0,acquisition,PVSS1CDG / PAD60LU_SL_TRL,Common digital and ESD VSS conductor in the extracted frame.
+131,N,36,VSSIO,1814.0,4923.22,power,power,I/O,0 V,85.0,acquisition,PVSS2CDG / PAD60LU_SL_TRL,Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.
+132,N,37,AVDD,1729.0,4923.22,power,power,analog,1.8 V,85.0,acquisition,PVDD3AC / PAD60LAU_SL_TRL,Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.
+133,N,38,AVSS,1643.0,4923.22,power,power,analog,0 V,86.0,acquisition,PVSS3AC / PAD60LAU_SL_TRL,Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.
+134,N,39,ESD_VSS,1557.0,4923.22,power,power,ESD return,0 V,86.0,acquisition,PVSS2AC / PAD60LAU_SL_TRL,Common digital and ESD VSS conductor in the extracted frame.
+135,N,40,WIT_SUM,1471.0,4923.22,analogue test,in,AVDD / AVSS,"analog, 0 to 1.8 V",86.0,lab,PDB3AC / PAD60LAU_SL_TRL,Direct sensor entry to the independent witness.
+136,N,41,INJ_CAL,1385.0,4923.22,analogue test,in,AVDD / AVSS,"analog, 0 to 1.8 V",86.0,lab,PDB3AC / PAD60LAU_SL_TRL,External voltage step through the dedicated witness MOM. Park quiet during physics.
+137,N,42,WIT_CSA,1300.0,4923.22,analogue test,out,AVDD / AVSS,"analog, 0 to 1.8 V",85.0,lab,PDB3AC / PAD60LAU_SL_TRL,Buffered witness CSA output. Include isolation and actual observation load.
+138,N,43,CMP_P,1214.0,4923.22,analogue test,in,AVDD / AVSS,"analog, 0 to 1.8 V",86.0,lab,PDB3AC / PAD60LAU_SL_TRL,Independent comparator positive input.
+139,N,44,CMP_N,1128.0,4923.22,analogue test,in,AVDD / AVSS,"analog, 0 to 1.8 V",86.0,lab,PDB3AC / PAD60LAU_SL_TRL,Independent comparator negative input.
+140,N,45,CMP_MON,1042.0,4923.22,analogue test,out,AVDD / AVSS,"analog, 0 to 1.8 V",86.0,lab,PDB3AC / PAD60LAU_SL_TRL,Isolated comparator result. Keep the raw regenerative node internal.
+141,N,46,AVDD,956.0,4923.22,power,power,analog,1.8 V,86.0,acquisition,PVDD3AC / PAD60LAU_SL_TRL,Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.
+142,N,47,AVSS,870.0,4923.22,power,power,analog,0 V,86.0,acquisition,PVSS3AC / PAD60LAU_SL_TRL,Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.
+143,N,48,ESD_VSS,785.0,4923.22,power,power,ESD return,0 V,85.0,acquisition,PVSS2AC / PAD60LAU_SL_TRL,Common digital and ESD VSS conductor in the extracted frame.
+144,N,49,RAW_P,699.0,4923.22,analogue test,in,AVDD / AVSS,"analog, 0 to 1.8 V",86.0,lab,PDB3AC / PAD60LAU_SL_TRL,Dedicated amplifier positive input.
+145,N,50,RAW_N,613.0,4923.22,analogue test,in,AVDD / AVSS,"analog, 0 to 1.8 V",86.0,lab,PDB3AC / PAD60LAU_SL_TRL,Dedicated amplifier feedback input.
+146,N,51,RAW_OUT,527.0,4923.22,analogue test,out,AVDD / AVSS,"analog, 0 to 1.8 V",86.0,lab,PDB3AC / PAD60LAU_SL_TRL,Buffered amplifier output. Verify this monitor against its bonded load.
+147,N,52,CAP_A,441.0,4923.22,analogue test,inout,AVDD / AVSS,"analog, 0 to 1.8 V",86.0,lab,PDB3AC / PAD60LAU_SL_TRL,"Passive array with open and short controls, selected while stopped."
+148,N,53,CAP_B,356.0,4923.22,analogue test,inout,AVDD / AVSS,"analog, 0 to 1.8 V",85.0,lab,PDB3AC / PAD60LAU_SL_TRL,Second terminal of the passive control. De-embed switch and pad loads.
+149,N,54,AVSS,270.0,4923.22,power,power,analog,0 V,86.0,acquisition,PVSS3AC / PAD60LAU_SL_TRL,Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.
+150,N,55,AVDD,184.0,4923.22,power,power,analog,1.8 V,86.0,acquisition,PVDD3AC / PAD60LAU_SL_TRL,Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.
+151,W,1,AVDD,76.78,4816.0,power,power,analog,1.8 V,0.0,acquisition,PVDD3AC / PAD60LAU_SL_TRL,Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.
+152,W,2,AVSS,76.78,4721.0,power,power,analog,0 V,95.0,acquisition,PVSS3AC / PAD60LAU_SL_TRL,Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.
+153,W,3,ESD_VSS,76.78,4627.0,power,power,ESD return,0 V,94.0,acquisition,PVSS2AC / PAD60LAU_SL_TRL,Common digital and ESD VSS conductor in the extracted frame.
+154,W,4,AIN_63,76.78,4532.0,sensor,in,AVDD / AVSS,"analog, 0 to 1.8 V",95.0,acquisition,PDB3AC / PAD60LAU_SL_TRL,Detector current into the local CSA summing node.
+155,W,5,AIN_62,76.78,4438.0,sensor,in,AVDD / AVSS,"analog, 0 to 1.8 V",94.0,acquisition,PDB3AC / PAD60LAU_SL_TRL,Detector current into the local CSA summing node.
+156,W,6,AIN_61,76.78,4343.0,sensor,in,AVDD / AVSS,"analog, 0 to 1.8 V",95.0,acquisition,PDB3AC / PAD60LAU_SL_TRL,Detector current into the local CSA summing node.
+157,W,7,AIN_60,76.78,4249.0,sensor,in,AVDD / AVSS,"analog, 0 to 1.8 V",94.0,acquisition,PDB3AC / PAD60LAU_SL_TRL,Detector current into the local CSA summing node.
+158,W,8,AIN_59,76.78,4154.0,sensor,in,AVDD / AVSS,"analog, 0 to 1.8 V",95.0,acquisition,PDB3AC / PAD60LAU_SL_TRL,Detector current into the local CSA summing node.
+159,W,9,AIN_58,76.78,4060.0,sensor,in,AVDD / AVSS,"analog, 0 to 1.8 V",94.0,acquisition,PDB3AC / PAD60LAU_SL_TRL,Detector current into the local CSA summing node.
+160,W,10,AVDD,76.78,3965.0,power,power,analog,1.8 V,95.0,acquisition,PVDD3AC / PAD60LAU_SL_TRL,Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.
+161,W,11,AVSS,76.78,3871.0,power,power,analog,0 V,94.0,acquisition,PVSS3AC / PAD60LAU_SL_TRL,Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.
+162,W,12,ESD_VSS,76.78,3776.0,power,power,ESD return,0 V,95.0,acquisition,PVSS2AC / PAD60LAU_SL_TRL,Common digital and ESD VSS conductor in the extracted frame.
+163,W,13,AIN_57,76.78,3682.0,sensor,in,AVDD / AVSS,"analog, 0 to 1.8 V",94.0,acquisition,PDB3AC / PAD60LAU_SL_TRL,Detector current into the local CSA summing node.
+164,W,14,AIN_56,76.78,3587.0,sensor,in,AVDD / AVSS,"analog, 0 to 1.8 V",95.0,acquisition,PDB3AC / PAD60LAU_SL_TRL,Detector current into the local CSA summing node.
+165,W,15,AIN_55,76.78,3493.0,sensor,in,AVDD / AVSS,"analog, 0 to 1.8 V",94.0,acquisition,PDB3AC / PAD60LAU_SL_TRL,Detector current into the local CSA summing node.
+166,W,16,AIN_54,76.78,3398.0,sensor,in,AVDD / AVSS,"analog, 0 to 1.8 V",95.0,acquisition,PDB3AC / PAD60LAU_SL_TRL,Detector current into the local CSA summing node.
+167,W,17,AIN_53,76.78,3304.0,sensor,in,AVDD / AVSS,"analog, 0 to 1.8 V",94.0,acquisition,PDB3AC / PAD60LAU_SL_TRL,Detector current into the local CSA summing node.
+168,W,18,AIN_52,76.78,3209.0,sensor,in,AVDD / AVSS,"analog, 0 to 1.8 V",95.0,acquisition,PDB3AC / PAD60LAU_SL_TRL,Detector current into the local CSA summing node.
+169,W,19,AIN_51,76.78,3114.0,sensor,in,AVDD / AVSS,"analog, 0 to 1.8 V",95.0,acquisition,PDB3AC / PAD60LAU_SL_TRL,Detector current into the local CSA summing node.
+170,W,20,AVDD,76.78,3020.0,power,power,analog,1.8 V,94.0,acquisition,PVDD3AC / PAD60LAU_SL_TRL,Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.
+171,W,21,AVSS,76.78,2925.0,power,power,analog,0 V,95.0,acquisition,PVSS3AC / PAD60LAU_SL_TRL,Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.
+172,W,22,ESD_VSS,76.78,2831.0,power,power,ESD return,0 V,94.0,acquisition,PVSS2AC / PAD60LAU_SL_TRL,Common digital and ESD VSS conductor in the extracted frame.
+173,W,23,AIN_50,76.78,2736.0,sensor,in,AVDD / AVSS,"analog, 0 to 1.8 V",95.0,acquisition,PDB3AC / PAD60LAU_SL_TRL,Detector current into the local CSA summing node.
+174,W,24,AIN_49,76.78,2642.0,sensor,in,AVDD / AVSS,"analog, 0 to 1.8 V",94.0,acquisition,PDB3AC / PAD60LAU_SL_TRL,Detector current into the local CSA summing node.
+175,W,25,AIN_48,76.78,2547.0,sensor,in,AVDD / AVSS,"analog, 0 to 1.8 V",95.0,acquisition,PDB3AC / PAD60LAU_SL_TRL,Detector current into the local CSA summing node.
+176,W,26,AIN_47,76.78,2453.0,sensor,in,AVDD / AVSS,"analog, 0 to 1.8 V",94.0,acquisition,PDB3AC / PAD60LAU_SL_TRL,Detector current into the local CSA summing node.
+177,W,27,AIN_46,76.78,2358.0,sensor,in,AVDD / AVSS,"analog, 0 to 1.8 V",95.0,acquisition,PDB3AC / PAD60LAU_SL_TRL,Detector current into the local CSA summing node.
+178,W,28,AIN_45,76.78,2264.0,sensor,in,AVDD / AVSS,"analog, 0 to 1.8 V",94.0,acquisition,PDB3AC / PAD60LAU_SL_TRL,Detector current into the local CSA summing node.
+179,W,29,AVDD,76.78,2169.0,power,power,analog,1.8 V,95.0,acquisition,PVDD3AC / PAD60LAU_SL_TRL,Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.
+180,W,30,AVSS,76.78,2075.0,power,power,analog,0 V,94.0,acquisition,PVSS3AC / PAD60LAU_SL_TRL,Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.
+181,W,31,ESD_VSS,76.78,1980.0,power,power,ESD return,0 V,95.0,acquisition,PVSS2AC / PAD60LAU_SL_TRL,Common digital and ESD VSS conductor in the extracted frame.
+182,W,32,AIN_44,76.78,1886.0,sensor,in,AVDD / AVSS,"analog, 0 to 1.8 V",94.0,acquisition,PDB3AC / PAD60LAU_SL_TRL,Detector current into the local CSA summing node.
+183,W,33,AIN_43,76.78,1791.0,sensor,in,AVDD / AVSS,"analog, 0 to 1.8 V",95.0,acquisition,PDB3AC / PAD60LAU_SL_TRL,Detector current into the local CSA summing node.
+184,W,34,AIN_42,76.78,1696.0,sensor,in,AVDD / AVSS,"analog, 0 to 1.8 V",95.0,acquisition,PDB3AC / PAD60LAU_SL_TRL,Detector current into the local CSA summing node.
+185,W,35,AIN_41,76.78,1602.0,sensor,in,AVDD / AVSS,"analog, 0 to 1.8 V",94.0,acquisition,PDB3AC / PAD60LAU_SL_TRL,Detector current into the local CSA summing node.
+186,W,36,AIN_40,76.78,1507.0,sensor,in,AVDD / AVSS,"analog, 0 to 1.8 V",95.0,acquisition,PDB3AC / PAD60LAU_SL_TRL,Detector current into the local CSA summing node.
+187,W,37,AIN_39,76.78,1413.0,sensor,in,AVDD / AVSS,"analog, 0 to 1.8 V",94.0,acquisition,PDB3AC / PAD60LAU_SL_TRL,Detector current into the local CSA summing node.
+188,W,38,AIN_38,76.78,1318.0,sensor,in,AVDD / AVSS,"analog, 0 to 1.8 V",95.0,acquisition,PDB3AC / PAD60LAU_SL_TRL,Detector current into the local CSA summing node.
+189,W,39,AVDD,76.78,1224.0,power,power,analog,1.8 V,94.0,acquisition,PVDD3AC / PAD60LAU_SL_TRL,Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.
+190,W,40,AVSS,76.78,1129.0,power,power,analog,0 V,95.0,acquisition,PVSS3AC / PAD60LAU_SL_TRL,Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.
+191,W,41,ESD_VSS,76.78,1035.0,power,power,ESD return,0 V,94.0,acquisition,PVSS2AC / PAD60LAU_SL_TRL,Common digital and ESD VSS conductor in the extracted frame.
+192,W,42,AIN_37,76.78,940.0,sensor,in,AVDD / AVSS,"analog, 0 to 1.8 V",95.0,acquisition,PDB3AC / PAD60LAU_SL_TRL,Detector current into the local CSA summing node.
+193,W,43,AIN_36,76.78,846.0,sensor,in,AVDD / AVSS,"analog, 0 to 1.8 V",94.0,acquisition,PDB3AC / PAD60LAU_SL_TRL,Detector current into the local CSA summing node.
+194,W,44,AIN_35,76.78,751.0,sensor,in,AVDD / AVSS,"analog, 0 to 1.8 V",95.0,acquisition,PDB3AC / PAD60LAU_SL_TRL,Detector current into the local CSA summing node.
+195,W,45,AIN_34,76.78,657.0,sensor,in,AVDD / AVSS,"analog, 0 to 1.8 V",94.0,acquisition,PDB3AC / PAD60LAU_SL_TRL,Detector current into the local CSA summing node.
+196,W,46,AIN_33,76.78,562.0,sensor,in,AVDD / AVSS,"analog, 0 to 1.8 V",95.0,acquisition,PDB3AC / PAD60LAU_SL_TRL,Detector current into the local CSA summing node.
+197,W,47,AIN_32,76.78,468.0,sensor,in,AVDD / AVSS,"analog, 0 to 1.8 V",94.0,acquisition,PDB3AC / PAD60LAU_SL_TRL,Detector current into the local CSA summing node.
+198,W,48,ESD_VSS,76.78,373.0,power,power,ESD return,0 V,95.0,acquisition,PVSS2AC / PAD60LAU_SL_TRL,Common digital and ESD VSS conductor in the extracted frame.
+199,W,49,AVSS,76.78,279.0,power,power,analog,0 V,94.0,acquisition,PVSS3AC / PAD60LAU_SL_TRL,Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.
+200,W,50,AVDD,76.78,184.0,power,power,analog,1.8 V,95.0,acquisition,PVDD3AC / PAD60LAU_SL_TRL,Bond to a low-impedance supply or return. Keep short return paths beside the corresponding load.

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Q-Pix · Sampling rate and simultaneous signals</title>
+<link rel="stylesheet" href="assets/report.css">
+<link rel="stylesheet" href="assets/prototype.css">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'},startup:{typeset:false}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@latest/tex-svg.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@latest/plotly.min.js"></script><script defer src="assets/plot-data.js"></script>
+<script defer src="data/prototype.js"></script>
+<script defer src="assets/prototype.js"></script>
+<script defer src="assets/channel-event.js"></script>
+<link rel="stylesheet" href="assets/report-nav.css">
+<script defer src="assets/reading.js"></script>
+</head>
+<body data-report="sampling">
+<a class="skip-link" href="#report">Skip to text</a>
+<aside class="sidebar"><a class="brand" href="index.html">Q-Pix</a><div class="sidebar-meta">64-channel ASIC<br>TSMC 180 nm</div><details open class="local-index"><summary>On this page</summary><nav aria-label="Section index"><a href="#design"><span>Shared electronics</span></a><a href="#pulses"><span>Edge control</span></a><a href="#rates"><span>Sampling rates</span></a><a href="#detector"><span>Four simultaneous inputs</span></a></nav></details><div class="sidebar-foot"><a href="data/shared-pins.csv" download>Bond map ↓</a><a href="data/bringup-frames.csv" download>Setup frames ↓</a><a href="#report">Back to top ↑</a></div></aside>
+<main id="report">
+<nav class="report-nav" aria-label="Q-Pix chapters"><a href="index.html">Chip overview</a><a href="receiver.html">Circuits &amp; timing</a><a href="direct-link.html">Data &amp; control</a><a href="tapeout-64.html">Detector tile</a><a href="isolation.html">Physical design</a><a href="bringup.html">Bring-up</a><a href="toolchain.html">Toolchain</a><a href="index.html#research" aria-current="location">Circuit studies</a></nav>
+<header id="overview">
+<div class="kicker">Circuit studies / Four-channel test vehicle</div>
+<h1>Sampling rate and simultaneous signals</h1>
+<div class="margin-pair"><p class="lead">How much charge can the front end balance before the timing of the returns becomes ambiguous? Here the four receivers see the same injected waveform, so the shared clock, bias and return paths experience coherent switching.</p>
+<aside class="marginalia">This comparison uses the standalone four-channel layout. The <a href="index.html#detector">64-channel chip</a> uses its own pulse settings and a different calibrated return charge.</aside></div>
+</header>
+<section id="design"><h2>What is shared between the four receivers?</h2>
+<p>The 848 × 600 µm prototype with a star ground return passed the <a href="#detector">10 MHz detector replay</a> at both temperatures. Its fixture draws 161.17 µW per receiver at 298.15 K and 192.05 µW at 77 K, including shared support. The larger chip has different clock, return and digital loads. Use the full-die data above for those.</p>
+<p>The prototype, <code>QPIX_ANALOG_CORE_MIM4_V2</code>, operates at 1.8 V. Each receiver combines a charge-sensitive amplifier (CSA), a preamplified dynamic comparator, a decision latch and a current replenisher. One clock launches <a href="#pulses">six adjustable edges</a> that form EVAL, CAPTURE and PHASE. Local decisions select the channels that return charge.</p>
+<p>The bias bank distributes quiet voltage references to all four receivers. Each retains its own current-source transistors. The reference side of each current mirror sits in the shared bank.</p>
+<figure class="schematic-main"><a href="figures/prototype-loop.svg" target="_blank" rel="noopener"><img src="figures/prototype-loop.svg" alt="Conceptual Q-Pix charge loop with feedback capacitance, amplifier, comparator, decision storage and current steering; shared clock and bias support below."></a><figcaption><span class="figure-number">FIG. 1</span>Functional explanation of one receiver within the four-channel assembly. The charge path, decision path and shared timing path are distinct. This is a conceptual diagram; <a href="figures/mim4-circuit.svg">the actual assembly schematic</a> and the circuit/layout views below retain the implementation.</figcaption></figure>
+<p>The shared clock and bias circuits save area by using metal–insulator–metal (MIM) capacitors. These require a foundry process option. The amplifier feedback, compensation and smallest clock adjustments use interdigitated metal–oxide–metal (MOM) capacitors.</p>
+<p>With MIM arrays, the clock occupies 424 × 544 µm, 53.87% less area than its MOM comparison. The bias bank occupies 216 × 236 µm, a 43.24% reduction. Arrays, contacted dummies and legal redundant contacts are retained. The smaller footprint helps placement. The extracted timing and power tests show how the new interconnect performs.</p>
+<details><summary>Inspect the actual physical assembly and compact support modules</summary>
+<figure><a href="figures/mim4-star-routing.png" target="_blank" rel="noopener"><img class="full-vector" loading="lazy" src="figures/mim4-star-routing.png" alt="Four-channel prototype with a star ground return."></a><figcaption>The star connection separates the analog and clock return paths up to the supply entry. It has four equal 92-µm phase branches and a lower common return resistance. Open the image for the 7,000-pixel routing detail or inspect the <a href="figures/mim4-placement.svg">vector placement overview</a>.</figcaption></figure>
+<div class="schematic-gallery">
+<a class="schematic-card" href="figures/mim4-circuit.svg"><img loading="lazy" src="figures/mim4-circuit.svg" alt="Four-channel assembly circuit"><span>Four-channel circuit</span></a>
+<a class="schematic-card" href="figures/mim-clock-layout.svg"><img loading="lazy" src="figures/mim-clock-layout.svg" alt="MIM clock layout"><span>Pulse generator layout</span></a>
+<a class="schematic-card" href="figures/mim-bias-layout.svg"><img loading="lazy" src="figures/mim-bias-layout.svg" alt="MIM shared support layout"><span>Shared bias layout</span></a>
+</div>
+<p><a href="mim-v1.html#four-channel">Assembly, ground routing and physical checks ↗</a></p>
+</details>
+</section>
+<section id="pulses"><h2>From one clock to six adjustable edges</h2>
+<p>A dynamic comparator is active for only part of a cycle. Its regenerative nodes must first be released to decide, then the result must be retained while those nodes return to precharge. Returning charge through the sensor at the wrong instant can disturb that very decision. We therefore control the <em>sequence inside the cycle</em>, as well as its repetition rate.</p>
+<figure class="schematic-main"><a href="figures/prototype-timing.svg" target="_blank" rel="noopener"><img src="figures/prototype-timing.svg" alt="One external clock launches six delay sections. EVAL rises at A, CAPTURE rises at B and falls at C, EVAL falls at D, PHASE rises at E and falls at F."></a><figcaption><span class="figure-number">FIG. 2</span>The causal sequence. This diagram is explanatory and not to scale. Actual measured mean edge positions for every selected mode appear below; the full event scope retains the actual logic over the complete acquisition.</figcaption></figure>
+<div class="table-wrap"><table class="edge-guide"><caption>What each adjustable edge does</caption><thead><tr><th>Edge</th><th>Signal transition</th><th>Physical role</th></tr></thead><tbody>
+<tr><td>A</td><td>EVAL rises</td><td>Release the comparator latch from precharge and begin regeneration.</td></tr>
+<tr><td>B</td><td>CAPTURE rises</td><td>Open the static decision latch after allowing time for the comparator.</td></tr>
+<tr><td>C</td><td>CAPTURE falls</td><td>Close the latch: HELD now preserves the decision.</td></tr>
+<tr><td>D</td><td>EVAL falls</td><td>Precharge the dynamic comparator while HELD remains valid.</td></tr>
+<tr><td>E</td><td>PHASE rises</td><td>After a guard interval, allow a requested replenishment to begin.</td></tr>
+<tr><td>F</td><td>PHASE falls</td><td>End replenishment; finish/drain the timing sequence before the next launch.</td></tr>
+</tbody></table></div>
+<p>The important separation is <strong>save the decision before precharge; replenish after the saved decision is safe</strong>. Increasing the B–C window can help capture, C–D gives storage/precharge separation, D–E gives a quiet guard, and E–F sets the return duration. These controls make it possible to investigate clock punch-through, comparator uncertainty and switching injection individually. They do not eliminate their physical coupling.</p>
+<p>At the room 10-MHz reference point, a clock cycle is 100 ns, while the measured active sequence finishes in about 16.5 ns and PHASE lasts about 4 ns. Pulse widths are therefore not fixed fractions of the external period. Higher-rate modes can preserve the useful short sequence while changing the return-current setting. The displayed decimal timing precision is not a claim of silicon trim resolution or jitter.</p>
+<h3>How a clock edge becomes those pulses</h3>
+<p>A rising CLK edge launches a held internal sequence. Six consecutive non-inverting delay sections generate taps A through F. Each section uses a resistor/capacitor timing node, switched capacitor weights, bypassable resistor ranges, Schmitt restoration and CMOS buffering. The pulse-forming logic combines the taps into EVAL (A–D), CAPTURE (B–C) and PHASE (E–F). The last tap ends the sequence and drains the <em>timing</em> capacitors. Those capacitors have no connection across the CSA feedback element.</p>
+<div class="equation">\[
+t_A=\tau_A,\quad t_B=\tau_A+\tau_B,\quad \ldots,\quad
+t_F=\sum_{j=A}^{F}\tau_j,\qquad W_{\rm PHASE}=t_F-t_E=\tau_F .
+\]</div>
+<p>The six controls tune <strong>successive intervals</strong>. Changing an early section moves its own edge and later edges; these are not six wholly independent absolute timestamps. Changing F alone primarily changes PHASE width. Restore/buffer delays and extracted loading are included in the measured timing. Retune and recalibrate when changing the operating mode; an ideal \(RC\) estimate alone is insufficient.</p>
+<p>Each section has a ten-bit static word: two resistor-bypass controls and eight binary capacitor controls, for <strong>60 internal trim bits</strong>. This is a digitally selected delay chain, with no continuously supplied delay-bias current and no automatic DLL/PLL calibration. The prototype still needs configuration storage/loading in later work. Trims are held static during acquisition; stop RUN, let the sequence finish, update controls, then restart with CLK low. Extended reconfiguration/startup coverage is separate from the selected initialized timing tests.</p>
+<h3>HELD, EVENT and EN are different signals</h3>
+<div class="equation">\[
+{\rm EVENT}=({\rm HELD}\lor{\rm FORCE})\land\neg({\rm INHIBIT}\lor{\rm RESET}),
+\qquad {\rm EN}={\rm EVENT}\land{\rm PHASE}.
+\]</div>
+<p>HELD is the retained comparator decision; EVENT is the qualified request; EN is the short command to the physical current switch. HELD and EVENT may stay high over several clocks. Each PHASE then creates a distinct EN pulse and a new charge packet. Count qualified operations once per cycle rather than counting rising edges of EVENT. FORCE requests calibration returns; INHIBIT suppresses them. Neither adds an external periodic clock.</p>
+<p><a class="text-link" href="figures/mim-clock-circuit.svg">Inspect the prototype pulse generator ↗</a> · <a class="text-link" href="capture-control-v1.html">Inspect the retained-decision logic ↗</a></p>
+</section>
+<section id="rates"><h2>What changes between 5 and 50 MHz?</h2>
+<p>The clock rate, \(C_f\), return packet and analogue bandwidth must be chosen together. With fixed 50-fF feedback and a target maximum average return near 5 nA, faster clocks use smaller packets. A fixed packet at a higher clock raises the maximum return current. A smaller packet can instead give more timestamps per deposit. <a href="tapeout-64.html#bursts">Explore a higher-current setting</a> for short bursts.</p>
+<div class="table-wrap"><table><caption>Design targets, before measured calibration</caption><thead><tr><th>Clock</th><th>Period</th><th>Nominal packet</th><th>Electrons</th><th>Packet / 50 fF</th><th>Nominal capacity</th></tr></thead><tbody>
+<tr><td>5 MHz</td><td>200 ns</td><td>1 fC</td><td>6,242</td><td>20 mV</td><td>5 nA</td></tr>
+<tr><td>10 MHz</td><td>100 ns</td><td>0.5 fC</td><td>3,121</td><td>10 mV</td><td>5 nA</td></tr>
+<tr><td>20 MHz</td><td>50 ns</td><td>0.25 fC</td><td>1,560</td><td>5 mV</td><td>5 nA</td></tr>
+<tr><td>50 MHz</td><td>20 ns</td><td>0.1 fC</td><td>624</td><td>2 mV</td><td>5 nA</td></tr>
+</tbody></table></div>
+<p>These are targets, not fixed measured gains or trigger thresholds. The selected modes have separate trims and calibration. The full detector replay uses 10 MHz at each temperature. The 5, 20 and 50 MHz checks cover timing, calibration and independent feedback tests. Useful extra waveform detail at higher rates still needs a full replay.</p>
+<p>A smaller packet does not by itself establish better resolution. Faster sampling can also resolve noise and switching interference more finely. Direct charge-window and waveform errors, with clocked transient noise included, must show whether the added timing detail is useful.</p>
+<div class="controls">
+<label for="mode-select">Selected physical mode<select id="mode-select"></select></label>
+<label for="receiver-select">Receiver<select id="receiver-select"></select></label>
+</div>
+<p id="mode-note" aria-live="polite">Loading verified mode records…</p>
+<div class="scorecard" id="mode-scorecard"></div>
+<figure><div id="pulse-means" class="plot" aria-label="Interactive pulse timing derived from the selected receiver's measured mean edges"></div><figcaption><span class="figure-number">FIG. 3</span><strong>Measured mean timing, rendered as ideal logic.</strong> This explanatory drawing places A–F at their measured mean arrival times at the selected receiver. It is not a native single-cycle waveform or a jitter measurement. The complete native event/logic scope is below. Zoom, pan and SVG export are enabled.</figcaption></figure>
+<details><summary>Six trim words and measured edge/interval values</summary>
+<div class="table-wrap"><table><thead><tr><th>Edge</th><th>Action</th><th>10-bit word</th><th>Decimal</th><th>Arrival after CLK (ns)</th><th>Interval (ns)</th></tr></thead><tbody id="edge-table"></tbody></table></div>
+<p>Word bits 9 and 8 select resistor bypasses; bits 7:0 select capacitor weights. The interval includes the section's restoration/loading. The words are settings for this extracted circuit and model, not a guaranteed silicon calibration table.</p>
+</details>
+<div class="table-wrap"><table><caption>Selected independent automatic-feedback holdouts: four receivers per point</caption><thead><tr><th>Temperature</th><th>MHz</th><th>Calibrated q range (fC)</th><th>Minimum f × q (nA)</th><th>Whole fixture (µW)</th><th>Fixture / 4 (µW)</th><th>Timing &amp; feedback</th></tr></thead><tbody id="mode-table"></tbody></table></div>
+<p>The minimum calibrated return capacity in this table is above the unchanged detector event's 3.907-nA peak. The holdouts use different known doses, durations and occupancies. Their complete-cycle power is useful for comparing these operating points but is not a matched identical-waveform frequency sweep. A diagnostic charge-ledger pass includes an analogue residual; it does not establish count-only waveform resolution.</p>
+<figure><div id="mode-power" class="plot" aria-label="Interactive measured whole-fixture power allocated over four actual receivers"></div><figcaption><span class="figure-number">FIG. 4</span>Actual automatic-feedback fixture power per implemented receiver. Stacks retain analogue-rail, digital-rail and positive external-interface work. Digital-rail power includes the shared pulse generator as well as local switching. Cold values use the exploratory model.</figcaption></figure>
+<h3>Supply power over complete clock cycles</h3>
+<div class="equation">\[
+P_{\rm rail}=\frac{1}{mT_s}\int_{t_0}^{t_0+mT_s}
+\left[-v_{\rm A}(t)i_{\rm A}(t)-v_{\rm D}(t)i_{\rm D}(t)\right]dt,\qquad
+P_{\rm per\ channel}=\frac{P_{\rm whole\ fixture}}{4}.
+\]</div>
+<p>Explicit VDD–VSS decoupling is present. Source work is averaged over an integer number of clock cycles; clock, drivers, references and support are included, with positive external boundary work recorded separately. We do not subtract idle draw or give credit for a reservoir capacitor's energy change. Shared power is divided by the four receivers actually simulated. The pulse generator currently dominates much of the rate-dependent digital draw; MIM's area advantage has not solved that heat cost. These are exploratory candidates with power headroom, not a claim to meet a final cryogenic heat budget.</p>
+</section>
+<section id="detector"><h2>Simultaneous response to a 120 µs signal</h2>
+<p>The replay uses all 2,002 original simulated detector-current samples from the repository's historical LArPix/Q-Pix study: <strong>120 µs, 38.24787721 fC and 3.90696 nA peak</strong>. Four identical unscaled copies drive the four receivers. A fixed preamble moves the event start to 6.02 µs while preserving every original amplitude and relative timestamp.</p>
+<p>The 4-fC previous-charge pulse is visible in the raw traces but excluded from the event decoder. The decoder uses the independently frozen quantum and clock tags; it has no access to analogue residuals. Its current and the truth current use the same two-stage, 1-µs causal filtering, preserving the 0.9-µs group delay. A physics-event gain or lag fit is not applied.</p>
+<div class="table-wrap"><table class="event-summary"><caption>Full 10 MHz replay with device noise disabled · four receivers per model</caption>
+<thead><tr><th>Model</th><th>Returns by receiver</th><th>1 µs charge error<br>RMS (fC)</th><th>Filtered current<br>relative RMS error</th><th>Total power<br>(µW)</th><th>Per receiver<br>(µW)</th></tr></thead>
+<tbody id="event-summary"></tbody></table></div>
+<p>All twelve checks pass for each receiver in each model. The event counts exclude conditioning. The power figures include startup, the conditioning pulse, settling and all shared support over complete clock cycles. The four copies stress simultaneous operation. Real tracks generally share charge unevenly.</p>
+<p class="next-link"><a href="tapeout-64.html#event-packing">See how the proposed readout packs these exact 10 MHz decisions →</a></p>
+<div class="controls"><label for="detector-case">Completed physical replay / receiver<select id="detector-case"></select></label></div>
+<p id="detector-note" aria-live="polite">Loading completed native replay…</p>
+<div id="detector-results">
+<figure><div id="detector-reconstruction" class="plot"></div><figcaption><span class="figure-number">FIG. 5</span>Input current, count-only reconstruction, accumulated acquisition charge and short-time charge errors. Each receiver retains its own frozen calibration. The analogue charge ledger does not correct these curves.</figcaption></figure>
+<div class="table-wrap"><table><caption>Native-analysis metrics for the selected receiver</caption><thead><tr><th>Quantity</th><th>Measured value</th></tr></thead><tbody id="detector-metrics"></tbody></table></div>
+<details id="event-scope-details"><summary>Open the full acquisition scope: detector, CSA, references and every decision/control signal</summary>
+<p>All rows cover the entire 126.12-µs record, including clock startup, conditioning and event acquisition. Drag to zoom into a region, choose pan in the Plotly toolbar, and double-click to restore the full record. Digital rows preserve every half-supply crossing as exact 0/1 states. Analogue curves are bounded overviews of original samples.</p>
+<div id="detector-scope" class="plot"></div><p id="detector-view-note"></p>
+</details>
+<details><summary>Source-work windows, including startup and previous charge</summary>
+<div class="table-wrap"><table><thead><tr><th>Window</th><th>Whole cycles</th><th>Analogue rail µW</th><th>Digital rail µW</th><th>Whole fixture µW</th><th>Fixture / 4 µW</th><th>All returns</th></tr></thead><tbody id="detector-power"></tbody></table></div>
+<p>The whole-record average includes clock startup, conditioning, settling and event activity. Individual windows describe different activity, not a subtraction from the total.</p>
+</details>
+<details><summary>Frozen calibration, original native evidence and display identity</summary><pre id="detector-details"></pre></details>
+</div>
+<p>In the noise-off runs the integrated count error ranges from +0.051 to +0.123 fC at room temperature. Its largest magnitude at 77 K is 0.492 fC. The shorter windows above show how closely the reconstructed charge follows the incoming waveform within the event. <a href="mim-v1.html#detector-section">Inspect the full results and source-energy windows.</a></p>
+<p class="notice emphasis"><strong>Room-temperature numerical control.</strong> The positive near-zero noise control also passes all twelve replay checks per receiver and retains the same 74 event returns. Its strict numerical-agreement screen fails: ten returns move to an adjacent 100-ns clock across three receivers, and the analogue voltage screens are missed. Packet-bin differences have 0–0.0461-fC RMS; they are numerical sensitivity, not intrinsic noise. After the declared reconstruction filter, numerical differences are 0–2.52% of truth RMS, compared with 17.1–22.0% for device noise versus near-zero. These are paired-record diagnostics, not population resolution. The control covers the reported 10-kHz–50-MHz noise band. Select its completed receiver records above to inspect the full traces. The completed scale-one full-event run is a diagnostic comparison; strict numerical qualification remains open.</p>
+<p><strong>Native device-noise diagnostic.</strong> With one seed and a reported 10-kHz–50-MHz band, all four receivers retain 74 event returns and pass the bounded reconstruction checks. The 1-µs charge-error RMS is 0.198–0.228 fC; filtered-current RMS error is 16.5–21.3%, within the original 35% replay criterion. This supports functional reconstruction for this event and seed. The measured near-zero difference describes the observed numerical sensitivity; a general numerical-error bound and population noise resolution remain unqualified. Whole-fixture power is 644.19 µW, or 161.05 µW per actual receiver. Select the native-noise records to inspect these curves. The direct noise-versus-near-zero comparison is available in the <a href="mim-v1.html#four-noise-section">detailed noise chapter</a>, with the original numerical-control failure retained.</p>
+</section>
+<footer><p id="runtime-status"></p><a href="mim-v1.html">Four-channel measurements</a> · <a href="index.html#detector">Return to one active pixel</a></footer>
+<p class="plot-policy">Zoom, pan or export plots as SVG. Waveform overviews retain selected samples and extrema. Reported metrics use the original numerical analysis.</p></main></body></html>

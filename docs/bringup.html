@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Q-Pix · First power, test and bring-up</title>
+<link rel="stylesheet" href="assets/evidence.css">
+<style>
+[data-report="bringup"] .plot {overflow:clip}
+#bench-word {padding:14px 16px;background:#f3f7fa;color:#123c53;line-height:1.65}
+#frame-summary {font-size:14px}
+#bench-pin {min-width:12rem}
+#state {width:5.5em;padding:6px;border:1px solid #b9cbd3;font:inherit}
+#bench-flow {counter-reset:step;list-style:none;padding:0}
+#bench-flow li {counter-increment:step;position:relative; padding:10px 10px 10px 44px}
+#bench-flow li::before {content:counter(step);position:absolute;left:0;top:11px;display:grid;place-items:center;
+ width:27px;height:27px;border-radius:50%;background:#e4f2ef;color:#125e59;font-weight:650;font-size:14px}
+[data-report="bringup"] h2 {max-width:1020px}
+[data-report="bringup"] dt {font-weight:650;color:#146567}
+[data-report="bringup"] dd {margin:4px 0 16px}
+[data-report="bringup"] li+li {margin-top:.55em}
+[data-report="bringup"] .scroll table {min-width:620px}
+@media print { [data-report="bringup"] .scroll table {min-width:0} tr {break-inside:avoid} }
+</style>
+<script>window.QPIX_ISOLATION={};window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},startup:{typeset:false}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@latest/tex-svg.js"></script><script defer src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@latest/plotly.min.js"></script><script defer src="assets/plot-data.js"></script>
+<script defer src="data/bringup.js"></script><script defer src="data/physical-idle.js"></script>
+<script defer src="assets/bringup.js"></script><link rel="stylesheet" href="assets/report-nav.css">
+<script defer src="assets/reading.js"></script>
+</head>
+<body data-report="bringup">
+<a class="skip-link" href="#report">Skip to text</a>
+<aside class="sidebar"><a class="brand" href="index.html">Q-Pix</a><div class="sidebar-meta">64-channel ASIC<br>TSMC 180 nm</div><details open class="local-index"><summary>On this page</summary><nav aria-label="Section index"><a href="#fixture"><span>Pin map &amp; fixture</span></a><a href="#power"><span>First power</span></a><a href="#serial"><span>Shift and read back</span></a><a href="#empty"><span>Known END record</span></a><a href="#conditioning"><span>Masked startup</span></a><a href="#charge"><span>Inject charge</span></a><a href="#tests"><span>Diagnose a fault</span></a><a href="#idle"><span>Parked power</span></a><a href="#cold"><span>Cold test &amp; shutdown</span></a></nav></details><div class="sidebar-foot"><a href="data/shared-pins.csv" download>Bond map ↓</a><a href="data/bringup-frames.csv" download>Setup frames ↓</a><a href="#report">Back to top ↑</a></div></aside>
+<main class="evidence" id="report">
+<nav class="report-nav" aria-label="Q-Pix chapters"><a href="index.html">Chip overview</a><a href="receiver.html">Circuits &amp; timing</a><a href="direct-link.html">Data &amp; control</a><a href="tapeout-64.html">Detector tile</a><a href="isolation.html">Physical design</a><a href="bringup.html" aria-current="page">Bring-up</a><a href="toolchain.html">Toolchain</a><a href="index.html#research">Circuit studies</a></nav>
+<header>
+<div class="kicker">TSMC180 · 205 Q-Pix bonds · 64 inputs · bench procedure</div>
+<h1>From first power to a track</h1>
+<p class="lead">First establish communication with an empty acquisition. Then follow a known charge from one input to its timestamp in the FPGA. Expand to all channels at room temperature before repeating at the detector temperature.</p>
+<p class="notice"><strong>Pre-silicon plan.</strong> No bench measurements are claimed. Voltages, currents and delays below are starting points from simulation. Use the actual die revision, package and cable to establish working limits. A 77 K model gives a second starting point. Measure the real liquid-argon operating point separately.</p>
+<div class="local-links"><a href="data/shared-pins.csv" download>205-bond pin map ↓</a><a href="data/bringup-frames.csv" download>Serial requests and expected replies ↓</a><a href="figures/field-wiring.svg">Top schematic ↗</a><a href="figures/north-lab.svg">Diagnostic schematic ↗</a><a href="isolation.html#die-checks">Mask status</a></div>
+
+<p id="error" class="notice" hidden></p>
+</header>
+<section id="fixture">
+<div class="kicker">01 / Board and instruments</div>
+<h2>Wire the cold end before applying bias</h2>
+<p>Start with a current-limited, separately metered pair of 1.8 V supplies, a 40 MHz source, a controller for the 1.8 V slow port, a differential receiver with adjustable capture phase and a calibrated injector. Use high-impedance probes on analog monitors. Record cable type, length, fixture capacitance, bond map and an independent temperature reading.</p>
+<div class="grid">
+<div>
+<h3>Identify the die</h3>
+<p>Viewed from metal side, pin 1 is near the southwest corner. Count counterclockwise along the south, east, north and west edges. Check for mirrored board artwork, wedge clearance, polarity and unintended continuity between rails or adjacent signals before connecting drivers.</p>
+<p><strong>Operate Q-Pix and Smart Dust separately.</strong> Use the <a href="data/shared-pins.csv">current bond table</a>. The 25 <a href="data/shared-probes.csv">Smart Dust probe sites</a> belong to four electrically separate islands. Leave those contacts open during Q-Pix operation. Do not connect their returns to the Q-Pix rails. Keep intentional RF and optical excitation off. Use a separate specimen for Smart Dust. Disconnect Q-Pix power, references, clock, host drivers and warm termination bias before any intact-die Smart Dust measurement. An intact part has a common silicon substrate.</p>
+</div>
+<div>
+<h3>Look up a bond</h3>
+<label for="bench-pin">Pad number and signal</label><br><select id="bench-pin"></select>
+<p id="pin-description" aria-live="polite"></p>
+<p><a href="figures/wired-field.png">Whole layout ↗</a> · <a href="figures/core-wiring.svg">Core schematic ↗</a></p>
+</div></div>
+<div class="scroll"><table><caption>Initial states for the installed die. Provide passive defaults referenced to the local rails.</caption>
+<thead><tr><th>Pads</th><th>Connection</th><th>Before the first rising clock</th></tr></thead><tbody>
+<tr><td>89 power bonds</td><td>AVDD × 22, AVSS × 42, DVDD × 11, DVSS × 14</td><td>Fit all supply and return bonds. Separate the supply feeds. Join the two returns on a low-impedance plane close to the die. Measure both rails at the package.</td></tr>
+<tr><td>4, 6–7, 13–14</td><td>I_CLK_EXT, MCLK P/N, bench MCLK, CLK_SEL</td><td>Start without external drive. Select differential with 14 low. Park the unused CMOS clock low. Once powered, a static negative differential gives a low clock. Set the selector only during reset with both clocks stopped.</td></tr>
+<tr><td>15–17, 121–124</td><td>RESET_N, RUN_EN, SYNC_IN, HW_TEST_EN, EXT_EVAL, EXT_CAPTURE, EXT_PHASE</td><td>All low. Keep the four test inputs low throughout normal running. Even an unselected scan clock can toggle internal gate capacitance.</td></tr>
+<tr><td>21–26, 29</td><td>SCLK, SDI, SDO, CS_N, LOAD, ACK, ALERT_N</td><td>SCLK, SDI and LOAD low, CS_N pulled high. Listen on SDO and ACK. Pull open-drain ALERT_N up to local 1.8 V. No drive from a powered host into an unpowered ASIC.</td></tr>
+<tr><td>32–33, 35–36, 38–39, 41–42</td><td>DATA, SPY_A, SPY_B, SPY_CLK in P/N order</td><td>Receive only. All four drivers start disabled. Disconnect the biased far ends until cold supplies are up. Configure both data spies and the spy clock off for a physics run.</td></tr>
+<tr><td>104–108</td><td>VCM, VTH and the three current masters</td><td>Disabled initially. After power, establish the voltages first and then ramp the current sinks. Monitor compliance at the pins.</td></tr>
+<tr><td>113–116, 140, 143–144, 149–150, 152–153</td><td>Two lab references, REPL terminals, WIT_SUM, CMP and RAW inputs, CAP pair</td><td>Use quiet, disconnectable 0.900 V parking after power for the eleven terminals in the idle model. Release the affected parking source before a measurement, especially the witness input. Log the actual source impedance.</td></tr>
+<tr><td>141</td><td>INJ_CAL</td><td>Hold low. Enable pulses only for a dedicated witness measurement.</td></tr>
+<tr><td>112, 128–129, 131–132, 142, 145, 151</td><td>Analog monitors, witness and timing outputs, CMP_MON</td><td>Inputs to the instruments. Keep the fixture high impedance. The witness and timing pad drivers can turn off. CMP_MON is driven low through analog protection outside component mode. Never force these pads.</td></tr>
+<tr><td>AIN_00 through AIN_63</td><td>Detector electrodes or characterized test loads</td><td>No voltage clamp on SUM. Begin with injection disconnected. Include every added test capacitor in the load inventory.</td></tr>
+</tbody></table></div>
+<h3>Clock and data use different terminations</h3>
+<div class="grid"><div>
+<p><strong>Clock in.</strong> Drive a balanced 40 MHz square wave centered on 1.2 V. Alternate the sign of \(V_P-V_N=\pm350\ \mathrm{mV}\). The two levels are 1.375 and 1.025 V. Use one external 100 Ω load across the pair, either at the die or at the warm end of a through line with a short tap. Check the eye at the tap before selecting the lower-heat option.</p>
+</div><div>
+<p><strong>Data and spies out.</strong> Fit 47 Ω series per leg at the die. The simulated warm fixture uses two 50 Ω legs terminated to 0.9125 V on P and 0.8875 V on N. This gives a positive 25 mV idle differential while the pads float. Check receiver offset, termination accuracy and idle polarity. Use a receiver that accepts the measured common mode and swing. See the <a href="isolation.html#cable-fit">cable limits</a>.</p>
+</div></div>
+</section>
+<section id="power">
+<div class="kicker">02 / First power</div>
+<h2>Establish the operating point under reset</h2>
+<ol id="bench-flow">
+<li><strong>Record the unpowered baseline.</strong> Confirm the pin-1 mark and measure rail resistance and fixture offsets with the current sources off. Set independent supply limits from the board, bond and device ratings. Use the <a href="isolation.html#power-64">power model</a> to judge expected consumption. It cannot establish a damage threshold.</li>
+<li><strong>Bring up both 1.8 V domains together.</strong> Hold RESET_N low and the default pins as above. Start with a controlled ramp and inspect the inrush and decay. The clamp responds to rapid edges. Stop if a rail current remains at compliance, a rail fails to rise, or unpowered pins backfeed. Capture the rail traces before cycling power.</li>
+<li><strong>Apply DC levels and references.</strong> Connect the warm termination bias and the quiet lab voltages. Set VCM and VTH. Source current into pin 4 and sink current from 106–108 as shown. Measure actual pin voltages, currents and both rail currents. Stop for a wrong direction, a railed source or reference drift.</li>
+<li><strong>Release reset with the clock selection fixed.</strong> Start the selected clock. Supply at least four rising MCLK edges and four idle CFG_SCLK edges with CS_N high and LOAD low. Verify ALERT_N is high. Keep RUN_EN and SYNC_IN low until configuration is verified.</li>
+</ol>
+<div class="scroll"><table><thead><tr><th>Setting</th><th>298.15 K start</th><th>77 K model start</th><th>Bench check</th></tr></thead><tbody>
+<tr><td>VCM_EXT / VTH_EXT</td><td>900 / 905 mV</td><td>900 / 905 mV</td><td>Check the 5 mV difference at the die relative to AVSS.</td></tr>
+<tr><td>I_CLK_EXT</td><td>+5 µA</td><td>+5 µA</td><td>Source into the clock receiver. Keep the clock level low while setting bias.</td></tr>
+<tr><td>I_CSA_EXT</td><td>487.260 nA</td><td>244.208 nA</td><td>Sink from the shared mirror.</td></tr>
+<tr><td>I_CMP_EXT</td><td>250 nA</td><td>250 nA</td><td>Sink from the shared mirror.</td></tr>
+<tr><td>I_REPL_EXT</td><td>302.186 nA</td><td>386.455 nA</td><td>Sink. These are starting points for the near-1 fC replay. Adjust for the desired packet and repeat the charge calibration.</td></tr>
+<tr><td>Main trim A through F</td><td>768, 820, 817, 837, 821, 934</td><td>788, 862, 853, 865, 870, 966</td><td>Six 10-bit codes in bits 0–59, A in the least significant ten bits. Recheck timing and polarity on silicon.</td></tr>
+</tbody></table></div>
+<p class="scope-note">A parked clock and disarmed image leave the bias path intact. They do not disconnect supply power. Log reset, clock-only, active, output burst and post-drain currents separately.</p>
+</section>
+<section id="serial">
+<div class="kicker">03 / One complete, verified write</div>
+<h2>Check the shadow image before committing</h2>
+<p>Begin with <strong>park</strong>. Use 100 kHz for the slow bus. The upper tested rate is 1 MHz for the specified fixture. Drive 1.8 V CMOS with separated transitions. If SCLK runs continuously, change CS 0.10 periods after the falling edge and SDI or LOAD 0.267 periods after that same edge. Sample on the rise. The <a href="isolation.html#shift-field">60 pF test</a> used a 50 Ω source and 2 ns ramps. Verify SDO release and setup with your cable.</p>
+<div class="grid"><div>
+<h3>Frame library</h3>
+<label for="preset">Select a 136-byte request</label><br><select id="preset"></select>
+<p id="frame-summary" aria-live="polite"></p>
+<p><a href="data/bringup-frames.csv" download>All frames with expected readback ↓</a></p>
+</div><div>
+<h3>Transmit MSB first</h3>
+<pre id="bench-word"></pre>
+<p class="scope-note">Hex pairs are bytes. The CSV gives the expected last 130 reply bytes for subsequent image reads. A write itself has no image reply. These are generated board vectors. Validate them by readback on the actual part.</p>
+</div></div>
+<ol>
+<li>With LOAD low, pull CS_N low. Shift exactly 1,088 bits on rising edges. Send <code>A5 5A op 01 04 00</code>, 128 big-endian image bytes and the two-byte CRC. The CRC covers bytes 2–133 counting from zero, polynomial 0x1021, initial 0xFFFF, MSB first, no final XOR. Writes use op 01. Read requests send a zero payload.</li>
+<li>End <em>every</em> frame with one rising edge at CS_N high and LOAD low. For reads, SDO changes on falling edges. Sample the final 1,040 bits on rising edges. Check the reply CRC on its 128 payload bytes only. The chip releases SDO when CS_N goes high.</li>
+<li>Read status (04) and check shadow-valid and no error. Read shadow (03) and compare all bits with the intended image. Read status again. Each status snapshot reports the preceding transaction. A subsequent good transfer can clear an error. Save the raw replies. If anything disagrees, keep RUN_EN low and start the write again.</li>
+<li>With CS_N high, raise LOAD across a <strong>separate</strong> rising SCLK edge, then return it low. Keep MCLK running. Wait for <strong>an ACK toggle</strong> relative to the saved level. The presets request 32,768 MCLK cycles, 819.2 µs at 40 MHz, plus handshake time. Hardware enforces at least 1,024 cycles. Missing clock or incomplete drain can hold a request pending. Set a host timeout and diagnose it before retrying.</li>
+<li>Supply four idle serial rises. Read active (02), compare with the original payload, then read status. Require bits 0, 1 and 4 set and bits 2, 3 and 7 clear before starting. Verify the previous epoch has ended before reconfiguration. Stop the slow clock low with CS_N high, SDI and LOAD low.</li>
+</ol>
+<label for="state">Status byte in hex, bit 0 at right</label> <input id="state" value="13" maxlength="2" inputmode="text" spellcheck="false"> <output id="decoded" for="state"></output>
+<p class="scope-note">Bits 0 to 7 are shadow valid, active ready, pending, transaction error, ready, finished, drained and alert. The upper 1,016 bits of status are zero. Status crosses a clock boundary. Read it after the signals settle.</p>
+</section>
+<section id="empty">
+<div class="kicker">04 / Known data without sensor charge</div>
+<h2>Recover an exact END record</h2>
+<p><strong>With RESET_N low during power-up, data is disabled by default.</strong> The reset image is disarmed, all record bits and spy enables are zero, and the transmitter is high impedance. The front-end timing generator also stays off. A delay in this state alone does not condition the feedback loop. Assert reset externally on every power-up.</p>
+<p>Select <strong>warm-end</strong> at room temperature. It arms the front ends with all 64 record bits clear, so feedback can run without a single channel entering the FIFO. Verify the active image. Capture the return pair continuously in the FPGA, including idle before and after the burst. Use the following as a short, repeatable test of the controller, FIFO, serializer and cable.</p>
+<ol>
+<li>Raise RUN_EN synchronously for about 1 µs and then lower it. Keep SYNC_IN low. The first launch normally occurs on the fourth rising MCLK edge counted from the first edge seeing RUN_EN high. With a synchronized preset, raise RUN_EN first, then give one fresh SYNC_IN rising edge. Leave setup and hold margin. A second rising sync after start raises an alert.</li>
+<li>The controller finishes the first 32-sample block, 3.2 µs, and drains. Keep MCLK running. Derive a modulo-four counter from launch. In quiet mode ignore slot 0 on the receiver all the way through drain. The other three slots carry up to 30 Mbit/s. Check the phase with the repeated training sequence. Do not change the image during a run.</li>
+<li>At the warm receiver look for a low delimiter and 64 alternating bits starting high. Beyond training, a one-block, loss-free, masked epoch has exactly one 13-byte record. The expected bytes are <code>D3 C0 00 00 00 00 00 00 00 00 00 A2 99</code>. Check the CRC over the first eleven bytes. Sequence starts at zero in a fresh epoch.</li>
+<li>Read status after the line returns to idle. Require FINISHED and DRAINED, ALERT_N high and a valid END. Reload for each new epoch. Repeat while sweeping FPGA sample phase and cable configuration. Pick the center of the common valid interval for both polarities. Retain the measured edge and error distributions.</li>
+</ol>
+<p class="notice"><strong>No ACK or no END?</strong> Save the scope record and status first. For missing ACK, check the two separate CS-high edges, completed drain, CRC, pull levels and MCLK. For missing END after a successful load, check the start condition, P/N polarity, receiver threshold and the skipped slot through drain. With both clocks low, assert reset, select pin 13 with CLK_SEL high and retry on a short 1.8 V bench clock. If the control path still fails, use <a href="#hardware">the hardware witness</a>.</p>
+<h3 id="conditioning">Let the feedback loop settle before recording</h3>
+<p>For a second, longer run leave all record bits clear and use <strong>warm-end</strong> or <strong>cold-end</strong> again. Arm the detector, assert RUN_EN and keep MCLK running. The main loop can now replenish each channel while the readout discards its decisions. Periodic STATUS and the final END can still appear. Keep the FPGA listening.</p>
+<p>Start with a 1 ms conditioning interval on the bench and lengthen it if needed. This is a trial setting. In the <a href="isolation.html#entry">single-input model starting at zero volts</a>, a 1 nA background resulted in an initial run of 1,291 ones warm and 845 cold. Both reached the operating window before 140 µs. With zero detector current before the pulses, the two cases reached the same window by 132.0 and 90.7 µs. A separate injection is useful to verify operation. The model can self-start from a discharged input. Other initial charges and a full array can behave differently. Check the rail currents and watch a selected input using the masked spy preset below. Change images only after drain. A quiet input alone cannot prove response. Verify repeatable later injections after rearming.</p>
+<p>Preserve power and references between normal epochs. A slow read, commit and readback interrupt clocked feedback for much longer than a sample. Save the first part of each epoch separately. If the first recorded interval overruns, retain its GAP tags and sticky status, confirm the channel recovers, then drain and start a fresh epoch for the measurement. A persistent stream of ones calls for a bias and timing check.</p>
+<h3 id="startup-digital">Did the default and masked states work in the routed logic?</h3>
+<p><strong>Yes.</strong> The controller and 256-entry readout passed 42 serial transfers over six acquisition epochs using the downloadable end, watch57 and main images. At reset, ARM, record bits, spy enables and transmit enable were clear. On each programmed arm, the shadow and active images matched and the status byte changed from 0x13 before start to 0x73 after drain. The gate-level and RTL pin histories agree exactly.</p>
+<div class="scroll"><table><thead><tr><th>Input history</th><th>High bits presented</th><th>High spy samples</th><th>Masked DATA records</th><th>Rearmed channel 57</th></tr></thead><tbody>
+<tr><td>Warm</td><td>114,750</td><td>1,350</td><td>0, END tag 60</td><td>7 returns, then END</td></tr>
+<tr><td>77 K model</td><td>114,336</td><td>936</td><td>0, END tag 60</td><td>6 returns, then END</td></tr>
+</tbody></table></div>
+<p class="scope-note">Stress input to the main logic only. The measured AIN 57 startup history was combined with 63 simulated high channels for 1,800 ticks, then padded with 16 quiet ticks to complete 61 blocks. The rearmed test replayed 32 ticks containing the two later charge deposits. It checks reset, masking, readback and restart with zero-delay gates. It does not predict analog behavior through the time that programming takes.</p>
+<h3>Which edge owns the timestamp?</h3>
+<p>The comparator evaluates while CAPTURE lies inside EVAL. The result persists as EVENT. PHASE then meters a packet if requested. The readout captures EVENT on the next master edge at +25 ns. One high bit per sample represents one return, including consecutive high samples. Count levels on sample edges. Counting rising edges alone loses charge.</p>
+<label for="edge-source">Timing at input 57</label> <select id="edge-source"><option value="0">298.15 K · routed</option><option value="1">77 K · exploratory</option><option value="2">Nominal targets</option></select>
+<figure><div class="plot" id="bench-pulses"></div><figcaption id="bench-timing"></figcaption></figure>
+<p class="scope-note">The timing diagram uses mean gate crossings from the <a href="isolation.html#edge-adjustment">64-load extraction</a> with ideal logic levels between crossings. Shift a common offset in the offline timing calibration only after repeated injections show that every decision lands exactly once. Missing, duplicated or intermittently captured bits require a hardware or trim correction.</p>
+</section>
+<section id="charge">
+<div class="kicker">05 / Sensor through FPGA</div>
+<h2>Compare the same decision on two paths</h2>
+<div class="grid"><div>
+<h3>One real input</h3>
+<p>Use <strong>warm-watch57</strong> for raw decisions with every channel masked. Then use <strong>warm-spy57</strong>. It records only AIN 57, bond 168, and enables SPY_A and SPY_CLK. Verify the sample rate on 41–42. Read 35–36 at the center of the stable interval, using the falling spy-clock edge as a starting point. Keep the 40 MHz clock and DATA in the same capture. Account for cable skew and FPGA delays.</p>
+<p>Present a known negative charge to AIN 57 using a characterized current sink or a calibration capacitor at the board. The model uses 2.5 pF external load plus the on-die entry path. Include the injector, fixture and input protection when comparing loads. For a capacitor step, record the compensating edge separately.</p>
+<div class="equation">\[|Q_{\rm in}|=\left|\int I(t)\,dt\right|\simeq C_{\rm cal}|\Delta V|.\]</div>
+<p>A 16 nA sink for 200 ns gives 3.2 fC. A 100 fF capacitor with a 32 mV step has the same nominal magnitude. Establish the polarity and actual integral on the fixture. The INJ_CAL terminal on pin 141 reaches only the north test copies.</p>
+</div><div>
+<h3>Condition before counting</h3>
+<p>There is no reset switch across the charge feedback capacitor. A digital reset alone cannot put the CSA at its final operating point. Supply controlled negative charge after power-up. Record the first decisions as startup data. Wait for a repeatable cadence under fixed current and quiet intervals after removing it. Keep the startup mask in the log.</p>
+<p>Repeat a 3.2 fC input, leave a quiet interval and repeat again. Vary its phase within a 100 ns tick. The isolated reference gave four warm and three cold returns on the first test at 905 mV. Initial residual charge and phase change individual counts. Require repeatable later behavior, a quiet baseline and return of the response after a larger pulse.</p>
+<p>Compare every reconstructed AIN 57 bit with SPY_A after alignment. A stable spy with a wrong packet implicates selection, capture, transport or decoding. A missing spy also warrants a monitor-enable and timing check before probing the analog path.</p>
+</div></div>
+<h3>Scale to the full tile</h3>
+<ol>
+<li>Commit <strong>warm-main</strong> with spies off and all 64 record bits high. Stimulate one electrode at a time. Save the channel, physical electrode, neighbors, quiet counts, rail currents, source phase and temperatures. Compare the two banks and both ends of each distribution branch. Check the pin map with the board netlist.</li>
+<li>For DATA, decode byte 1 as two kind bits and six channel bits. Bytes 2–5 are the block tag, bytes 6–9 are the 32-bit sample mask, bit 0 earliest, byte 10 is sequence modulo 256. Use network byte order. A set bit \(i\) in block \(B\) gives tick \(32B+i\). The expected sample time is \(t_0+(32B+i)\times100\,\mathrm{ns}\) plus the calibrated channel delay.</li>
+<li>Keep empty histories implicit only between valid records and watermarks. GAP gives first and last rejected block, inclusive. STATUS and END carry a tag and the cumulative lost-block count. Check the periodic STATUS every 4,096 blocks during a quiet continuous run, about 13.1 ms. Reject unknown intervals after bad CRC, a sequence jump, alert or missing END. Stop and start a fresh epoch before the 32-bit block counter wraps, about 3 h 49 min at 10 MHz.</li>
+<li>Fit each packet charge from several long calibrated injections. Subtract the separately measured baseline and compare independent injections. Check integrated charge over whole events and the RMS of reconstructed minus injected charge in shorter bins. Compare spy off and on with identical stimuli. To veto a stuck channel, drain, clear only bit \(256+8n\), verify and restart. The <strong>warm-veto57</strong> example clears bit 712. Feedback remains active.</li>
+<li>Send a track-like pattern across neighboring channels before the detector test. Verify time order, absent-channel reconstruction, END, no unexplained GAP and recovery after a burst. A deliberate overload belongs in a separate epoch. Keep charge flowing while checking that a reported gap never turns into apparent quiet data.</li>
+</ol>
+<p><a href="direct-link.html#format">Data format and packet walkthrough</a> · <a href="isolation.html#replay-record">Physical receiver to wire</a> · <a href="isolation.html#post-start">Post-start responses</a> · <a href="isolation.html#dark-follow-up">Leakage and dark-count follow-up</a></p>
+</section>
+<section id="tests">
+<div class="kicker">06 / Conditional fault isolation</div>
+<h2>Use the north strip when the main chain is ambiguous</h2>
+<p>The table is a bench plan. Leave the strip parked for normal running. Stop and drain before selecting a test. Hold programming and external stimulus lines static during mode changes. Turn off the three external mirror sinks before switching their destination, remove test stimuli, commit the disarmed LAB image, verify the readback, establish the test voltages and then restore the required currents. Keep the separate clock receiver bias available for configuration.</p>
+<p class="notice"><strong>Pin 114 changes function.</strong> VREF_L on 113 sets test common mode. VREF_H on 114 normally sets test threshold. Use 0.900 V and 0.905 V as initial active test values. For loopback, disconnect the voltage driver on 114 first. Select LAB 80 hex, wait for ACK and verify. Only then source 5 µA into 114. Remove it before exit, reset or changing modes.</p>
+<h3 id="hardware">Fallback without a running MCLK or serial port</h3>
+<p>Assert RESET_N low. Hold RUN_EN, SYNC_IN and all external phases low. Stop the three sink masters, set HW_TEST_EN high and release RESET_N. The hardware selects the direct witness with AUX zero. Set the two lab voltages and restore the sinks. Remove the parking drive on WIT_SUM and connect the intended load or injector. Drive the three external phases and observe WIT_EVENT, WIT_EN and WIT_CSA. For exit stop pulses, remove drives and currents, assert reset, clear HW_TEST_EN and restart the normal sequence. Asserting this override during a live run erases configuration and abandons queued data.</p>
+<h3>Select one LAB bit per image</h3>
+<p>LAB occupies bits 768–775 and AUX occupies 844–847. All codes below are hexadecimal. AUX bits can be combined. Only 02 and 04 need RUN_EN for the local clock. In every other test leave RUN_EN low. Use the <a href="#serial">frame selector</a> above. The cable output, timing monitor and component tests answer different questions.</p>
+<div class="scroll"><table>
+<thead><tr><th>LAB · preset</th><th>Drive or select</th><th>Observe and decide</th></tr></thead><tbody>
+<tr><td>01 · witness</td><td>Pin 122 EVAL from 2 to 9.5 ns, 123 CAPTURE 4.5–7 ns and 124 PHASE 12–16 ns as <em>gate</em> targets. Begin with separated cycles. Measure and adjust cable and pad delays. Inject at 140 or use a step at 141.</td><td>Check CSA on 142, retained EVENT on 128, steering EN on 129. AUX 1 forces, 2 inhibits and 4 copies EVENT onto 129 for slow observation. Compare with automatic operation at AUX 0.</td></tr>
+<tr><td>02 · local, local-div2</td><td>Program the independent scan chain below, then raise RUN_EN. Use AUX 8 to divide both timing taps by two.</td><td>Check launch activity on 131 and 132 and witness response on 128, 129 and 142. Compare to external phases with identical injected charge. De-embed both monitor paths.</td></tr>
+<tr><td>04 · eval-phase, capture-phase, eval-capture</td><td>Scan, then run the local generator only. AUX bit 0 selects near CAPTURE in place of EVAL. Bit 1 selects CAPTURE in place of PHASE on the other output.</td><td>Use 131 and 132 to verify ordering and pulse widths. Start with repeated edges before interpreting delay differences. This is the local replica.</td></tr>
+<tr><td>08 · hot, old</td><td>Apply the witness phases externally. AUX 1 forces the neighboring HOT channel. AUX B also enables the earlier channel and routes its monitors. Use the same INJ_CAL step on all three copies.</td><td>Watch the witness on 128–129 and the selected neighbor on 131–132. Compare fixed stimulus with the aggressor active and quiet. A 100 mV step corresponds to approximately 1.02 fC warm at the witness in the virtual-ground extraction.</td></tr>
+<tr><td>10 · component, light</td><td>Hold RAW_P and RAW_N near common mode. Apply small differential changes on 149–150. AUX bit 0 selects LIGHT. Sweep CMP_P minus CMP_N on 143–144 with EVAL and CAPTURE.</td><td>Read buffered RAW_OUT on 151. The amplifier retains its feedback capacitor. Compare the dynamic result on 145 and 131 with the latched EVENT on 128 and 132 and EN on 129.</td></tr>
+<tr><td>10 · component</td><td>Hold REPL_SUM and REPL_DUMMY, 115–116, at matched voltages near common mode. Pulse EXT_PHASE. In this mode it drives the isolated replenisher directly.</td><td>Integrate both branch currents over a whole cycle. Subtract the no-pulse baseline. Compare the delivered packet with the complementary branch. Check the sensitivity to PHASE width.</td></tr>
+<tr><td>20 · ref-vcm through ref-nbias</td><td>AUX 0–3 select test VCM, VTH, dummy return and NMOS bias.</td><td>Measure buffered MON_REF on 112 with a high-impedance probe. Record buffer offset and settling before comparing to the masters.</td></tr>
+<tr><td>40 · open, short, mim, mom</td><td>AUX 0–3. Disconnect the parking sources from CAP_A/B on 152–153. Use the same small-signal 1 MHz fixture for all four.</td><td>Measure the open and short first. Correct the bridge for pad and switch effects. Extracted warm differences from open are about 682 fF for MIM and 50 fF for MOM.</td></tr>
+<tr><td>80 · loop</td><td>Follow the pin 114 handoff above. Drive a pattern on EXT_EVAL. The transmitter drives only a local replica receiver.</td><td>Compare 131 with 132 and WIT_EVENT. WIT_EN indicates transmitter active. Use the main END test separately to qualify the physical cable.</td></tr>
+</tbody></table></div>
+<h3>Shift the replica without disturbing the main delay codes</h3>
+<p>After selecting 02 or 04, keep RUN_EN low, raise EXT_PHASE to hold the generator in reset, and shift 60 bits on rising EXT_EVAL with data on EXT_CAPTURE. Begin at 100 kHz. Send F9 first through A0. MON_NEAR echoes the input. Sample the outgoing MSB on MON_FAR <em>before</em> each rise. Shift the same word twice and check the second pass against the first. Return EXT_EVAL and EXT_CAPTURE low, then lower EXT_PHASE before enabling RUN_EN.</p>
+<p>The separate scan examples from the digital bench are <code id="scan-warm">e9f3fd1b2ccdb00</code> warm and <code id="scan-cold">f3369d8f5ddaf55</code> cold. Tune against measured local edges. The main phase generator uses the six words in the configuration image.</p>
+<p>To exit, stop the local clock by lowering RUN_EN and allow the block to finish. Park the three phase inputs. Follow the current and voltage handoff above, commit <strong>park</strong>, verify it, restore normal bias and check quiet currents before rearming. <a href="isolation.html#north">Diagnostic layout and extracted controls ↗</a></p>
+</section>
+<section id="idle">
+<div class="kicker">07 / Normal acquisition</div>
+<h2>How quiet should the diagnostics be?</h2>
+<p>With LAB and AUX clear and the hardware override low, the three bias paths serve the main array. The unused p-channel bias gates park high, the n-channel and dummy bias nodes low. The local clock is suppressed, the generator stays in reset, the replica receiver loses bias, steering is inhibited and the external witness and timing drivers are disabled. Leave EXT_EVAL quiet because it is also the replica scan clock.</p>
+<div class="scroll"><table><caption>Simulated power entering both supply pins of the diagnostic strip, averaged from 8 to 10 µs</caption><thead><tr><th>Model</th><th>AVDD</th><th>DVDD</th><th>Sum</th><th>Looser solver control</th></tr></thead>
+<tbody id="north-rail"></tbody></table></div>
+<figure><div class="plot" id="idle-plot"></div><figcaption>250 ns averages after release. Each point is integrated supply energy divided by elapsed time. At tighter numerical settings the last 2 µs still show decay. Treat the readings as a settling screen. Neither the true steady-state leakage floor nor feedthrough from 64 active channels is established.</figcaption></figure>
+<p>These four existing 10 µs traces cover 8,193 mapped MOS devices in the north strip. The model keeps wire coupling and substrate capacitances, merges resistance within each wire, represents physical capacitors by matched small-signal equivalents, and holds external test pins quiet. The main mirror loading is represented at its DC operating voltages. Initial supply charging and bias selection are outside the 8–10 µs window. The tighter run uses a 10 ns maximum step and \(g_{\min}=10^{-14}\) S, the control uses 20 ns and \(10^{-12}\) S.</p>
+<p>The rail sums exclude external pin sources, surrounding pad drivers, board and the main mirrors already counted in the main power model. The diagnostic strip shares supplies and substrate. Residual coupling is possible. Retain the 80 µW diagnostic allowance and the separate unused-I/O allowance in the <a href="isolation.html#power-64">whole-die estimate</a> until hardware measurements are available.</p>
+</section>
+<section id="cold">
+<div class="kicker">08 / Repeat and compare</div>
+<h2>Decide whether to operate in liquid argon</h2>
+<p>Use the same fixture, FPGA version and stimulus for a room-temperature baseline and a cold repeat. Follow the facility’s cryogenic procedure. Power down for a change of fixture or thermal condition. Once temperature stabilizes, repeat startup with current limits, record temperature at the die, and re-establish current-source compliance and receiver margins. Treat the cold settings as search seeds. Preserve a return-to-room-temperature baseline.</p>
+<div class="scroll"><table><thead><tr><th>Gate</th><th>Record at each temperature</th><th>Hold the next step if…</th></tr></thead><tbody>
+<tr><td>Electrical</td><td>Both voltages and current traces, references, idle pair sign, clock amplitude at tap, active word, ACK and status.</td><td>Current does not settle, a source rails, a read differs, or there is no repeatable capture phase.</td></tr>
+<tr><td>Transport</td><td>Masked END, raw and decoded frames, sequence, CRC, tag, alert, gap and drain counters. Save the slot counter phase.</td><td>Any unexpected gap, loss, missing terminal record or unexplained bit error occurs.</td></tr>
+<tr><td>Charge</td><td>Calibration for each connected channel, dark history after conditioning, quiet neighbors, impulse response, time shift, measured load and event charge.</td><td>Subsequent injections fail, timing slips unpredictably, or a sustained active channel cannot be isolated by its record mask.</td></tr>
+<tr><td>Tile</td><td>Accepted channel map, 4 mm electrode geometry, packet calibration, full waveform and metadata for a reproducible track, baseline before and after.</td><td>The track requires silent data interpolation, the thermal budget is exceeded or liquid behavior disrupts collection.</td></tr>
+</tbody></table></div>
+<h3>Measure the heat supplied to the whole die</h3>
+<p>Average over integral MCLK cycles well after startup. Match initial and final decoupling voltages or account for stored energy. Use the same convention for idle, normal activity, deliberately busy and spy-enabled intervals. Integrate all measured supply rails with the sign into the assembly. Account for current and voltage reference sources, cable energy, local termination and board losses separately before assigning local heat.</p>
+<div class="equation">\[P_{\rm rails}=\frac{1}{t_2-t_1}\int_{t_1}^{t_2}\!\!\left(V_A I_A+V_D I_D\right)\,dt,\qquad
+P_{\rm per\ channel}=\frac{P_{\rm cold\ assembly}}{64}.\]</div>
+<p>Log the number of electrodes actually enabled. Shared circuitry draws power even if a mask bit is clear. State the termination and fitted bypass parts alongside the average. Compare the in-liquid supply power and total local heat with the agreed test budget before increasing activity.</p>
+<h3>End the run cleanly</h3>
+<ol><li>Lower RUN_EN. Keep clocks running until END and DRAINED for main acquisition. If no drain is possible, save status, mark the incomplete interval and use reset to abort.</li>
+<li>Stop external test pulses and the three mirror sinks before leaving a test. Remove any loop current from 114. Commit park if communication works. Assert reset. Stop both clocks, then disable the clock source and I_CLK_EXT.</li>
+<li>Remove all external voltage drives, current masters and warm termination bias before lowering either cold supply. Hold reset low, remove both 1.8 V supplies together and verify no residual pad current. See the <a href="direct-link.html#sequencing">backfeed controls</a>.</li></ol>
+<p class="scope-note">Keep die revision and ID, bond photograph, channel-to-electrode map, temperature, cable configuration, supply waveforms, actual applied frames and readbacks, stimulus calibration, masking intervals, firmware identifier, raw captures and decoded events together. Separate startup, intentional overload and fault-recovery intervals from physics data.</p>
+</section>
+<footer>Q-Pix test chip · <a href="index.html">Overview</a> · <a href="isolation.html#field">Physical evidence</a> · <a href="direct-link.html">Protocol and cable studies</a></footer>
+<p class="plot-policy">Zoom, pan or export plots as SVG. Waveform overviews retain selected samples and extrema. Reported metrics use the original numerical analysis.</p></main></body></html>

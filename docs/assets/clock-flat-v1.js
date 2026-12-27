@@ -10,9 +10,9 @@ document.addEventListener('DOMContentLoaded',async()=>{
  const target=f=>f===50e6?[2,4.5,7,9.5,12,16]:[2,7,17,22,27,31];
  const edgeNames=['EVAL ↑','CAPTURE ↑','CAPTURE ↓','EVAL ↓','PHASE ↑','PHASE ↓'];
  const label=v=>`${v.temperature_k===77?'77 K model':'Room'} · ${v.frequency_hz/1e6} MHz`;
- document.getElementById('status').textContent='18 source checks pass: eight nominal timing, eight idle, and two bounded stop/reconfigure cases. Physical acceptance is pending.';
+ document.getElementById('status').textContent='Eighteen source checks passed across nominal timing, idle and two stop/reconfiguration cases. The original extracted circuit missed its 50 MHz target.';
  document.getElementById('inventory').textContent=`Checked source: ${data.native_source.instances_compared} device/passive groups, ${data.native_source.mos_units} MOS units, ${data.native_source.mom_units} MOM units, ${data.native_source.resistor_segments} poly segments and ${data.native_source.ports_compared} ports. The native layout contains ${data.native_physical.native_shape_count.toLocaleString()} shapes and no child instances.`;
- document.getElementById('physical-checks').textContent='Saved flat native view; complete mask/port correspondence; zero cell-local DRC errors; matching LVS with zero property errors; three completed PEX stages. Electrical qualification and formal promotion are pending.';
+ document.getElementById('physical-checks').textContent='Saved flat native view; complete mask/port correspondence; zero cell-local DRC errors; matching LVS with zero property errors; three completed PEX stages. The extracted timing remains outside acceptance.';
  document.getElementById('physical-warnings').textContent=data.native_physical.inventory_audit.disposition+' PEX also retains four deprecated-deck-command warnings and an ideal-XCELL warning; extraction completed without xRC errors.';
  const pilot=data.extra_cases.find(v=>v.role==='extracted');
  if(pilot)document.getElementById('extracted-pilot').textContent=`The first full-PEX comparison fails at 50 MHz with frozen source words: four complete output sequences for eight incoming clocks, spanning about 35 ns each. It draws ${(pilot.source_energy.total_fixture_power_w*1e6).toFixed(2)} µW over four input cycles containing only ${pilot.source_energy.events_in_power_window} events. Throughput differs from source; this power is not a passing 50 MHz result. The full trace is retained below. Numerical source control: changing the step cap from 50 ps to 1 ns shifts mean edges by at most 0.71 ps and power by 0.024%; extracted convergence remains to be checked.`;
@@ -47,5 +47,5 @@ document.addEventListener('DOMContentLoaded',async()=>{
  select.value=Math.max(0,scopes.findIndex(v=>v.role==='selected'&&v.notes.temperature_k===77&&v.notes.scenario==='stop-reconfigure'));
  select.addEventListener('change',draw);await draw();
  document.getElementById('startup').addEventListener('click',()=>{const s=scopes[Number(select.value)],update={};s.signals.forEach((_,i)=>update['xaxis'+(i?String(i+1):'')+'.autorange']=true);Plotly.relayout('scope',update);});
- document.getElementById('provenance').textContent=JSON.stringify({source:data.source_identity,nativeSource:data.native_source,nativePhysical:data.native_physical,preparedRepresentation:data.representation,selected:data.source.rows,calibration:data.calibrations,additional:data.extra_cases,inputs:data.provenance},null,2);
+ document.getElementById('provenance').textContent=JSON.stringify({source:data.source_identity,nativeSource:data.native_source,nativePhysical:data.native_physical,preparedRepresentation:data.representation,selected:data.source.rows,calibration:data.calibrations,additional:data.extra_cases},null,2);
 });

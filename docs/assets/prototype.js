@@ -73,10 +73,21 @@ document.addEventListener('DOMContentLoaded',async()=>{
    {...style,height:window.innerWidth<700?520:460,barmode:'stack',
     margin:{l:75,r:20,t:75,b:120},legend:{orientation:'h',y:1.2},
     xaxis:{tickangle:-40},yaxis:{title:{text:'Whole-fixture power / 4 (µW)'},rangemode:'tozero'}},opts);
-  const event=d.detector_replays.find(r=>r.record.temperature_k===298.15);
-  if(event){
-   const e=event.record.source_energy.whole_record_cycles||event.record.source_energy.whole_clock_record;
-   document.getElementById('hero-event-power').textContent=fmt(e.total_per_actual_channel_power_w*1e6,2)+' µW / channel';
+  const summary=document.getElementById('event-summary');
+  for(const temperature of [298.15,77]){
+   const rows=d.detector_replays.map(item=>item.record)
+    .filter(r=>r.temperature_k===temperature && r.frequency_hz===10e6 && !r.noise_enabled)
+    .sort((a,b)=>a.channel-b.channel);
+   if(rows.length!==4 || !rows.every((row,i)=>row.channel===i && row.accepted_detector_replay &&
+       row.native_job_id===rows[0].native_job_id && Object.keys(row.checks).length===12 && Object.values(row.checks).every(Boolean)))
+    throw new Error('The event comparison requires four accepted receivers for each 10 MHz replay.');
+   const p=rows[0].source_energy.whole_clock_record, metrics=rows.map(r=>r.reconstruction_metrics);
+   const values=[temperature===77?'77 K · exploratory':'298.15 K · factory',
+    metrics.map(r=>r.operations).join(' / '),range(metrics.map(r=>r.short_window_charge_error_rms_c*1e15)),
+    range(metrics.map(r=>100*r.relative_filtered_current_error_rms),2)+'%',
+    fmt(p.total_fixture_power_w*1e6,2),fmt(p.total_per_actual_channel_power_w*1e6,2)];
+   const tr=summary.insertRow();
+   for(const value of values)tr.insertCell().textContent=value;
   }
   const details=document.getElementById('event-scope-details');
   details.addEventListener('toggle',()=>{
@@ -92,8 +103,7 @@ document.addEventListener('DOMContentLoaded',async()=>{
   if(window.MathJax?.startup?.promise){
    await MathJax.startup.promise;await MathJax.typesetPromise([document.getElementById('report')]);
   }
-  document.getElementById('runtime-status').textContent=`Eight selected modes · ${d.detector_replays.length} completed receiver replays · shared verified MIM evidence.`;
+  document.getElementById('runtime-status').textContent=`Eight selected modes · ${d.detector_replays.length} channel replays · four-channel prototype.`;
   window.PROTOTYPE_STATUS={ready:true,modes:d.modes.length,replays:d.detector_replays.length,cell:d.cell};
  }catch(error){prototypeError(error)}
 });
-

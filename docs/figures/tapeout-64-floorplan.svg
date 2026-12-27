@@ -1,0 +1,489 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 -85 1135 1270" role="img">
+<title>5 by 5 millimetre chip study with two inward-facing receiver banks</title>
+<style>text{font-family:system-ui,sans-serif;text-anchor:middle}</style>
+<rect x="-30" y="-85" width="1135" height="1270" fill="white"/>
+<text x="537.5" y="-40.85" font-size="23" fill="#123e4c" font-weight="650">64 inputs · 208 bonds · 1 master clock · 1 reference source</text>
+<rect x="0" y="0" width="1075" height="1075" fill="#f6f9f9" stroke="#153949" stroke-width="3"/>
+<rect x="33.862" y="1048.254" width="11.395" height="20.477" fill="#b17c31"><title>1 AVDD</title></rect>
+<rect x="52.568" y="1048.254" width="11.395" height="20.477" fill="#b17c31"><title>2 AVSS</title></rect>
+<rect x="71.487" y="1048.254" width="11.395" height="20.477" fill="#b17c31"><title>3 ESD_VSS</title></rect>
+<rect x="90.192" y="1048.254" width="11.395" height="20.477" fill="#bd6a35"><title>4 INJ_CAL</title></rect>
+<rect x="109.113" y="1048.254" width="11.395" height="20.477" fill="#b17c31"><title>5 AVSS</title></rect>
+<rect x="127.818" y="1048.254" width="11.395" height="20.477" fill="#b17c31"><title>6 AVDD</title></rect>
+<rect x="146.093" y="1048.254" width="11.395" height="20.477" fill="#b17c31"><title>7 DVSS</title></rect>
+<rect x="165.013" y="1048.254" width="11.395" height="20.477" fill="#b17c31"><title>8 DVDD</title></rect>
+<rect x="183.718" y="1048.254" width="11.395" height="20.477" fill="#346eae"><title>9 MCLK</title></rect>
+<rect x="202.637" y="1048.254" width="11.395" height="20.477" fill="#8761ad"><title>10 SYNC_IN</title></rect>
+<rect x="221.343" y="1048.254" width="11.395" height="20.477" fill="#8761ad"><title>11 RESET_N</title></rect>
+<rect x="240.262" y="1048.254" width="11.395" height="20.477" fill="#8761ad"><title>12 RUN_EN</title></rect>
+<rect x="258.968" y="1048.254" width="11.395" height="20.477" fill="#b17c31"><title>13 DVSS</title></rect>
+<rect x="277.887" y="1048.254" width="11.395" height="20.477" fill="#b17c31"><title>14 VDDIO_POC</title></rect>
+<rect x="296.592" y="1048.254" width="11.395" height="20.477" fill="#b17c31"><title>15 VSSIO</title></rect>
+<rect x="315.512" y="1048.254" width="11.395" height="20.477" fill="#346eae"><title>16 D00</title></rect>
+<rect x="334.217" y="1048.254" width="11.395" height="20.477" fill="#346eae"><title>17 D01</title></rect>
+<rect x="353.137" y="1048.254" width="11.395" height="20.477" fill="#346eae"><title>18 D02</title></rect>
+<rect x="371.843" y="1048.254" width="11.395" height="20.477" fill="#346eae"><title>19 D03</title></rect>
+<rect x="390.763" y="1048.254" width="11.395" height="20.477" fill="#346eae"><title>20 K0</title></rect>
+<rect x="409.468" y="1048.254" width="11.395" height="20.477" fill="#b17c31"><title>21 VDDIO</title></rect>
+<rect x="428.388" y="1048.254" width="11.395" height="20.477" fill="#346eae"><title>22 D04</title></rect>
+<rect x="447.092" y="1048.254" width="11.395" height="20.477" fill="#346eae"><title>23 D05</title></rect>
+<rect x="466.012" y="1048.254" width="11.395" height="20.477" fill="#346eae"><title>24 D06</title></rect>
+<rect x="484.718" y="1048.254" width="11.395" height="20.477" fill="#346eae"><title>25 D07</title></rect>
+<rect x="503.638" y="1048.254" width="11.395" height="20.477" fill="#346eae"><title>26 K1</title></rect>
+<rect x="522.342" y="1048.254" width="11.395" height="20.477" fill="#b17c31"><title>27 VSSIO</title></rect>
+<rect x="541.263" y="1048.254" width="11.395" height="20.477" fill="#346eae"><title>28 D08</title></rect>
+<rect x="559.967" y="1048.254" width="11.395" height="20.477" fill="#346eae"><title>29 D09</title></rect>
+<rect x="578.887" y="1048.254" width="11.395" height="20.477" fill="#346eae"><title>30 D10</title></rect>
+<rect x="597.592" y="1048.254" width="11.395" height="20.477" fill="#346eae"><title>31 D11</title></rect>
+<rect x="616.513" y="1048.254" width="11.395" height="20.477" fill="#346eae"><title>32 K2</title></rect>
+<rect x="635.217" y="1048.254" width="11.395" height="20.477" fill="#b17c31"><title>33 VDDIO</title></rect>
+<rect x="654.138" y="1048.254" width="11.395" height="20.477" fill="#346eae"><title>34 D12</title></rect>
+<rect x="672.843" y="1048.254" width="11.395" height="20.477" fill="#346eae"><title>35 D13</title></rect>
+<rect x="691.763" y="1048.254" width="11.395" height="20.477" fill="#346eae"><title>36 D14</title></rect>
+<rect x="710.467" y="1048.254" width="11.395" height="20.477" fill="#346eae"><title>37 D15</title></rect>
+<rect x="729.388" y="1048.254" width="11.395" height="20.477" fill="#346eae"><title>38 K3</title></rect>
+<rect x="748.092" y="1048.254" width="11.395" height="20.477" fill="#b17c31"><title>39 VSSIO</title></rect>
+<rect x="767.012" y="1048.254" width="11.395" height="20.477" fill="#b17c31"><title>40 DVDD</title></rect>
+<rect x="785.717" y="1048.254" width="11.395" height="20.477" fill="#8761ad"><title>41 CFG_SCLK</title></rect>
+<rect x="804.638" y="1048.254" width="11.395" height="20.477" fill="#8761ad"><title>42 CFG_SDI</title></rect>
+<rect x="823.342" y="1048.254" width="11.395" height="20.477" fill="#8761ad"><title>43 CFG_SDO</title></rect>
+<rect x="842.263" y="1048.254" width="11.395" height="20.477" fill="#8761ad"><title>44 CFG_CS_N</title></rect>
+<rect x="860.967" y="1048.254" width="11.395" height="20.477" fill="#8761ad"><title>45 CFG_LOAD</title></rect>
+<rect x="879.887" y="1048.254" width="11.395" height="20.477" fill="#8761ad"><title>46 CFG_ACK</title></rect>
+<rect x="898.592" y="1048.254" width="11.395" height="20.477" fill="#346eae"><title>47 ALERT_N</title></rect>
+<rect x="917.512" y="1048.254" width="11.395" height="20.477" fill="#b17c31"><title>48 DVDD</title></rect>
+<rect x="936.217" y="1048.254" width="11.395" height="20.477" fill="#b17c31"><title>49 DVSS</title></rect>
+<rect x="954.492" y="1048.254" width="11.395" height="20.477" fill="#b17c31"><title>50 AVDD</title></rect>
+<rect x="973.413" y="1048.254" width="11.395" height="20.477" fill="#b17c31"><title>51 AVSS</title></rect>
+<rect x="992.117" y="1048.254" width="11.395" height="20.477" fill="#b17c31"><title>52 ESD_VSS</title></rect>
+<rect x="1011.037" y="1048.254" width="11.395" height="20.477" fill="#b17c31"><title>53 AVSS</title></rect>
+<rect x="1029.742" y="1048.254" width="11.395" height="20.477" fill="#b17c31"><title>54 AVDD</title></rect>
+<rect x="1048.254" y="1029.742" width="20.477" height="11.395" fill="#b17c31"><title>55 AVDD</title></rect>
+<rect x="1048.254" y="1009.317" width="20.477" height="11.395" fill="#b17c31"><title>56 AVSS</title></rect>
+<rect x="1048.254" y="989.107" width="20.477" height="11.395" fill="#b17c31"><title>57 ESD_VSS</title></rect>
+<rect x="1048.254" y="968.682" width="20.477" height="11.395" fill="#258c77"><title>58 AIN_00</title></rect>
+<rect x="1048.254" y="948.472" width="20.477" height="11.395" fill="#258c77"><title>59 AIN_01</title></rect>
+<rect x="1048.254" y="928.047" width="20.477" height="11.395" fill="#258c77"><title>60 AIN_02</title></rect>
+<rect x="1048.254" y="907.837" width="20.477" height="11.395" fill="#258c77"><title>61 AIN_03</title></rect>
+<rect x="1048.254" y="887.412" width="20.477" height="11.395" fill="#258c77"><title>62 AIN_04</title></rect>
+<rect x="1048.254" y="867.202" width="20.477" height="11.395" fill="#258c77"><title>63 AIN_05</title></rect>
+<rect x="1048.254" y="846.778" width="20.477" height="11.395" fill="#b17c31"><title>64 AVDD</title></rect>
+<rect x="1048.254" y="826.567" width="20.477" height="11.395" fill="#b17c31"><title>65 AVSS</title></rect>
+<rect x="1048.254" y="806.142" width="20.477" height="11.395" fill="#b17c31"><title>66 ESD_VSS</title></rect>
+<rect x="1048.254" y="785.933" width="20.477" height="11.395" fill="#258c77"><title>67 AIN_06</title></rect>
+<rect x="1048.254" y="765.507" width="20.477" height="11.395" fill="#258c77"><title>68 AIN_07</title></rect>
+<rect x="1048.254" y="745.298" width="20.477" height="11.395" fill="#258c77"><title>69 AIN_08</title></rect>
+<rect x="1048.254" y="724.872" width="20.477" height="11.395" fill="#258c77"><title>70 AIN_09</title></rect>
+<rect x="1048.254" y="704.663" width="20.477" height="11.395" fill="#258c77"><title>71 AIN_10</title></rect>
+<rect x="1048.254" y="684.238" width="20.477" height="11.395" fill="#258c77"><title>72 AIN_11</title></rect>
+<rect x="1048.254" y="663.812" width="20.477" height="11.395" fill="#258c77"><title>73 AIN_12</title></rect>
+<rect x="1048.254" y="643.602" width="20.477" height="11.395" fill="#b17c31"><title>74 AVDD</title></rect>
+<rect x="1048.254" y="623.178" width="20.477" height="11.395" fill="#b17c31"><title>75 AVSS</title></rect>
+<rect x="1048.254" y="602.967" width="20.477" height="11.395" fill="#b17c31"><title>76 ESD_VSS</title></rect>
+<rect x="1048.254" y="582.543" width="20.477" height="11.395" fill="#258c77"><title>77 AIN_13</title></rect>
+<rect x="1048.254" y="562.332" width="20.477" height="11.395" fill="#258c77"><title>78 AIN_14</title></rect>
+<rect x="1048.254" y="541.908" width="20.477" height="11.395" fill="#258c77"><title>79 AIN_15</title></rect>
+<rect x="1048.254" y="521.697" width="20.477" height="11.395" fill="#258c77"><title>80 AIN_16</title></rect>
+<rect x="1048.254" y="501.273" width="20.477" height="11.395" fill="#258c77"><title>81 AIN_17</title></rect>
+<rect x="1048.254" y="481.062" width="20.477" height="11.395" fill="#258c77"><title>82 AIN_18</title></rect>
+<rect x="1048.254" y="460.637" width="20.477" height="11.395" fill="#b17c31"><title>83 AVDD</title></rect>
+<rect x="1048.254" y="440.428" width="20.477" height="11.395" fill="#b17c31"><title>84 AVSS</title></rect>
+<rect x="1048.254" y="420.002" width="20.477" height="11.395" fill="#b17c31"><title>85 ESD_VSS</title></rect>
+<rect x="1048.254" y="399.793" width="20.477" height="11.395" fill="#258c77"><title>86 AIN_19</title></rect>
+<rect x="1048.254" y="379.368" width="20.477" height="11.395" fill="#258c77"><title>87 AIN_20</title></rect>
+<rect x="1048.254" y="358.943" width="20.477" height="11.395" fill="#258c77"><title>88 AIN_21</title></rect>
+<rect x="1048.254" y="338.732" width="20.477" height="11.395" fill="#258c77"><title>89 AIN_22</title></rect>
+<rect x="1048.254" y="318.308" width="20.477" height="11.395" fill="#258c77"><title>90 AIN_23</title></rect>
+<rect x="1048.254" y="298.097" width="20.477" height="11.395" fill="#258c77"><title>91 AIN_24</title></rect>
+<rect x="1048.254" y="277.673" width="20.477" height="11.395" fill="#258c77"><title>92 AIN_25</title></rect>
+<rect x="1048.254" y="257.463" width="20.477" height="11.395" fill="#b17c31"><title>93 AVDD</title></rect>
+<rect x="1048.254" y="237.037" width="20.477" height="11.395" fill="#b17c31"><title>94 AVSS</title></rect>
+<rect x="1048.254" y="216.828" width="20.477" height="11.395" fill="#b17c31"><title>95 ESD_VSS</title></rect>
+<rect x="1048.254" y="196.403" width="20.477" height="11.395" fill="#258c77"><title>96 AIN_26</title></rect>
+<rect x="1048.254" y="176.193" width="20.477" height="11.395" fill="#258c77"><title>97 AIN_27</title></rect>
+<rect x="1048.254" y="155.768" width="20.477" height="11.395" fill="#258c77"><title>98 AIN_28</title></rect>
+<rect x="1048.254" y="135.558" width="20.477" height="11.395" fill="#258c77"><title>99 AIN_29</title></rect>
+<rect x="1048.254" y="115.133" width="20.477" height="11.395" fill="#258c77"><title>100 AIN_30</title></rect>
+<rect x="1048.254" y="94.922" width="20.477" height="11.395" fill="#258c77"><title>101 AIN_31</title></rect>
+<rect x="1048.254" y="74.498" width="20.477" height="11.395" fill="#b17c31"><title>102 ESD_VSS</title></rect>
+<rect x="1048.254" y="54.287" width="20.477" height="11.395" fill="#b17c31"><title>103 AVSS</title></rect>
+<rect x="1048.254" y="33.863" width="20.477" height="11.395" fill="#b17c31"><title>104 AVDD</title></rect>
+<rect x="1029.742" y="6.269" width="11.395" height="20.477" fill="#b17c31"><title>105 AVDD</title></rect>
+<rect x="1011.037" y="6.269" width="11.395" height="20.477" fill="#b17c31"><title>106 AVSS</title></rect>
+<rect x="992.117" y="6.269" width="11.395" height="20.477" fill="#b17c31"><title>107 ESD_VSS</title></rect>
+<rect x="973.413" y="6.269" width="11.395" height="20.477" fill="#b45362"><title>108 VCM_EXT</title></rect>
+<rect x="954.492" y="6.269" width="11.395" height="20.477" fill="#b45362"><title>109 VTH_EXT</title></rect>
+<rect x="935.787" y="6.269" width="11.395" height="20.477" fill="#b45362"><title>110 I_CSA_EXT</title></rect>
+<rect x="916.867" y="6.269" width="11.395" height="20.477" fill="#b45362"><title>111 I_CMP_EXT</title></rect>
+<rect x="898.162" y="6.269" width="11.395" height="20.477" fill="#b45362"><title>112 I_REPL_EXT</title></rect>
+<rect x="879.242" y="6.269" width="11.395" height="20.477" fill="#b17c31"><title>113 AVDD</title></rect>
+<rect x="860.537" y="6.269" width="11.395" height="20.477" fill="#b17c31"><title>114 AVSS</title></rect>
+<rect x="841.617" y="6.269" width="11.395" height="20.477" fill="#b17c31"><title>115 ESD_VSS</title></rect>
+<rect x="822.913" y="6.269" width="11.395" height="20.477" fill="#bd6a35"><title>116 MON_REF</title></rect>
+<rect x="803.993" y="6.269" width="11.395" height="20.477" fill="#b45362"><title>117 VREF_L</title></rect>
+<rect x="785.288" y="6.269" width="11.395" height="20.477" fill="#b45362"><title>118 VREF_H</title></rect>
+<rect x="766.368" y="6.269" width="11.395" height="20.477" fill="#bd6a35"><title>119 REPL_SUM</title></rect>
+<rect x="747.663" y="6.269" width="11.395" height="20.477" fill="#bd6a35"><title>120 REPL_DUMMY</title></rect>
+<rect x="728.742" y="6.269" width="11.395" height="20.477" fill="#b17c31"><title>121 AVSS</title></rect>
+<rect x="710.038" y="6.269" width="11.395" height="20.477" fill="#b17c31"><title>122 AVDD</title></rect>
+<rect x="691.763" y="6.269" width="11.395" height="20.477" fill="#b17c31"><title>123 DVSS</title></rect>
+<rect x="672.843" y="6.269" width="11.395" height="20.477" fill="#b17c31"><title>124 DVDD</title></rect>
+<rect x="654.138" y="6.269" width="11.395" height="20.477" fill="#5691a6"><title>125 HW_TEST_EN</title></rect>
+<rect x="635.217" y="6.269" width="11.395" height="20.477" fill="#5691a6"><title>126 EXT_EVAL</title></rect>
+<rect x="616.513" y="6.269" width="11.395" height="20.477" fill="#5691a6"><title>127 EXT_CAPTURE</title></rect>
+<rect x="597.592" y="6.269" width="11.395" height="20.477" fill="#5691a6"><title>128 EXT_PHASE</title></rect>
+<rect x="578.887" y="6.269" width="11.395" height="20.477" fill="#b17c31"><title>129 VDDIO_POC</title></rect>
+<rect x="559.967" y="6.269" width="11.395" height="20.477" fill="#b17c31"><title>130 VSSIO</title></rect>
+<rect x="541.263" y="6.269" width="11.395" height="20.477" fill="#b17c31"><title>131 VDDIO</title></rect>
+<rect x="522.342" y="6.269" width="11.395" height="20.477" fill="#5691a6"><title>132 WIT_EVENT</title></rect>
+<rect x="503.638" y="6.269" width="11.395" height="20.477" fill="#5691a6"><title>133 WIT_EN</title></rect>
+<rect x="484.718" y="6.269" width="11.395" height="20.477" fill="#b17c31"><title>134 VSSIO</title></rect>
+<rect x="466.012" y="6.269" width="11.395" height="20.477" fill="#5691a6"><title>135 MON_NEAR</title></rect>
+<rect x="447.092" y="6.269" width="11.395" height="20.477" fill="#5691a6"><title>136 MON_FAR</title></rect>
+<rect x="428.388" y="6.269" width="11.395" height="20.477" fill="#b17c31"><title>137 VDDIO</title></rect>
+<rect x="409.468" y="6.269" width="11.395" height="20.477" fill="#b17c31"><title>138 DVDD</title></rect>
+<rect x="390.763" y="6.269" width="11.395" height="20.477" fill="#b17c31"><title>139 DVSS</title></rect>
+<rect x="371.843" y="6.269" width="11.395" height="20.477" fill="#b17c31"><title>140 VSSIO</title></rect>
+<rect x="353.567" y="6.269" width="11.395" height="20.477" fill="#b17c31"><title>141 AVDD</title></rect>
+<rect x="334.863" y="6.269" width="11.395" height="20.477" fill="#b17c31"><title>142 AVSS</title></rect>
+<rect x="315.942" y="6.269" width="11.395" height="20.477" fill="#b17c31"><title>143 ESD_VSS</title></rect>
+<rect x="297.238" y="6.269" width="11.395" height="20.477" fill="#bd6a35"><title>144 WIT_SUM</title></rect>
+<rect x="278.317" y="6.269" width="11.395" height="20.477" fill="#bd6a35"><title>145 WIT_CSA</title></rect>
+<rect x="259.613" y="6.269" width="11.395" height="20.477" fill="#bd6a35"><title>146 CMP_P</title></rect>
+<rect x="240.692" y="6.269" width="11.395" height="20.477" fill="#bd6a35"><title>147 CMP_N</title></rect>
+<rect x="221.987" y="6.269" width="11.395" height="20.477" fill="#bd6a35"><title>148 CMP_MON</title></rect>
+<rect x="203.067" y="6.269" width="11.395" height="20.477" fill="#b17c31"><title>149 AVDD</title></rect>
+<rect x="184.363" y="6.269" width="11.395" height="20.477" fill="#b17c31"><title>150 AVSS</title></rect>
+<rect x="165.443" y="6.269" width="11.395" height="20.477" fill="#b17c31"><title>151 ESD_VSS</title></rect>
+<rect x="146.738" y="6.269" width="11.395" height="20.477" fill="#bd6a35"><title>152 RAW_P</title></rect>
+<rect x="127.818" y="6.269" width="11.395" height="20.477" fill="#bd6a35"><title>153 RAW_N</title></rect>
+<rect x="109.113" y="6.269" width="11.395" height="20.477" fill="#bd6a35"><title>154 RAW_OUT</title></rect>
+<rect x="90.192" y="6.269" width="11.395" height="20.477" fill="#bd6a35"><title>155 CAP_A</title></rect>
+<rect x="71.487" y="6.269" width="11.395" height="20.477" fill="#bd6a35"><title>156 CAP_B</title></rect>
+<rect x="52.568" y="6.269" width="11.395" height="20.477" fill="#b17c31"><title>157 AVSS</title></rect>
+<rect x="33.862" y="6.269" width="11.395" height="20.477" fill="#b17c31"><title>158 AVDD</title></rect>
+<rect x="6.269" y="33.863" width="20.477" height="11.395" fill="#b17c31"><title>159 AVDD</title></rect>
+<rect x="6.269" y="54.287" width="20.477" height="11.395" fill="#b17c31"><title>160 AVSS</title></rect>
+<rect x="6.269" y="74.498" width="20.477" height="11.395" fill="#b17c31"><title>161 ESD_VSS</title></rect>
+<rect x="6.269" y="94.922" width="20.477" height="11.395" fill="#258c77"><title>162 AIN_63</title></rect>
+<rect x="6.269" y="115.133" width="20.477" height="11.395" fill="#258c77"><title>163 AIN_62</title></rect>
+<rect x="6.269" y="135.558" width="20.477" height="11.395" fill="#258c77"><title>164 AIN_61</title></rect>
+<rect x="6.269" y="155.768" width="20.477" height="11.395" fill="#258c77"><title>165 AIN_60</title></rect>
+<rect x="6.269" y="176.193" width="20.477" height="11.395" fill="#258c77"><title>166 AIN_59</title></rect>
+<rect x="6.269" y="196.403" width="20.477" height="11.395" fill="#258c77"><title>167 AIN_58</title></rect>
+<rect x="6.269" y="216.828" width="20.477" height="11.395" fill="#b17c31"><title>168 AVDD</title></rect>
+<rect x="6.269" y="237.037" width="20.477" height="11.395" fill="#b17c31"><title>169 AVSS</title></rect>
+<rect x="6.269" y="257.463" width="20.477" height="11.395" fill="#b17c31"><title>170 ESD_VSS</title></rect>
+<rect x="6.269" y="277.673" width="20.477" height="11.395" fill="#258c77"><title>171 AIN_57</title></rect>
+<rect x="6.269" y="298.097" width="20.477" height="11.395" fill="#258c77"><title>172 AIN_56</title></rect>
+<rect x="6.269" y="318.308" width="20.477" height="11.395" fill="#258c77"><title>173 AIN_55</title></rect>
+<rect x="6.269" y="338.732" width="20.477" height="11.395" fill="#258c77"><title>174 AIN_54</title></rect>
+<rect x="6.269" y="358.943" width="20.477" height="11.395" fill="#258c77"><title>175 AIN_53</title></rect>
+<rect x="6.269" y="379.368" width="20.477" height="11.395" fill="#258c77"><title>176 AIN_52</title></rect>
+<rect x="6.269" y="399.793" width="20.477" height="11.395" fill="#258c77"><title>177 AIN_51</title></rect>
+<rect x="6.269" y="420.002" width="20.477" height="11.395" fill="#b17c31"><title>178 AVDD</title></rect>
+<rect x="6.269" y="440.428" width="20.477" height="11.395" fill="#b17c31"><title>179 AVSS</title></rect>
+<rect x="6.269" y="460.637" width="20.477" height="11.395" fill="#b17c31"><title>180 ESD_VSS</title></rect>
+<rect x="6.269" y="481.062" width="20.477" height="11.395" fill="#258c77"><title>181 AIN_50</title></rect>
+<rect x="6.269" y="501.273" width="20.477" height="11.395" fill="#258c77"><title>182 AIN_49</title></rect>
+<rect x="6.269" y="521.697" width="20.477" height="11.395" fill="#258c77"><title>183 AIN_48</title></rect>
+<rect x="6.269" y="541.908" width="20.477" height="11.395" fill="#258c77"><title>184 AIN_47</title></rect>
+<rect x="6.269" y="562.332" width="20.477" height="11.395" fill="#258c77"><title>185 AIN_46</title></rect>
+<rect x="6.269" y="582.543" width="20.477" height="11.395" fill="#258c77"><title>186 AIN_45</title></rect>
+<rect x="6.269" y="602.967" width="20.477" height="11.395" fill="#b17c31"><title>187 AVDD</title></rect>
+<rect x="6.269" y="623.178" width="20.477" height="11.395" fill="#b17c31"><title>188 AVSS</title></rect>
+<rect x="6.269" y="643.602" width="20.477" height="11.395" fill="#b17c31"><title>189 ESD_VSS</title></rect>
+<rect x="6.269" y="663.812" width="20.477" height="11.395" fill="#258c77"><title>190 AIN_44</title></rect>
+<rect x="6.269" y="684.238" width="20.477" height="11.395" fill="#258c77"><title>191 AIN_43</title></rect>
+<rect x="6.269" y="704.663" width="20.477" height="11.395" fill="#258c77"><title>192 AIN_42</title></rect>
+<rect x="6.269" y="724.872" width="20.477" height="11.395" fill="#258c77"><title>193 AIN_41</title></rect>
+<rect x="6.269" y="745.298" width="20.477" height="11.395" fill="#258c77"><title>194 AIN_40</title></rect>
+<rect x="6.269" y="765.507" width="20.477" height="11.395" fill="#258c77"><title>195 AIN_39</title></rect>
+<rect x="6.269" y="785.933" width="20.477" height="11.395" fill="#258c77"><title>196 AIN_38</title></rect>
+<rect x="6.269" y="806.142" width="20.477" height="11.395" fill="#b17c31"><title>197 AVDD</title></rect>
+<rect x="6.269" y="826.567" width="20.477" height="11.395" fill="#b17c31"><title>198 AVSS</title></rect>
+<rect x="6.269" y="846.778" width="20.477" height="11.395" fill="#b17c31"><title>199 ESD_VSS</title></rect>
+<rect x="6.269" y="867.202" width="20.477" height="11.395" fill="#258c77"><title>200 AIN_37</title></rect>
+<rect x="6.269" y="887.412" width="20.477" height="11.395" fill="#258c77"><title>201 AIN_36</title></rect>
+<rect x="6.269" y="907.837" width="20.477" height="11.395" fill="#258c77"><title>202 AIN_35</title></rect>
+<rect x="6.269" y="928.047" width="20.477" height="11.395" fill="#258c77"><title>203 AIN_34</title></rect>
+<rect x="6.269" y="948.472" width="20.477" height="11.395" fill="#258c77"><title>204 AIN_33</title></rect>
+<rect x="6.269" y="968.682" width="20.477" height="11.395" fill="#258c77"><title>205 AIN_32</title></rect>
+<rect x="6.269" y="989.107" width="20.477" height="11.395" fill="#b17c31"><title>206 ESD_VSS</title></rect>
+<rect x="6.269" y="1009.317" width="20.477" height="11.395" fill="#b17c31"><title>207 AVSS</title></rect>
+<rect x="6.269" y="1029.742" width="20.477" height="11.395" fill="#b17c31"><title>208 AVDD</title></rect>
+<polyline points="119.54,993.3 119.54,83.85" fill="none" stroke="#546b97" stroke-width="4" stroke-dasharray="6 5"/>
+<polyline points="955.46,993.3 955.46,83.85" fill="none" stroke="#546b97" stroke-width="4" stroke-dasharray="6 5"/>
+<polyline points="167.7,984.7 167.7,90.3" fill="none" stroke="#bf8434" stroke-width="4" stroke-dasharray="6 5"/>
+<polyline points="907.3,984.7 907.3,90.3" fill="none" stroke="#bf8434" stroke-width="4" stroke-dasharray="6 5"/>
+<polyline points="120.4,537.5 954.6,537.5" fill="none" stroke="#546b97" stroke-width="5" stroke-dasharray="6 5"/>
+<polyline points="167.7,344.0 907.3,344.0" fill="none" stroke="#bf8434" stroke-width="4" stroke-dasharray="6 5"/>
+<polyline points="277.35,1021.25 277.35,688.0 537.5,688.0 537.5,595.55" fill="none" stroke="#546b97" stroke-width="3" stroke-dasharray="6 5"/>
+<rect x="78.475" y="974.058" width="34.4" height="26.66" fill="#268676" stroke="#144e54" stroke-width="1"><title>CH32</title></rect>
+<text x="95.675" y="991.473" font-size="11" fill="white" font-weight="650">32</text>
+<polyline points="23.177,976.53 43.0,976.53 48.779,976.53 48.779,979.217 79.335,979.217" fill="none" stroke="#257a69" stroke-width="1.35"/>
+<rect x="78.475" y="945.033" width="34.4" height="26.66" fill="#268676" stroke="#144e54" stroke-width="1"><title>CH33</title></rect>
+<text x="95.675" y="962.447" font-size="11" fill="white" font-weight="650">33</text>
+<polyline points="23.177,956.32 43.0,956.32 49.433,956.32 49.433,966.532 79.335,966.532" fill="none" stroke="#257a69" stroke-width="1.35"/>
+<rect x="78.475" y="916.008" width="34.4" height="26.66" fill="#268676" stroke="#144e54" stroke-width="1"><title>CH34</title></rect>
+<text x="95.675" y="933.423" font-size="11" fill="white" font-weight="650">34</text>
+<polyline points="23.177,935.895 43.0,935.895 67.734,935.895 67.734,921.167 79.335,921.167" fill="none" stroke="#257a69" stroke-width="1.35"/>
+<rect x="78.475" y="886.983" width="34.4" height="26.66" fill="#268676" stroke="#144e54" stroke-width="1"><title>CH35</title></rect>
+<text x="95.675" y="904.398" font-size="11" fill="white" font-weight="650">35</text>
+<polyline points="23.177,915.685 43.0,915.685 67.08,915.685 67.08,908.483 79.335,908.483" fill="none" stroke="#257a69" stroke-width="1.35"/>
+<rect x="78.475" y="857.957" width="34.4" height="26.66" fill="#268676" stroke="#144e54" stroke-width="1"><title>CH36</title></rect>
+<text x="95.675" y="875.373" font-size="11" fill="white" font-weight="650">36</text>
+<polyline points="23.177,895.26 43.0,895.26 66.426,895.26 66.426,863.117 79.335,863.117" fill="none" stroke="#257a69" stroke-width="1.35"/>
+<rect x="78.475" y="828.932" width="34.4" height="26.66" fill="#268676" stroke="#144e54" stroke-width="1"><title>CH37</title></rect>
+<text x="95.675" y="846.347" font-size="11" fill="white" font-weight="650">37</text>
+<polyline points="23.177,875.05 43.0,875.05 65.773,875.05 65.773,850.433 79.335,850.433" fill="none" stroke="#257a69" stroke-width="1.35"/>
+<rect x="78.475" y="799.908" width="34.4" height="26.66" fill="#268676" stroke="#144e54" stroke-width="1"><title>CH38</title></rect>
+<text x="95.675" y="817.322" font-size="11" fill="white" font-weight="650">38</text>
+<polyline points="23.177,793.78 43.0,793.78 52.701,793.78 52.701,805.067 79.335,805.067" fill="none" stroke="#257a69" stroke-width="1.35"/>
+<rect x="78.475" y="770.883" width="34.4" height="26.66" fill="#268676" stroke="#144e54" stroke-width="1"><title>CH39</title></rect>
+<text x="95.675" y="788.298" font-size="11" fill="white" font-weight="650">39</text>
+<polyline points="23.177,773.355 43.0,773.355 53.354,773.355 53.354,792.383 79.335,792.383" fill="none" stroke="#257a69" stroke-width="1.35"/>
+<rect x="78.475" y="741.857" width="34.4" height="26.66" fill="#268676" stroke="#144e54" stroke-width="1"><title>CH40</title></rect>
+<text x="95.675" y="759.272" font-size="11" fill="white" font-weight="650">40</text>
+<polyline points="23.177,753.145 43.0,753.145 63.812,753.145 63.812,747.017 79.335,747.017" fill="none" stroke="#257a69" stroke-width="1.35"/>
+<rect x="78.475" y="712.832" width="34.4" height="26.66" fill="#268676" stroke="#144e54" stroke-width="1"><title>CH41</title></rect>
+<text x="95.675" y="730.247" font-size="11" fill="white" font-weight="650">41</text>
+<polyline points="23.177,732.72 43.0,732.72 54.662,732.72 54.662,734.332 79.335,734.332" fill="none" stroke="#257a69" stroke-width="1.35"/>
+<rect x="78.475" y="683.808" width="34.4" height="26.66" fill="#268676" stroke="#144e54" stroke-width="1"><title>CH42</title></rect>
+<text x="95.675" y="701.222" font-size="11" fill="white" font-weight="650">42</text>
+<polyline points="23.177,712.51 43.0,712.51 62.505,712.51 62.505,688.967 79.335,688.967" fill="none" stroke="#257a69" stroke-width="1.35"/>
+<rect x="78.475" y="654.783" width="34.4" height="26.66" fill="#268676" stroke="#144e54" stroke-width="1"><title>CH43</title></rect>
+<text x="95.675" y="672.197" font-size="11" fill="white" font-weight="650">43</text>
+<polyline points="23.177,692.085 43.0,692.085 61.851,692.085 61.851,676.283 79.335,676.283" fill="none" stroke="#257a69" stroke-width="1.35"/>
+<rect x="78.475" y="625.757" width="34.4" height="26.66" fill="#268676" stroke="#144e54" stroke-width="1"><title>CH44</title></rect>
+<text x="95.675" y="643.173" font-size="11" fill="white" font-weight="650">44</text>
+<polyline points="23.177,671.66 43.0,671.66 61.198,671.66 61.198,630.918 79.335,630.918" fill="none" stroke="#257a69" stroke-width="1.35"/>
+<rect x="78.475" y="596.733" width="34.4" height="26.66" fill="#268676" stroke="#144e54" stroke-width="1"><title>CH45</title></rect>
+<text x="95.675" y="614.148" font-size="11" fill="white" font-weight="650">45</text>
+<polyline points="23.177,590.39 43.0,590.39 57.276,590.39 57.276,618.233 79.335,618.233" fill="none" stroke="#257a69" stroke-width="1.35"/>
+<rect x="78.475" y="567.707" width="34.4" height="26.66" fill="#268676" stroke="#144e54" stroke-width="1"><title>CH46</title></rect>
+<text x="95.675" y="585.122" font-size="11" fill="white" font-weight="650">46</text>
+<polyline points="23.177,570.18 43.0,570.18 57.93,570.18 57.93,572.867 79.335,572.867" fill="none" stroke="#257a69" stroke-width="1.35"/>
+<rect x="78.475" y="538.683" width="34.4" height="26.66" fill="#268676" stroke="#144e54" stroke-width="1"><title>CH47</title></rect>
+<text x="95.675" y="556.097" font-size="11" fill="white" font-weight="650">47</text>
+<polyline points="23.177,549.755 43.0,549.755 58.583,549.755 58.583,560.183 79.335,560.183" fill="none" stroke="#257a69" stroke-width="1.35"/>
+<rect x="78.475" y="509.657" width="34.4" height="26.66" fill="#268676" stroke="#144e54" stroke-width="1"><title>CH48</title></rect>
+<text x="95.675" y="527.073" font-size="11" fill="white" font-weight="650">48</text>
+<polyline points="23.177,529.545 43.0,529.545 58.583,529.545 58.583,514.817 79.335,514.817" fill="none" stroke="#257a69" stroke-width="1.35"/>
+<rect x="78.475" y="480.632" width="34.4" height="26.66" fill="#268676" stroke="#144e54" stroke-width="1"><title>CH49</title></rect>
+<text x="95.675" y="498.048" font-size="11" fill="white" font-weight="650">49</text>
+<polyline points="23.177,509.12 43.0,509.12 57.93,509.12 57.93,502.133 79.335,502.133" fill="none" stroke="#257a69" stroke-width="1.35"/>
+<rect x="78.475" y="451.607" width="34.4" height="26.66" fill="#268676" stroke="#144e54" stroke-width="1"><title>CH50</title></rect>
+<text x="95.675" y="469.022" font-size="11" fill="white" font-weight="650">50</text>
+<polyline points="23.177,488.91 43.0,488.91 57.276,488.91 57.276,456.767 79.335,456.767" fill="none" stroke="#257a69" stroke-width="1.35"/>
+<rect x="78.475" y="422.582" width="34.4" height="26.66" fill="#268676" stroke="#144e54" stroke-width="1"><title>CH51</title></rect>
+<text x="95.675" y="439.998" font-size="11" fill="white" font-weight="650">51</text>
+<polyline points="23.177,407.64 43.0,407.64 61.198,407.64 61.198,444.083 79.335,444.083" fill="none" stroke="#257a69" stroke-width="1.35"/>
+<rect x="78.475" y="393.557" width="34.4" height="26.66" fill="#268676" stroke="#144e54" stroke-width="1"><title>CH52</title></rect>
+<text x="95.675" y="410.973" font-size="11" fill="white" font-weight="650">52</text>
+<polyline points="23.177,387.215 43.0,387.215 61.851,387.215 61.851,398.717 79.335,398.717" fill="none" stroke="#257a69" stroke-width="1.35"/>
+<rect x="78.475" y="364.533" width="34.4" height="26.66" fill="#268676" stroke="#144e54" stroke-width="1"><title>CH53</title></rect>
+<text x="95.675" y="381.948" font-size="11" fill="white" font-weight="650">53</text>
+<polyline points="23.177,366.79 43.0,366.79 62.505,366.79 62.505,386.033 79.335,386.033" fill="none" stroke="#257a69" stroke-width="1.35"/>
+<rect x="78.475" y="335.508" width="34.4" height="26.66" fill="#268676" stroke="#144e54" stroke-width="1"><title>CH54</title></rect>
+<text x="95.675" y="352.923" font-size="11" fill="white" font-weight="650">54</text>
+<polyline points="23.177,346.58 43.0,346.58 54.662,346.58 54.662,340.667 79.335,340.667" fill="none" stroke="#257a69" stroke-width="1.35"/>
+<rect x="78.475" y="306.483" width="34.4" height="26.66" fill="#268676" stroke="#144e54" stroke-width="1"><title>CH55</title></rect>
+<text x="95.675" y="323.897" font-size="11" fill="white" font-weight="650">55</text>
+<polyline points="23.177,326.155 43.0,326.155 63.812,326.155 63.812,327.983 79.335,327.983" fill="none" stroke="#257a69" stroke-width="1.35"/>
+<rect x="78.475" y="277.458" width="34.4" height="26.66" fill="#268676" stroke="#144e54" stroke-width="1"><title>CH56</title></rect>
+<text x="95.675" y="294.873" font-size="11" fill="white" font-weight="650">56</text>
+<polyline points="23.177,305.945 43.0,305.945 53.354,305.945 53.354,282.617 79.335,282.617" fill="none" stroke="#257a69" stroke-width="1.35"/>
+<rect x="78.475" y="248.433" width="34.4" height="26.66" fill="#268676" stroke="#144e54" stroke-width="1"><title>CH57</title></rect>
+<text x="95.675" y="265.848" font-size="11" fill="white" font-weight="650">57</text>
+<polyline points="23.177,285.52 43.0,285.52 52.701,285.52 52.701,269.933 79.335,269.933" fill="none" stroke="#257a69" stroke-width="1.35"/>
+<rect x="78.475" y="219.408" width="34.4" height="26.66" fill="#268676" stroke="#144e54" stroke-width="1"><title>CH58</title></rect>
+<text x="95.675" y="236.823" font-size="11" fill="white" font-weight="650">58</text>
+<polyline points="23.177,204.25 43.0,204.25 65.773,204.25 65.773,224.568 79.335,224.568" fill="none" stroke="#257a69" stroke-width="1.35"/>
+<rect x="78.475" y="190.383" width="34.4" height="26.66" fill="#268676" stroke="#144e54" stroke-width="1"><title>CH59</title></rect>
+<text x="95.675" y="207.797" font-size="11" fill="white" font-weight="650">59</text>
+<polyline points="23.177,184.04 43.0,184.04 66.426,184.04 66.426,211.883 79.335,211.883" fill="none" stroke="#257a69" stroke-width="1.35"/>
+<rect x="78.475" y="161.357" width="34.4" height="26.66" fill="#268676" stroke="#144e54" stroke-width="1"><title>CH60</title></rect>
+<text x="95.675" y="178.773" font-size="11" fill="white" font-weight="650">60</text>
+<polyline points="23.177,163.615 43.0,163.615 67.08,163.615 67.08,166.517 79.335,166.517" fill="none" stroke="#257a69" stroke-width="1.35"/>
+<rect x="78.475" y="132.332" width="34.4" height="26.66" fill="#268676" stroke="#144e54" stroke-width="1"><title>CH61</title></rect>
+<text x="95.675" y="149.748" font-size="11" fill="white" font-weight="650">61</text>
+<polyline points="23.177,143.405 43.0,143.405 67.734,143.405 67.734,153.832 79.335,153.832" fill="none" stroke="#257a69" stroke-width="1.35"/>
+<rect x="78.475" y="103.308" width="34.4" height="26.66" fill="#268676" stroke="#144e54" stroke-width="1"><title>CH62</title></rect>
+<text x="95.675" y="120.723" font-size="11" fill="white" font-weight="650">62</text>
+<polyline points="23.177,122.98 43.0,122.98 49.433,122.98 49.433,108.468 79.335,108.468" fill="none" stroke="#257a69" stroke-width="1.35"/>
+<rect x="78.475" y="74.283" width="34.4" height="26.66" fill="#268676" stroke="#144e54" stroke-width="1"><title>CH63</title></rect>
+<text x="95.675" y="91.698" font-size="11" fill="white" font-weight="650">63</text>
+<polyline points="23.177,102.77 43.0,102.77 48.779,102.77 48.779,95.782 79.335,95.782" fill="none" stroke="#257a69" stroke-width="1.35"/>
+<rect x="130.075" y="926.65" width="24.725" height="34.4" fill="#b7dbd2" stroke="#5d7d8a" stroke-width="1" stroke-dasharray="5 3"><title>W0</title></rect>
+<text x="142.438" y="947.72" font-size="10" fill="#133849" font-weight="500">W0</text>
+<rect x="130.075" y="810.55" width="24.725" height="34.4" fill="#b7dbd2" stroke="#5d7d8a" stroke-width="1" stroke-dasharray="5 3"><title>W1</title></rect>
+<text x="142.438" y="831.62" font-size="10" fill="#133849" font-weight="500">W1</text>
+<rect x="130.075" y="694.45" width="24.725" height="34.4" fill="#b7dbd2" stroke="#5d7d8a" stroke-width="1" stroke-dasharray="5 3"><title>W2</title></rect>
+<text x="142.438" y="715.52" font-size="10" fill="#133849" font-weight="500">W2</text>
+<rect x="130.075" y="578.35" width="24.725" height="34.4" fill="#b7dbd2" stroke="#5d7d8a" stroke-width="1" stroke-dasharray="5 3"><title>W3</title></rect>
+<text x="142.438" y="599.42" font-size="10" fill="#133849" font-weight="500">W3</text>
+<rect x="130.075" y="462.25" width="24.725" height="34.4" fill="#b7dbd2" stroke="#5d7d8a" stroke-width="1" stroke-dasharray="5 3"><title>W4</title></rect>
+<text x="142.438" y="483.32" font-size="10" fill="#133849" font-weight="500">W4</text>
+<rect x="130.075" y="346.15" width="24.725" height="34.4" fill="#b7dbd2" stroke="#5d7d8a" stroke-width="1" stroke-dasharray="5 3"><title>W5</title></rect>
+<text x="142.438" y="367.22" font-size="10" fill="#133849" font-weight="500">W5</text>
+<rect x="130.075" y="230.05" width="24.725" height="34.4" fill="#b7dbd2" stroke="#5d7d8a" stroke-width="1" stroke-dasharray="5 3"><title>W6</title></rect>
+<text x="142.438" y="251.12" font-size="10" fill="#133849" font-weight="500">W6</text>
+<rect x="130.075" y="113.95" width="24.725" height="34.4" fill="#b7dbd2" stroke="#5d7d8a" stroke-width="1" stroke-dasharray="5 3"><title>W7</title></rect>
+<text x="142.438" y="135.02" font-size="10" fill="#133849" font-weight="500">W7</text>
+<rect x="962.125" y="974.058" width="34.4" height="26.66" fill="#268676" stroke="#144e54" stroke-width="1"><title>CH00</title></rect>
+<text x="979.325" y="991.473" font-size="11" fill="white" font-weight="650">0</text>
+<polyline points="1051.823,972.23 1032.0,972.23 1026.221,972.23 1026.221,979.217 995.665,979.217" fill="none" stroke="#257a69" stroke-width="1.35"/>
+<rect x="962.125" y="945.033" width="34.4" height="26.66" fill="#268676" stroke="#144e54" stroke-width="1"><title>CH01</title></rect>
+<text x="979.325" y="962.447" font-size="11" fill="white" font-weight="650">1</text>
+<polyline points="1051.823,952.02 1032.0,952.02 1025.567,952.02 1025.567,966.532 995.665,966.532" fill="none" stroke="#257a69" stroke-width="1.35"/>
+<rect x="962.125" y="916.008" width="34.4" height="26.66" fill="#268676" stroke="#144e54" stroke-width="1"><title>CH02</title></rect>
+<text x="979.325" y="933.423" font-size="11" fill="white" font-weight="650">2</text>
+<polyline points="1051.823,931.595 1032.0,931.595 1007.266,931.595 1007.266,921.167 995.665,921.167" fill="none" stroke="#257a69" stroke-width="1.35"/>
+<rect x="962.125" y="886.983" width="34.4" height="26.66" fill="#268676" stroke="#144e54" stroke-width="1"><title>CH03</title></rect>
+<text x="979.325" y="904.398" font-size="11" fill="white" font-weight="650">3</text>
+<polyline points="1051.823,911.385 1032.0,911.385 1007.92,911.385 1007.92,908.483 995.665,908.483" fill="none" stroke="#257a69" stroke-width="1.35"/>
+<rect x="962.125" y="857.957" width="34.4" height="26.66" fill="#268676" stroke="#144e54" stroke-width="1"><title>CH04</title></rect>
+<text x="979.325" y="875.373" font-size="11" fill="white" font-weight="650">4</text>
+<polyline points="1051.823,890.96 1032.0,890.96 1008.574,890.96 1008.574,863.117 995.665,863.117" fill="none" stroke="#257a69" stroke-width="1.35"/>
+<rect x="962.125" y="828.932" width="34.4" height="26.66" fill="#268676" stroke="#144e54" stroke-width="1"><title>CH05</title></rect>
+<text x="979.325" y="846.347" font-size="11" fill="white" font-weight="650">5</text>
+<polyline points="1051.823,870.75 1032.0,870.75 1009.227,870.75 1009.227,850.433 995.665,850.433" fill="none" stroke="#257a69" stroke-width="1.35"/>
+<rect x="962.125" y="799.908" width="34.4" height="26.66" fill="#268676" stroke="#144e54" stroke-width="1"><title>CH06</title></rect>
+<text x="979.325" y="817.322" font-size="11" fill="white" font-weight="650">6</text>
+<polyline points="1051.823,789.48 1032.0,789.48 1022.299,789.48 1022.299,805.067 995.665,805.067" fill="none" stroke="#257a69" stroke-width="1.35"/>
+<rect x="962.125" y="770.883" width="34.4" height="26.66" fill="#268676" stroke="#144e54" stroke-width="1"><title>CH07</title></rect>
+<text x="979.325" y="788.298" font-size="11" fill="white" font-weight="650">7</text>
+<polyline points="1051.823,769.055 1032.0,769.055 1021.646,769.055 1021.646,792.383 995.665,792.383" fill="none" stroke="#257a69" stroke-width="1.35"/>
+<rect x="962.125" y="741.857" width="34.4" height="26.66" fill="#268676" stroke="#144e54" stroke-width="1"><title>CH08</title></rect>
+<text x="979.325" y="759.272" font-size="11" fill="white" font-weight="650">8</text>
+<polyline points="1051.823,748.845 1032.0,748.845 1011.188,748.845 1011.188,747.017 995.665,747.017" fill="none" stroke="#257a69" stroke-width="1.35"/>
+<rect x="962.125" y="712.832" width="34.4" height="26.66" fill="#268676" stroke="#144e54" stroke-width="1"><title>CH09</title></rect>
+<text x="979.325" y="730.247" font-size="11" fill="white" font-weight="650">9</text>
+<polyline points="1051.823,728.42 1032.0,728.42 1020.338,728.42 1020.338,734.332 995.665,734.332" fill="none" stroke="#257a69" stroke-width="1.35"/>
+<rect x="962.125" y="683.808" width="34.4" height="26.66" fill="#268676" stroke="#144e54" stroke-width="1"><title>CH10</title></rect>
+<text x="979.325" y="701.222" font-size="11" fill="white" font-weight="650">10</text>
+<polyline points="1051.823,708.21 1032.0,708.21 1012.495,708.21 1012.495,688.967 995.665,688.967" fill="none" stroke="#257a69" stroke-width="1.35"/>
+<rect x="962.125" y="654.783" width="34.4" height="26.66" fill="#268676" stroke="#144e54" stroke-width="1"><title>CH11</title></rect>
+<text x="979.325" y="672.197" font-size="11" fill="white" font-weight="650">11</text>
+<polyline points="1051.823,687.785 1032.0,687.785 1013.149,687.785 1013.149,676.283 995.665,676.283" fill="none" stroke="#257a69" stroke-width="1.35"/>
+<rect x="962.125" y="625.757" width="34.4" height="26.66" fill="#268676" stroke="#144e54" stroke-width="1"><title>CH12</title></rect>
+<text x="979.325" y="643.173" font-size="11" fill="white" font-weight="650">12</text>
+<polyline points="1051.823,667.36 1032.0,667.36 1013.802,667.36 1013.802,630.918 995.665,630.918" fill="none" stroke="#257a69" stroke-width="1.35"/>
+<rect x="962.125" y="596.733" width="34.4" height="26.66" fill="#268676" stroke="#144e54" stroke-width="1"><title>CH13</title></rect>
+<text x="979.325" y="614.148" font-size="11" fill="white" font-weight="650">13</text>
+<polyline points="1051.823,586.09 1032.0,586.09 1017.724,586.09 1017.724,618.233 995.665,618.233" fill="none" stroke="#257a69" stroke-width="1.35"/>
+<rect x="962.125" y="567.707" width="34.4" height="26.66" fill="#268676" stroke="#144e54" stroke-width="1"><title>CH14</title></rect>
+<text x="979.325" y="585.122" font-size="11" fill="white" font-weight="650">14</text>
+<polyline points="1051.823,565.88 1032.0,565.88 1017.07,565.88 1017.07,572.867 995.665,572.867" fill="none" stroke="#257a69" stroke-width="1.35"/>
+<rect x="962.125" y="538.683" width="34.4" height="26.66" fill="#268676" stroke="#144e54" stroke-width="1"><title>CH15</title></rect>
+<text x="979.325" y="556.097" font-size="11" fill="white" font-weight="650">15</text>
+<polyline points="1051.823,545.455 1032.0,545.455 1016.417,545.455 1016.417,560.183 995.665,560.183" fill="none" stroke="#257a69" stroke-width="1.35"/>
+<rect x="962.125" y="509.657" width="34.4" height="26.66" fill="#268676" stroke="#144e54" stroke-width="1"><title>CH16</title></rect>
+<text x="979.325" y="527.073" font-size="11" fill="white" font-weight="650">16</text>
+<polyline points="1051.823,525.245 1032.0,525.245 1016.417,525.245 1016.417,514.817 995.665,514.817" fill="none" stroke="#257a69" stroke-width="1.35"/>
+<rect x="962.125" y="480.632" width="34.4" height="26.66" fill="#268676" stroke="#144e54" stroke-width="1"><title>CH17</title></rect>
+<text x="979.325" y="498.048" font-size="11" fill="white" font-weight="650">17</text>
+<polyline points="1051.823,504.82 1032.0,504.82 1017.07,504.82 1017.07,502.133 995.665,502.133" fill="none" stroke="#257a69" stroke-width="1.35"/>
+<rect x="962.125" y="451.607" width="34.4" height="26.66" fill="#268676" stroke="#144e54" stroke-width="1"><title>CH18</title></rect>
+<text x="979.325" y="469.022" font-size="11" fill="white" font-weight="650">18</text>
+<polyline points="1051.823,484.61 1032.0,484.61 1017.724,484.61 1017.724,456.767 995.665,456.767" fill="none" stroke="#257a69" stroke-width="1.35"/>
+<rect x="962.125" y="422.582" width="34.4" height="26.66" fill="#268676" stroke="#144e54" stroke-width="1"><title>CH19</title></rect>
+<text x="979.325" y="439.998" font-size="11" fill="white" font-weight="650">19</text>
+<polyline points="1051.823,403.34 1032.0,403.34 1013.802,403.34 1013.802,444.083 995.665,444.083" fill="none" stroke="#257a69" stroke-width="1.35"/>
+<rect x="962.125" y="393.557" width="34.4" height="26.66" fill="#268676" stroke="#144e54" stroke-width="1"><title>CH20</title></rect>
+<text x="979.325" y="410.973" font-size="11" fill="white" font-weight="650">20</text>
+<polyline points="1051.823,382.915 1032.0,382.915 1013.149,382.915 1013.149,398.717 995.665,398.717" fill="none" stroke="#257a69" stroke-width="1.35"/>
+<rect x="962.125" y="364.533" width="34.4" height="26.66" fill="#268676" stroke="#144e54" stroke-width="1"><title>CH21</title></rect>
+<text x="979.325" y="381.948" font-size="11" fill="white" font-weight="650">21</text>
+<polyline points="1051.823,362.49 1032.0,362.49 1012.495,362.49 1012.495,386.033 995.665,386.033" fill="none" stroke="#257a69" stroke-width="1.35"/>
+<rect x="962.125" y="335.508" width="34.4" height="26.66" fill="#268676" stroke="#144e54" stroke-width="1"><title>CH22</title></rect>
+<text x="979.325" y="352.923" font-size="11" fill="white" font-weight="650">22</text>
+<polyline points="1051.823,342.28 1032.0,342.28 1020.338,342.28 1020.338,340.667 995.665,340.667" fill="none" stroke="#257a69" stroke-width="1.35"/>
+<rect x="962.125" y="306.483" width="34.4" height="26.66" fill="#268676" stroke="#144e54" stroke-width="1"><title>CH23</title></rect>
+<text x="979.325" y="323.897" font-size="11" fill="white" font-weight="650">23</text>
+<polyline points="1051.823,321.855 1032.0,321.855 1011.188,321.855 1011.188,327.983 995.665,327.983" fill="none" stroke="#257a69" stroke-width="1.35"/>
+<rect x="962.125" y="277.458" width="34.4" height="26.66" fill="#268676" stroke="#144e54" stroke-width="1"><title>CH24</title></rect>
+<text x="979.325" y="294.873" font-size="11" fill="white" font-weight="650">24</text>
+<polyline points="1051.823,301.645 1032.0,301.645 1021.646,301.645 1021.646,282.617 995.665,282.617" fill="none" stroke="#257a69" stroke-width="1.35"/>
+<rect x="962.125" y="248.433" width="34.4" height="26.66" fill="#268676" stroke="#144e54" stroke-width="1"><title>CH25</title></rect>
+<text x="979.325" y="265.848" font-size="11" fill="white" font-weight="650">25</text>
+<polyline points="1051.823,281.22 1032.0,281.22 1022.299,281.22 1022.299,269.933 995.665,269.933" fill="none" stroke="#257a69" stroke-width="1.35"/>
+<rect x="962.125" y="219.408" width="34.4" height="26.66" fill="#268676" stroke="#144e54" stroke-width="1"><title>CH26</title></rect>
+<text x="979.325" y="236.823" font-size="11" fill="white" font-weight="650">26</text>
+<polyline points="1051.823,199.95 1032.0,199.95 1009.227,199.95 1009.227,224.568 995.665,224.568" fill="none" stroke="#257a69" stroke-width="1.35"/>
+<rect x="962.125" y="190.383" width="34.4" height="26.66" fill="#268676" stroke="#144e54" stroke-width="1"><title>CH27</title></rect>
+<text x="979.325" y="207.797" font-size="11" fill="white" font-weight="650">27</text>
+<polyline points="1051.823,179.74 1032.0,179.74 1008.574,179.74 1008.574,211.883 995.665,211.883" fill="none" stroke="#257a69" stroke-width="1.35"/>
+<rect x="962.125" y="161.357" width="34.4" height="26.66" fill="#268676" stroke="#144e54" stroke-width="1"><title>CH28</title></rect>
+<text x="979.325" y="178.773" font-size="11" fill="white" font-weight="650">28</text>
+<polyline points="1051.823,159.315 1032.0,159.315 1007.92,159.315 1007.92,166.517 995.665,166.517" fill="none" stroke="#257a69" stroke-width="1.35"/>
+<rect x="962.125" y="132.332" width="34.4" height="26.66" fill="#268676" stroke="#144e54" stroke-width="1"><title>CH29</title></rect>
+<text x="979.325" y="149.748" font-size="11" fill="white" font-weight="650">29</text>
+<polyline points="1051.823,139.105 1032.0,139.105 1007.266,139.105 1007.266,153.832 995.665,153.832" fill="none" stroke="#257a69" stroke-width="1.35"/>
+<rect x="962.125" y="103.308" width="34.4" height="26.66" fill="#268676" stroke="#144e54" stroke-width="1"><title>CH30</title></rect>
+<text x="979.325" y="120.723" font-size="11" fill="white" font-weight="650">30</text>
+<polyline points="1051.823,118.68 1032.0,118.68 1025.567,118.68 1025.567,108.468 995.665,108.468" fill="none" stroke="#257a69" stroke-width="1.35"/>
+<rect x="962.125" y="74.283" width="34.4" height="26.66" fill="#268676" stroke="#144e54" stroke-width="1"><title>CH31</title></rect>
+<text x="979.325" y="91.698" font-size="11" fill="white" font-weight="650">31</text>
+<polyline points="1051.823,98.47 1032.0,98.47 1026.221,98.47 1026.221,95.782 995.665,95.782" fill="none" stroke="#257a69" stroke-width="1.35"/>
+<rect x="920.2" y="926.65" width="24.725" height="34.4" fill="#b7dbd2" stroke="#5d7d8a" stroke-width="1" stroke-dasharray="5 3"><title>E0</title></rect>
+<text x="932.563" y="947.72" font-size="10" fill="#133849" font-weight="500">E0</text>
+<rect x="920.2" y="810.55" width="24.725" height="34.4" fill="#b7dbd2" stroke="#5d7d8a" stroke-width="1" stroke-dasharray="5 3"><title>E1</title></rect>
+<text x="932.563" y="831.62" font-size="10" fill="#133849" font-weight="500">E1</text>
+<rect x="920.2" y="694.45" width="24.725" height="34.4" fill="#b7dbd2" stroke="#5d7d8a" stroke-width="1" stroke-dasharray="5 3"><title>E2</title></rect>
+<text x="932.563" y="715.52" font-size="10" fill="#133849" font-weight="500">E2</text>
+<rect x="920.2" y="578.35" width="24.725" height="34.4" fill="#b7dbd2" stroke="#5d7d8a" stroke-width="1" stroke-dasharray="5 3"><title>E3</title></rect>
+<text x="932.563" y="599.42" font-size="10" fill="#133849" font-weight="500">E3</text>
+<rect x="920.2" y="462.25" width="24.725" height="34.4" fill="#b7dbd2" stroke="#5d7d8a" stroke-width="1" stroke-dasharray="5 3"><title>E4</title></rect>
+<text x="932.563" y="483.32" font-size="10" fill="#133849" font-weight="500">E4</text>
+<rect x="920.2" y="346.15" width="24.725" height="34.4" fill="#b7dbd2" stroke="#5d7d8a" stroke-width="1" stroke-dasharray="5 3"><title>E5</title></rect>
+<text x="932.563" y="367.22" font-size="10" fill="#133849" font-weight="500">E5</text>
+<rect x="920.2" y="230.05" width="24.725" height="34.4" fill="#b7dbd2" stroke="#5d7d8a" stroke-width="1" stroke-dasharray="5 3"><title>E6</title></rect>
+<text x="932.563" y="251.12" font-size="10" fill="#133849" font-weight="500">E6</text>
+<rect x="920.2" y="113.95" width="24.725" height="34.4" fill="#b7dbd2" stroke="#5d7d8a" stroke-width="1" stroke-dasharray="5 3"><title>E7</title></rect>
+<text x="932.563" y="135.02" font-size="10" fill="#133849" font-weight="500">E7</text>
+<rect x="491.92" y="479.02" width="91.16" height="116.96" fill="#484479" stroke="#144e54" stroke-width="1"><title>Phase</title></rect>
+<text x="537.5" y="535.35" font-size="15" fill="white" font-weight="700">Timing</text>
+<text x="537.5" y="559.0" font-size="13" fill="white" font-weight="500">6 edges</text>
+<rect x="514.28" y="323.36" width="46.44" height="50.74" fill="#dea953" stroke="#144e54" stroke-width="1"><title>Reference</title></rect>
+<text x="537.5" y="353.89" font-size="13" fill="#133849" font-weight="500">Bias</text>
+<rect x="341.618" y="961.962" width="34.434" height="20.588" fill="#3365a1" stroke="#144e54" stroke-width="1"><title>B0</title></rect>
+<text x="358.835" y="976.53" font-size="12" fill="white" font-weight="600">B0</text>
+<rect x="454.493" y="961.962" width="34.434" height="20.588" fill="#3365a1" stroke="#144e54" stroke-width="1"><title>B1</title></rect>
+<text x="471.71" y="976.53" font-size="12" fill="white" font-weight="600">B1</text>
+<rect x="567.368" y="961.962" width="34.434" height="20.588" fill="#3365a1" stroke="#144e54" stroke-width="1"><title>B2</title></rect>
+<text x="584.585" y="976.53" font-size="12" fill="white" font-weight="600">B2</text>
+<rect x="680.243" y="961.962" width="34.434" height="20.588" fill="#3365a1" stroke="#144e54" stroke-width="1"><title>B3</title></rect>
+<text x="697.46" y="976.53" font-size="12" fill="white" font-weight="600">B3</text>
+<rect x="331.1" y="89.44" width="34.4" height="26.66" fill="#f1c5a8" stroke="#144e54" stroke-width="1"><title>Independent channel</title></rect>
+<rect x="180.6" y="97.18" width="18.06" height="14.62" fill="#f1c5a8" stroke="#144e54" stroke-width="1"><title>Amplifier</title></rect>
+<rect x="309.6" y="98.04" width="10.32" height="13.76" fill="#f1c5a8" stroke="#144e54" stroke-width="1"><title>Comparator</title></rect>
+<rect x="752.5" y="103.2" width="6.88" height="8.6" fill="#f1c5a8" stroke="#144e54" stroke-width="1"><title>Current steering</title></rect>
+<rect x="391.3" y="108.79" width="4.3" height="3.01" fill="#f1c5a8" stroke="#144e54" stroke-width="1"><title>External phase control</title></rect>
+<rect x="175.225" y="159.1" width="230.05" height="92.45" fill="#f1c5a8" stroke="#5d7d8a" stroke-width="1" stroke-dasharray="5 3"><title>Test monitors</title></rect>
+<text x="290.25" y="209.625" font-size="16" fill="#133849" font-weight="500">Test monitors</text>
+<rect x="434.3" y="109.65" width="197.8" height="101.05" fill="#f1c5a8" stroke="#5d7d8a" stroke-width="1" stroke-dasharray="5 3"><title>Pulse override</title></rect>
+<text x="533.2" y="164.475" font-size="14" fill="#133849" font-weight="500">Pulse override</text>
+<rect x="655.75" y="156.95" width="193.5" height="79.55" fill="#f1c5a8" stroke="#5d7d8a" stroke-width="1" stroke-dasharray="5 3"><title>Component tests</title></rect>
+<text x="752.5" y="201.025" font-size="14" fill="#133849" font-weight="500">Component tests</text>
+<rect x="606.3" y="290.25" width="118.25" height="139.75" fill="#dea953" stroke="#5d7d8a" stroke-width="1" stroke-dasharray="5 3"><title>Reference trims</title></rect>
+<text x="665.425" y="364.425" font-size="14" fill="#133849" font-weight="500">DAC option</text>
+<rect x="356.9" y="744.975" width="361.2" height="153.725" fill="#b1cde2" stroke="#5d7d8a" stroke-width="1" stroke-dasharray="5 3"><title>Configuration and test control</title></rect>
+<text x="537.5" y="826.138" font-size="16" fill="#133849" font-weight="500">Configuration · test control</text>
+<rect x="199.95" y="305.3" width="49.45" height="636.4" fill="#d6e5f1" stroke="#5d7d8a" stroke-width="1" stroke-dasharray="5 3"><title>W capture access</title></rect>
+<text transform="translate(224.675,623.5) rotate(-90)" fill="#224660" font-size="16">EVENT escape · static controls</text>
+<rect x="825.6" y="305.3" width="49.45" height="636.4" fill="#d6e5f1" stroke="#5d7d8a" stroke-width="1" stroke-dasharray="5 3"><title>E capture access</title></rect>
+<text transform="translate(850.325,623.5) rotate(-90)" fill="#224660" font-size="16">EVENT escape · static controls</text>
+<rect x="255.85" y="914.18" width="52.675" height="70.52" fill="#b1cde2" stroke="#5d7d8a" stroke-width="1" stroke-dasharray="5 3"><title>Master clock</title></rect>
+<text x="282.188" y="943.85" font-size="14" fill="#133849" font-weight="500">CLK</text>
+<text x="282.188" y="966.425" font-size="13" fill="#133849" font-weight="500">÷5</text>
+<text x="537.5" y="64.5" font-size="18" fill="#914628" font-weight="650">N   /   independent timing and analog test access</text>
+<text x="537.5" y="290.25" font-size="16" fill="#835716" font-weight="500">Five external masters</text>
+<text x="537.5" y="436.45" font-size="16" fill="#835716" font-weight="500">Quiet references</text>
+<text x="537.5" y="636.4" font-size="16" fill="#534a83" font-weight="500">Matched phase launch</text>
+<text x="537.5" y="937.4" font-size="16" fill="#26518d" font-weight="650">Four 16-bit digital slices</text>
+<text x="537.5" y="1034.15" font-size="17" fill="#26518d" font-weight="650">S   /   data, checks, clock in and slow control</text>
+<text x="537.5" y="1118.0" font-size="17" fill="#133849" font-weight="500">Solid outlines show placed masters. Dashed outlines reserve implementation space.</text>
+<text x="537.5" y="1148.1" font-size="17" fill="#133849" font-weight="500">Solid green paths are routed inputs. Dashed lines show proposed distribution corridors.</text>
+</svg>

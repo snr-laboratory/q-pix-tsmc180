@@ -1,0 +1,293 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="2850" height="1750" version="1.1">
+<style type="text/css">
+.l0{
+  fill: #ffffff;
+  stroke: #ffffff;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width: 0.6;
+}
+.l1{
+  fill: #0099cc;
+  stroke: #0099cc;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width: 0.6;
+}
+.l2{
+  fill: #aaaaaa; fill-opacity: 0.2;
+  stroke: #aaaaaa;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width: 0.6;
+}
+.l3{
+  fill: #222222; fill-opacity: 0.5;
+  stroke: #222222;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width: 0.6;
+}
+.l4{
+  fill: #229900;
+  stroke: #229900;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width: 0.6;
+}
+.l5{
+  fill: #bb2200;
+  stroke: #bb2200;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width: 0.6;
+}
+.l6{
+  fill: #0066cc; fill-opacity: 0.5;
+  stroke: #0066cc;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width: 0.6;
+}
+.l7{
+  fill: #ff0000; fill-opacity: 0.5;
+  stroke: #ff0000;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width: 0.6;
+}
+.l8{
+  fill: #888800; fill-opacity: 0.5;
+  stroke: #888800;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width: 0.6;
+}
+.l9{
+  fill: #00aaaa; fill-opacity: 0.5;
+  stroke: #00aaaa;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width: 0.6;
+}
+.l10{
+  fill: #880088;
+  stroke: #880088;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width: 0.6;
+}
+.l11{
+  fill: #00ff00; fill-opacity: 0.5;
+  stroke: #00ff00;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width: 0.6;
+}
+.l12{
+  fill: #0000cc; fill-opacity: 0.5;
+  stroke: #0000cc;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width: 0.6;
+}
+.l13{
+  fill: #666600; fill-opacity: 0.5;
+  stroke: #666600;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width: 0.6;
+}
+.l14{
+  fill: #557755; fill-opacity: 0.2;
+  stroke: #557755;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width: 0.6;
+}
+.l15{
+  fill: #aa2222; fill-opacity: 0.5;
+  stroke: #aa2222;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width: 0.6;
+}
+.l16{
+  fill: #7ccc40; fill-opacity: 0.5;
+  stroke: #7ccc40;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width: 0.6;
+}
+.l17{
+  fill: #00ffcc; fill-opacity: 0.2;
+  stroke: #00ffcc;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width: 0.6;
+}
+.l18{
+  fill: #ce0097; fill-opacity: 0.5;
+  stroke: #ce0097;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width: 0.6;
+}
+.l19{
+  fill: #d2d46b; fill-opacity: 0.2;
+  stroke: #d2d46b;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width: 0.6;
+}
+.l20{
+  fill: #ef6158; fill-opacity: 0.2;
+  stroke: #ef6158;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width: 0.6;
+}
+.l21{
+  fill: #fdb200; fill-opacity: 0.2;
+  stroke: #fdb200;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width: 0.6;
+}
+text {font-family: Sans-Serif;}
+</style>
+<rect class="l0" x="0" y="0" width="2850" height="1750"/>
+<path class="l4" stroke-dasharray="7.34141,7.34141" style="fill:none;" d="M42.75 48.9907L2807.25 48.9907L2807.25 1723.75L42.75 1723.75L42.75 48.9907z"/>
+<path class="l4" d="M765.42 530.771L765.42 588.126"/>
+<path class="l4" d="M765.42 611.067L765.42 668.422"/>
+<path class="l4" d="M719.536 588.126L811.304 588.126"/>
+<path class="l4" d="M719.536 611.067L811.304 611.067"/>
+<path class="l4" d="M765.42 1207.56L765.42 1264.91"/>
+<path class="l4" d="M765.42 1287.85L765.42 1345.21"/>
+<path class="l4" d="M719.536 1264.91L811.304 1264.91"/>
+<path class="l4" d="M719.536 1287.85L811.304 1287.85"/>
+<path class="l4" d="M1189.85 1207.56L1189.85 1264.91"/>
+<path class="l4" d="M1189.85 1287.85L1189.85 1345.21"/>
+<path class="l4" d="M1143.96 1264.91L1235.73 1264.91"/>
+<path class="l4" d="M1143.96 1287.85L1235.73 1287.85"/>
+<path class="l4" d="M1614.27 1207.56L1614.27 1264.91"/>
+<path class="l4" d="M1614.27 1287.85L1614.27 1345.21"/>
+<path class="l4" d="M1568.39 1264.91L1660.15 1264.91"/>
+<path class="l4" d="M1568.39 1287.85L1660.15 1287.85"/>
+<path class="l4" d="M2038.7 1207.56L2038.7 1264.91"/>
+<path class="l4" d="M2038.7 1287.85L2038.7 1345.21"/>
+<path class="l4" d="M1992.81 1264.91L2084.58 1264.91"/>
+<path class="l4" d="M1992.81 1287.85L2084.58 1287.85"/>
+<path class="l4" d="M2463.12 1207.56L2463.12 1264.91"/>
+<path class="l4" d="M2463.12 1287.85L2463.12 1345.21"/>
+<path class="l4" d="M2417.24 1264.91L2509.01 1264.91"/>
+<path class="l4" d="M2417.24 1287.85L2509.01 1287.85"/>
+<path class="l5" d="M337.41 433.268L340.995 433.268"/>
+<path class="l5" d="M325.222 427.532L320.921 433.268L325.222 439.003L333.109 439.003L337.41 433.268L333.109 427.532L325.222 427.532"/>
+<path class="l5" d="M339.561 431.834L342.429 431.834L342.429 434.702L339.561 434.702L339.561 431.834z"/>
+<path class="l5" d="M337.41 771.661L340.995 771.661"/>
+<path class="l5" d="M325.222 765.925L320.921 771.661L325.222 777.396L333.109 777.396L337.41 771.661L333.109 765.925L325.222 765.925"/>
+<path class="l5" d="M339.561 770.227L342.429 770.227L342.429 773.095L339.561 773.095L339.561 770.227z"/>
+<path class="l5" d="M762.552 527.903L768.288 527.903L768.288 533.638L762.552 533.638L762.552 527.903z"/>
+<path class="l5" d="M762.552 665.554L768.288 665.554L768.288 671.29L762.552 671.29L762.552 665.554z"/>
+<path class="l5" d="M337.41 1110.05L340.995 1110.05"/>
+<path class="l5" d="M325.222 1104.32L320.921 1110.05L325.222 1115.79L333.109 1115.79L337.41 1110.05L333.109 1104.32L325.222 1104.32"/>
+<path class="l5" d="M339.561 1108.62L342.429 1108.62L342.429 1111.49L339.561 1111.49L339.561 1108.62z"/>
+<path class="l5" d="M337.41 1448.45L340.995 1448.45"/>
+<path class="l5" d="M325.222 1442.71L320.921 1448.45L325.222 1454.18L333.109 1454.18L337.41 1448.45L333.109 1442.71L325.222 1442.71"/>
+<path class="l5" d="M339.561 1447.01L342.429 1447.01L342.429 1449.88L339.561 1449.88L339.561 1447.01z"/>
+<path class="l5" d="M762.552 1204.69L768.288 1204.69L768.288 1210.42L762.552 1210.42L762.552 1204.69z"/>
+<path class="l5" d="M762.552 1342.34L768.288 1342.34L768.288 1348.08L762.552 1348.08L762.552 1342.34z"/>
+<path class="l5" d="M1186.98 1204.69L1192.71 1204.69L1192.71 1210.42L1186.98 1210.42L1186.98 1204.69z"/>
+<path class="l5" d="M1186.98 1342.34L1192.71 1342.34L1192.71 1348.08L1186.98 1348.08L1186.98 1342.34z"/>
+<path class="l5" d="M1611.4 1204.69L1617.14 1204.69L1617.14 1210.42L1611.4 1210.42L1611.4 1204.69z"/>
+<path class="l5" d="M1611.4 1342.34L1617.14 1342.34L1617.14 1348.08L1611.4 1348.08L1611.4 1342.34z"/>
+<path class="l5" d="M2035.83 1204.69L2041.56 1204.69L2041.56 1210.42L2035.83 1210.42L2035.83 1204.69z"/>
+<path class="l5" d="M2035.83 1342.34L2041.56 1342.34L2041.56 1348.08L2035.83 1348.08L2035.83 1342.34z"/>
+<path class="l5" d="M2460.25 1204.69L2465.99 1204.69L2465.99 1210.42L2460.25 1210.42L2460.25 1204.69z"/>
+<path class="l5" d="M2460.25 1342.34L2465.99 1342.34L2465.99 1348.08L2460.25 1348.08L2460.25 1342.34z"/>
+<text fill="#0099cc"  xml:space="preserve" font-size="19.6842" transform="translate(265.232, 439.317)" >AVDD</text>
+<text fill="#0099cc"  xml:space="preserve" font-size="19.6842" transform="translate(271.232, 777.71)" >AVSS</text>
+<text fill="#222222"  xml:space="preserve" font-size="19.0877" transform="translate(831.952, 517.131)" >XCANALOG</text>
+<text fill="#222222"  xml:space="preserve" font-size="15.5087" transform="translate(831.952, 588.442)" >24 × 20 µm</text>
+<text fill="#222222"  xml:space="preserve" font-size="15.5087" transform="translate(831.952, 664.151)" >552 plates</text>
+<text fill="#0099cc"  xml:space="preserve" font-size="19.6842" transform="translate(264.232, 1116.1)" >DVDD</text>
+<text fill="#0099cc"  xml:space="preserve" font-size="19.6842" transform="translate(270.232, 1454.5)" >DVSS</text>
+<text fill="#222222"  xml:space="preserve" font-size="19.0877" transform="translate(831.952, 1193.92)" >XCSTORE0</text>
+<text fill="#222222"  xml:space="preserve" font-size="15.5087" transform="translate(831.952, 1265.23)" >20 × 8 µm</text>
+<text fill="#222222"  xml:space="preserve" font-size="15.5087" transform="translate(831.952, 1340.94)" >110 plates</text>
+<text fill="#222222"  xml:space="preserve" font-size="19.0877" transform="translate(1256.38, 1193.92)" >XCSTORE1</text>
+<text fill="#222222"  xml:space="preserve" font-size="15.5087" transform="translate(1256.38, 1265.23)" >20 × 12 µm</text>
+<text fill="#222222"  xml:space="preserve" font-size="15.5087" transform="translate(1256.38, 1340.94)" >41 plates</text>
+<text fill="#222222"  xml:space="preserve" font-size="19.0877" transform="translate(1680.8, 1193.92)" >XCSTORE2</text>
+<text fill="#222222"  xml:space="preserve" font-size="15.5087" transform="translate(1680.8, 1265.23)" >20 × 16 µm</text>
+<text fill="#222222"  xml:space="preserve" font-size="15.5087" transform="translate(1680.8, 1340.94)" >109 plates</text>
+<text fill="#222222"  xml:space="preserve" font-size="19.0877" transform="translate(2105.23, 1193.92)" >XCSTORE3</text>
+<text fill="#222222"  xml:space="preserve" font-size="15.5087" transform="translate(2105.23, 1265.23)" >20 × 20 µm</text>
+<text fill="#222222"  xml:space="preserve" font-size="15.5087" transform="translate(2105.23, 1340.94)" >54 plates</text>
+<text fill="#222222"  xml:space="preserve" font-size="19.0877" transform="translate(2529.65, 1193.92)" >XCSTORE4</text>
+<text fill="#222222"  xml:space="preserve" font-size="15.5087" transform="translate(2529.65, 1265.23)" >26 × 20 µm</text>
+<text fill="#222222"  xml:space="preserve" font-size="15.5087" transform="translate(2529.65, 1340.94)" >331 plates</text>
+<path class="l1" d="M340.995 433.268L765.42 433.268"/>
+<path class="l1" d="M340.995 771.661L765.42 771.661"/>
+<path class="l1" d="M765.42 433.268L765.42 530.771"/>
+<path class="l1" d="M765.42 668.422L765.42 771.661"/>
+<path class="l1" d="M340.995 1110.05L765.42 1110.05"/>
+<path class="l1" d="M340.995 1448.45L765.42 1448.45"/>
+<path class="l1" d="M765.42 1110.05L765.42 1207.56"/>
+<path class="l1" d="M765.42 1345.21L765.42 1448.45"/>
+<path class="l1" d="M765.42 1110.05L1189.85 1110.05"/>
+<path class="l1" d="M765.42 1448.45L1189.85 1448.45"/>
+<path class="l1" d="M1189.85 1110.05L1189.85 1207.56"/>
+<path class="l1" d="M1189.85 1345.21L1189.85 1448.45"/>
+<path class="l1" d="M1189.85 1110.05L1614.27 1110.05"/>
+<path class="l1" d="M1189.85 1448.45L1614.27 1448.45"/>
+<path class="l1" d="M1614.27 1110.05L1614.27 1207.56"/>
+<path class="l1" d="M1614.27 1345.21L1614.27 1448.45"/>
+<path class="l1" d="M1614.27 1110.05L2038.7 1110.05"/>
+<path class="l1" d="M1614.27 1448.45L2038.7 1448.45"/>
+<path class="l1" d="M2038.7 1110.05L2038.7 1207.56"/>
+<path class="l1" d="M2038.7 1345.21L2038.7 1448.45"/>
+<path class="l1" d="M2038.7 1110.05L2463.12 1110.05"/>
+<path class="l1" d="M2038.7 1448.45L2463.12 1448.45"/>
+<path class="l1" d="M2463.12 1110.05L2463.12 1207.56"/>
+<path class="l1" d="M2463.12 1345.21L2463.12 1448.45"/>
+<circle class="l1" cx="765.42" cy="1110.05" r="4.24425"/>
+<circle class="l1" cx="765.42" cy="1448.45" r="4.24425"/>
+<circle class="l1" cx="765.42" cy="1110.05" r="4.24425"/>
+<circle class="l1" cx="1189.85" cy="1110.05" r="4.24425"/>
+<circle class="l1" cx="765.42" cy="1448.45" r="4.24425"/>
+<circle class="l1" cx="765.42" cy="1110.05" r="4.24425"/>
+<circle class="l1" cx="765.42" cy="1448.45" r="4.24425"/>
+<circle class="l1" cx="1189.85" cy="1448.45" r="4.24425"/>
+<circle class="l1" cx="1189.85" cy="1110.05" r="4.24425"/>
+<circle class="l1" cx="1614.27" cy="1110.05" r="4.24425"/>
+<circle class="l1" cx="1189.85" cy="1448.45" r="4.24425"/>
+<circle class="l1" cx="1189.85" cy="1110.05" r="4.24425"/>
+<circle class="l1" cx="1189.85" cy="1448.45" r="4.24425"/>
+<circle class="l1" cx="1614.27" cy="1448.45" r="4.24425"/>
+<circle class="l1" cx="1614.27" cy="1110.05" r="4.24425"/>
+<circle class="l1" cx="2038.7" cy="1110.05" r="4.24425"/>
+<circle class="l1" cx="1614.27" cy="1448.45" r="4.24425"/>
+<circle class="l1" cx="1614.27" cy="1110.05" r="4.24425"/>
+<circle class="l1" cx="1614.27" cy="1448.45" r="4.24425"/>
+<circle class="l1" cx="2038.7" cy="1448.45" r="4.24425"/>
+<circle class="l1" cx="2038.7" cy="1110.05" r="4.24425"/>
+<circle class="l1" cx="2038.7" cy="1448.45" r="4.24425"/>
+<circle class="l1" cx="2038.7" cy="1110.05" r="4.24425"/>
+<circle class="l1" cx="2038.7" cy="1448.45" r="4.24425"/>
+<text fill="#222222"  xml:space="preserve" font-size="37.5788" transform="translate(111.576, 134.732)" >Q-Pix   /   64 channels    •    Local MIM bypass</text>
+<text fill="#222222"  xml:space="preserve" font-size="20.2806" transform="translate(111.576, 227.999)" >Each branch combines equal-sized plates on the same pair of rails. All M5 bottom electrodes face the local return.</text>
+<text fill="#222222"  xml:space="preserve" font-size="28.035" transform="translate(117.311, 326.807)" >01     Analog front-end banks</text>
+<text fill="#222222"  xml:space="preserve" font-size="16.1052" transform="translate(708.065, 822.991)" >W   276    E   276</text>
+<text fill="#222222"  xml:space="preserve" font-size="22.0701" transform="translate(1126.76, 533.604)" >W and E     matched supply corridors beside the two banks</text>
+<text fill="#222222"  xml:space="preserve" font-size="22.0701" transform="translate(1126.76, 619.636)" >R and C      MIM over available digital routing windows</text>
+<text fill="#222222"  xml:space="preserve" font-size="18.4912" transform="translate(1126.76, 702.419)" >No input connection or shared return between domains.</text>
+<text fill="#222222"  xml:space="preserve" font-size="28.035" transform="translate(117.311, 1003.59)" >02     Digital readout and controller</text>
+<text fill="#222222"  xml:space="preserve" font-size="16.1052" transform="translate(708.065, 1499.78)" >R   101    C   9</text>
+<text fill="#222222"  xml:space="preserve" font-size="16.1052" transform="translate(1132.49, 1499.78)" >R   34    C   7</text>
+<text fill="#222222"  xml:space="preserve" font-size="16.1052" transform="translate(1556.92, 1499.78)" >R   106    C   3</text>
+<text fill="#222222"  xml:space="preserve" font-size="16.1052" transform="translate(1981.34, 1499.78)" >R   52    C   2</text>
+<text fill="#222222"  xml:space="preserve" font-size="16.1052" transform="translate(2405.77, 1499.78)" >R   266    C   65</text>
+<text fill="#222222"  xml:space="preserve" font-size="20.2806" transform="translate(116.164, 1625.16)" >Top-level MIM only. Standard-cell decaps and local three-terminal MIM remain in their respective subcircuits.</text>
+</svg>

@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 670" role="img" aria-labelledby="title desc">
+<title id="title">The journey of block 52 in the C-67 replay</title>
+<desc id="desc">A common counter tags 32 decisions from each channel. Channels 15 and 19 have six and three returns. The scan writes two records in increasing channel order to a shared FIFO. The wire sends the records later. The FPGA places all nine returns back at their sample times.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="7" refX="7.5" refY="3.5" orient="auto"><path d="M0 0L8 3.5L0 7Z" fill="#315a76"/></marker></defs>
+<style>
+text{font:16px system-ui,sans-serif;fill:#1a384d}.cap{font-size:14px;font-weight:bold;letter-spacing:1.5px;fill:#517086}.title{font:bold 23px system-ui,sans-serif}.label{font-size:16px;font-weight:bold}.yes{font-weight:bold;fill:#116f65}.no{fill:#6d7e86}.note{font-size:15px;fill:#496070}.num{font:17px monospace}.one{fill:#13796f}.zero{fill:#d9e5e9}.arrow{fill:none;stroke:#315a76;stroke-width:2.3;marker-end:url(#arrow)}.frame{fill:white;stroke:#b0c6cf;stroke-width:1.4}.center{text-anchor:middle}
+</style>
+<rect width="1120" height="670" rx="8" fill="#f4f8fa"/>
+<text x="32" y="35" class="cap">01   SAMPLE ALL 64 CHANNELS TOGETHER</text>
+<text x="32" y="68" class="title">Block 52    ·    166.4 to 169.6 µs    ·    one decision every 100 ns</text>
+<text x="32" y="95" class="note">Three rows shown. A filled cell requests one charge return. The leftmost tick is bit 0.</text>
+<rect x="30" y="112" width="1060" height="176" rx="7" class="frame"/>
+<text x="46" y="144" class="note">Tick</text>
+<text x="142.5" y="144" class="center note">0</text>
+<text x="161.5" y="144" class="center note">1</text>
+<text x="180.5" y="144" class="center note">2</text>
+<text x="199.5" y="144" class="center note">3</text>
+<text x="256.5" y="144" class="center note">6</text>
+<text x="275.5" y="144" class="center note">7</text>
+<text x="294.5" y="144" class="center note">8</text>
+<text x="370.5" y="144" class="center note">12</text>
+<text x="446.5" y="144" class="center note">16</text>
+<text x="522.5" y="144" class="center note">20</text>
+<text x="598.5" y="144" class="center note">24</text>
+<text x="693.5" y="144" class="center note">29</text>
+
+<text x="731.5" y="144" class="center note">31</text>
+<text x="754" y="144" class="note">Time bitmap</text>
+<text x="899" y="144" class="note">Scan result</text>
+<text x="46" y="181" class="label">AIN 15</text>
+<rect x="134" y="164" width="17" height="24" rx="2" class="zero"/>
+<rect x="153" y="164" width="17" height="24" rx="2" class="one"/>
+<rect x="172" y="164" width="17" height="24" rx="2" class="one"/>
+<rect x="191" y="164" width="17" height="24" rx="2" class="one"/>
+<rect x="210" y="164" width="17" height="24" rx="2" class="zero"/>
+<rect x="229" y="164" width="17" height="24" rx="2" class="zero"/>
+<rect x="248" y="164" width="17" height="24" rx="2" class="zero"/>
+<rect x="267" y="164" width="17" height="24" rx="2" class="zero"/>
+<rect x="286" y="164" width="17" height="24" rx="2" class="zero"/>
+<rect x="305" y="164" width="17" height="24" rx="2" class="zero"/>
+<rect x="324" y="164" width="17" height="24" rx="2" class="zero"/>
+<rect x="343" y="164" width="17" height="24" rx="2" class="zero"/>
+<rect x="362" y="164" width="17" height="24" rx="2" class="zero"/>
+<rect x="381" y="164" width="17" height="24" rx="2" class="zero"/>
+<rect x="400" y="164" width="17" height="24" rx="2" class="zero"/>
+<rect x="419" y="164" width="17" height="24" rx="2" class="zero"/>
+<rect x="438" y="164" width="17" height="24" rx="2" class="zero"/>
+<rect x="457" y="164" width="17" height="24" rx="2" class="zero"/>
+<rect x="476" y="164" width="17" height="24" rx="2" class="zero"/>
+<rect x="495" y="164" width="17" height="24" rx="2" class="zero"/>
+<rect x="514" y="164" width="17" height="24" rx="2" class="zero"/>
+<rect x="533" y="164" width="17" height="24" rx="2" class="zero"/>
+<rect x="552" y="164" width="17" height="24" rx="2" class="zero"/>
+<rect x="571" y="164" width="17" height="24" rx="2" class="zero"/>
+<rect x="590" y="164" width="17" height="24" rx="2" class="zero"/>
+<rect x="609" y="164" width="17" height="24" rx="2" class="zero"/>
+<rect x="628" y="164" width="17" height="24" rx="2" class="zero"/>
+<rect x="647" y="164" width="17" height="24" rx="2" class="zero"/>
+<rect x="666" y="164" width="17" height="24" rx="2" class="zero"/>
+<rect x="685" y="164" width="17" height="24" rx="2" class="one"/>
+<rect x="704" y="164" width="17" height="24" rx="2" class="one"/>
+<rect x="723" y="164" width="17" height="24" rx="2" class="one"/>
+<text x="754" y="182" class="num">E000000E</text>
+<text x="899" y="182" class="yes">Keep 32 bits</text>
+<text x="46" y="222" class="label">AIN 19</text>
+<rect x="134" y="205" width="17" height="24" rx="2" class="zero"/>
+<rect x="153" y="205" width="17" height="24" rx="2" class="zero"/>
+<rect x="172" y="205" width="17" height="24" rx="2" class="zero"/>
+<rect x="191" y="205" width="17" height="24" rx="2" class="zero"/>
+<rect x="210" y="205" width="17" height="24" rx="2" class="zero"/>
+<rect x="229" y="205" width="17" height="24" rx="2" class="zero"/>
+<rect x="248" y="205" width="17" height="24" rx="2" class="one"/>
+<rect x="267" y="205" width="17" height="24" rx="2" class="one"/>
+<rect x="286" y="205" width="17" height="24" rx="2" class="one"/>
+<rect x="305" y="205" width="17" height="24" rx="2" class="zero"/>
+<rect x="324" y="205" width="17" height="24" rx="2" class="zero"/>
+<rect x="343" y="205" width="17" height="24" rx="2" class="zero"/>
+<rect x="362" y="205" width="17" height="24" rx="2" class="zero"/>
+<rect x="381" y="205" width="17" height="24" rx="2" class="zero"/>
+<rect x="400" y="205" width="17" height="24" rx="2" class="zero"/>
+<rect x="419" y="205" width="17" height="24" rx="2" class="zero"/>
+<rect x="438" y="205" width="17" height="24" rx="2" class="zero"/>
+<rect x="457" y="205" width="17" height="24" rx="2" class="zero"/>
+<rect x="476" y="205" width="17" height="24" rx="2" class="zero"/>
+<rect x="495" y="205" width="17" height="24" rx="2" class="zero"/>
+<rect x="514" y="205" width="17" height="24" rx="2" class="zero"/>
+<rect x="533" y="205" width="17" height="24" rx="2" class="zero"/>
+<rect x="552" y="205" width="17" height="24" rx="2" class="zero"/>
+<rect x="571" y="205" width="17" height="24" rx="2" class="zero"/>
+<rect x="590" y="205" width="17" height="24" rx="2" class="zero"/>
+<rect x="609" y="205" width="17" height="24" rx="2" class="zero"/>
+<rect x="628" y="205" width="17" height="24" rx="2" class="zero"/>
+<rect x="647" y="205" width="17" height="24" rx="2" class="zero"/>
+<rect x="666" y="205" width="17" height="24" rx="2" class="zero"/>
+<rect x="685" y="205" width="17" height="24" rx="2" class="zero"/>
+<rect x="704" y="205" width="17" height="24" rx="2" class="zero"/>
+<rect x="723" y="205" width="17" height="24" rx="2" class="zero"/>
+<text x="754" y="223" class="num">000001C0</text>
+<text x="899" y="223" class="yes">Keep 32 bits</text>
+<text x="46" y="263" class="label">AIN 20</text>
+<rect x="134" y="246" width="17" height="24" rx="2" class="zero"/>
+<rect x="153" y="246" width="17" height="24" rx="2" class="zero"/>
+<rect x="172" y="246" width="17" height="24" rx="2" class="zero"/>
+<rect x="191" y="246" width="17" height="24" rx="2" class="zero"/>
+<rect x="210" y="246" width="17" height="24" rx="2" class="zero"/>
+<rect x="229" y="246" width="17" height="24" rx="2" class="zero"/>
+<rect x="248" y="246" width="17" height="24" rx="2" class="zero"/>
+<rect x="267" y="246" width="17" height="24" rx="2" class="zero"/>
+<rect x="286" y="246" width="17" height="24" rx="2" class="zero"/>
+<rect x="305" y="246" width="17" height="24" rx="2" class="zero"/>
+<rect x="324" y="246" width="17" height="24" rx="2" class="zero"/>
+<rect x="343" y="246" width="17" height="24" rx="2" class="zero"/>
+<rect x="362" y="246" width="17" height="24" rx="2" class="zero"/>
+<rect x="381" y="246" width="17" height="24" rx="2" class="zero"/>
+<rect x="400" y="246" width="17" height="24" rx="2" class="zero"/>
+<rect x="419" y="246" width="17" height="24" rx="2" class="zero"/>
+<rect x="438" y="246" width="17" height="24" rx="2" class="zero"/>
+<rect x="457" y="246" width="17" height="24" rx="2" class="zero"/>
+<rect x="476" y="246" width="17" height="24" rx="2" class="zero"/>
+<rect x="495" y="246" width="17" height="24" rx="2" class="zero"/>
+<rect x="514" y="246" width="17" height="24" rx="2" class="zero"/>
+<rect x="533" y="246" width="17" height="24" rx="2" class="zero"/>
+<rect x="552" y="246" width="17" height="24" rx="2" class="zero"/>
+<rect x="571" y="246" width="17" height="24" rx="2" class="zero"/>
+<rect x="590" y="246" width="17" height="24" rx="2" class="zero"/>
+<rect x="609" y="246" width="17" height="24" rx="2" class="zero"/>
+<rect x="628" y="246" width="17" height="24" rx="2" class="zero"/>
+<rect x="647" y="246" width="17" height="24" rx="2" class="zero"/>
+<rect x="666" y="246" width="17" height="24" rx="2" class="zero"/>
+<rect x="685" y="246" width="17" height="24" rx="2" class="zero"/>
+<rect x="704" y="246" width="17" height="24" rx="2" class="zero"/>
+<rect x="723" y="246" width="17" height="24" rx="2" class="zero"/>
+<text x="754" y="264" class="num">00000000</text>
+<text x="899" y="264" class="no">Skip channel</text>
+
+<path class="arrow" d="M166 288V334"/>
+<text x="190" y="317" class="note">Close the block, keep its tag, start sampling the next one</text>
+<rect x="30" y="336" width="274" height="145" rx="8" class="frame"/>
+<rect x="351" y="336" width="420" height="145" rx="8" fill="#e3f4ee" stroke="#8ebaae"/>
+<rect x="818" y="336" width="272" height="145" rx="8" class="frame"/>
+<text x="47" y="364" class="cap">02   ZERO SUPPRESSION</text>
+<text x="47" y="398" class="label">2 active, 62 silent</text>
+<text x="47" y="425">Reserve two entries.</text>
+<text x="47" y="452">Scan AIN 0 → 63.</text>
+<path class="arrow" d="M304 408H349"/>
+<text x="369" y="364" class="cap">03   WRITE THE SHARED FIFO</text>
+<text x="369" y="396" class="num">DATA   AIN 15    52    E000000E</text>
+<text x="369" y="424" class="num">DATA   AIN 19    52    000001C0</text>
+<text x="369" y="459" class="note">2 + 6 + 32 + 32 bits per entry</text>
+<path class="arrow" d="M771 408H816"/>
+<text x="836" y="364" class="cap">04   SERIALIZE</text>
+<text x="836" y="398" class="label">One record at a time</text>
+<text x="836" y="425">Add sync, sequence, CRC.</text>
+<text x="836" y="452">104 bits per frame</text>
+<path class="arrow" d="M954 481V538"/>
+<text x="933" y="513" style="text-anchor:end" class="note">One differential DATA pair · skip quiet transmit slots</text>
+<rect x="30" y="540" width="1060" height="106" rx="7" fill="#e5edf8" stroke="#a9bfd8"/>
+<text x="48" y="570" class="cap">05   AT THE ROOM-TEMPERATURE FPGA</text>
+<text x="48" y="600" class="label">Check frame integrity, then place each return at its original sample time.</text>
+<text x="48" y="627">AIN 15   ·   ticks 1, 2, 3, 29, 30, 31</text>
+<text x="387" y="627">AIN 19   ·   ticks 6, 7, 8</text>
+<text x="651" y="627">9 returns   ×   0.5 fC   =   4.5 fC nominal</text>
+</svg>

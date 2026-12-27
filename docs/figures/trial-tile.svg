@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 608" role="img" aria-labelledby="title d">
+<title id="title">One master clock and a reserved slot for analog evaluation</title>
+<desc id="d">A divider launches the phase generator every fifth edge. Four valid nibbles leave each sector in the four remaining slots. The first, held slot keeps the data pads quiet through the decision.</desc>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#446071"/></marker></defs>
+<style>
+text{font-family:system-ui,sans-serif;fill:#173846;font-size:16px}
+.head{font-size:22px;font-weight:630}.cap{font-size:13px;fill:#556b78}.label{font-size:17px;font-weight:630}.num{font-variant-numeric:tabular-nums;font-weight:630}
+.wave{stroke:#117a7d;stroke-width:3;fill:none;stroke-linejoin:round}.capwave{stroke:#765692}.phase{stroke:#ae5e2c}.master{stroke:#315d94}
+.rule{stroke:#abc3c4;stroke-width:1.2;stroke-dasharray:4 4}.axis{stroke:#8aa1a9;stroke-width:1.2}.arrow{stroke:#446071;stroke-width:2;marker-end:url(#arr)}
+</style>
+<rect width="1180" height="608" fill="#fff"/>
+<text x="30" y="43" class="head">One 100 ns period at 10 MHz sampling</text>
+<text x="1145" y="42" text-anchor="end" class="cap">50 MHz master · one high interval shown for EVENT</text>
+<rect x="187" y="90" width="188" height="303" fill="#ecf6f0"/>
+<rect x="375" y="90" width="752" height="303" fill="#f3f6fa"/>
+<g class="rule"><path d="M187 90V392M375 90V392M563 90V392M751 90V392M939 90V392M1127 90V392"/></g>
+<g text-anchor="middle" class="cap"><text x="187" y="80">0 ns</text><text x="375" y="80">20</text><text x="563" y="80">40</text><text x="751" y="80">60</text><text x="939" y="80">80</text><text x="1127" y="80">100</text></g>
+<g class="num"><text x="30" y="130">MCLK</text><text x="30" y="172">EVAL</text><text x="30" y="214">CAPTURE</text><text x="30" y="256">EVENT</text><text x="30" y="298">PHASE</text><text x="30" y="360">D + K pins</text></g>
+<path class="wave master" d="M168 137H187V110H281V137H375V110H469V137H563V110H657V137H751V110H845V137H939V110H1033V137H1127V110H1142"/>
+<path class="wave" d="M168 179H215V152H288V179H1142"/>
+<path class="wave capwave" d="M168 221H239V194H263V221H1142"/>
+<path class="wave" d="M168 263H245V236H1142"/>
+<path class="wave phase" d="M168 305H310V278H348V305H1142"/>
+<text x="408" y="170" class="cap">Resolve the comparator before the feedback current changes.</text>
+<text x="408" y="213" class="cap">Capture and retain one decision. The comparator can then precharge.</text>
+<text x="408" y="257" class="cap">A held high decision requests one return this period.</text>
+<text x="408" y="298" class="cap">The trimmed high time controls charge. EN = EVENT ∧ PHASE.</text>
+<g stroke="#98b4be" stroke-width="1.4"><rect x="188" y="328" width="186" height="48" fill="#daeee0"/><rect x="376" y="328" width="186" height="48" fill="#dfebf8"/><rect x="564" y="328" width="186" height="48" fill="#f4f8fd"/><rect x="752" y="328" width="186" height="48" fill="#dfebf8"/><rect x="940" y="328" width="186" height="48" fill="#f4f8fd"/></g>
+<g text-anchor="middle"><text class="label" x="281" y="358">HOLD previous</text><text class="label" x="469" y="358">Bits 0–3</text><text class="label" x="657" y="358">Bits 4–7</text><text class="label" x="845" y="358">Bits 8–11</text><text class="label" x="1033" y="358">Bits 12–15</text></g>
+<text x="187" y="418" class="cap">Per slice · four data pins + one parity pin. All four slices run together. Pad propagation is omitted here.</text>
+<rect x="29" y="449" width="434" height="137" rx="8" fill="#e8f3f3"/>
+<rect x="510" y="449" width="294" height="137" rx="8" fill="#f9efdf"/>
+<rect x="850" y="449" width="300" height="137" rx="8" fill="#e8eef7"/>
+<path class="arrow" d="M464 516H503M805 516H844"/>
+<g text-anchor="middle"><text x="246" y="481" class="label">ASIC in liquid</text>
+<text x="246" y="514">64 EVENT levels → 4 registered slices</text>
+<text x="246" y="543">16 data + 4 checks + ALERT_N</text>
+<text x="246" y="568" class="cap">No FIFO backpressure into the charge loop</text>
+<text x="657" y="481" class="label">Bridge in warmer gas</text>
+<text x="657" y="514">Shift the capture phase</text>
+<text x="657" y="543">7:1 serializer candidate</text>
+<text x="657" y="568" class="cap">3 LVDS data pairs + clock</text>
+<text x="1000" y="481" class="label">Outside FPGA</text>
+<text x="1000" y="514">Train, strip HOLD, check parity</text>
+<text x="1000" y="543">Buffer and zero-suppress</text>
+<text x="1000" y="568" class="cap">640 Mbit/s useful before compression</text></g></svg>

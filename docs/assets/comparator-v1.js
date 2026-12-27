@@ -41,5 +41,5 @@ document.addEventListener('DOMContentLoaded', async () => {
     window.COMPARATOR_STATUS={ready:true,selected:record.name,selectedIndex:Number(select.value),rows:rows.length,scopes:scopes.length};
   }
   select.value=Math.max(0,scopes.findIndex(s=>s.name==='pex-298.15K-10MHz'&&s.notes.tested_differential_v===.002));select.addEventListener('change',draw);draw();
-  document.getElementById('provenance').textContent=JSON.stringify({physical:r.physical,calibration:r.calibration,measurements:rows,loading:{source:r.source_loading,pex:r.pex_loading},sources:data.provenance},null,2);
+  document.getElementById('provenance').textContent=JSON.stringify({physical:r.physical,calibration:r.calibration,measurements:rows,loading:{source:r.source_loading,pex:r.pex_loading}},null,2);
 });

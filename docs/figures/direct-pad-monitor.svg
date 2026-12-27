@@ -1,0 +1,213 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1430" height="1050" version="1.1">
+<style type="text/css">
+.l0{
+  fill: #ffffff;
+  stroke: #ffffff;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width: 0.6;
+}
+.l1{
+  fill: #0099cc;
+  stroke: #0099cc;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width: 0.6;
+}
+.l2{
+  fill: #aaaaaa; fill-opacity: 0.2;
+  stroke: #aaaaaa;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width: 0.6;
+}
+.l3{
+  fill: #222222; fill-opacity: 0.5;
+  stroke: #222222;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width: 0.6;
+}
+.l4{
+  fill: #229900;
+  stroke: #229900;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width: 0.6;
+}
+.l5{
+  fill: #bb2200;
+  stroke: #bb2200;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width: 0.6;
+}
+.l6{
+  fill: #0066cc; fill-opacity: 0.5;
+  stroke: #0066cc;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width: 0.6;
+}
+.l7{
+  fill: #ff0000; fill-opacity: 0.5;
+  stroke: #ff0000;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width: 0.6;
+}
+.l8{
+  fill: #888800; fill-opacity: 0.5;
+  stroke: #888800;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width: 0.6;
+}
+.l9{
+  fill: #00aaaa; fill-opacity: 0.5;
+  stroke: #00aaaa;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width: 0.6;
+}
+.l10{
+  fill: #880088;
+  stroke: #880088;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width: 0.6;
+}
+.l11{
+  fill: #00ff00; fill-opacity: 0.5;
+  stroke: #00ff00;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width: 0.6;
+}
+.l12{
+  fill: #0000cc; fill-opacity: 0.5;
+  stroke: #0000cc;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width: 0.6;
+}
+.l13{
+  fill: #666600; fill-opacity: 0.5;
+  stroke: #666600;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width: 0.6;
+}
+.l14{
+  fill: #557755; fill-opacity: 0.2;
+  stroke: #557755;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width: 0.6;
+}
+.l15{
+  fill: #aa2222; fill-opacity: 0.5;
+  stroke: #aa2222;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width: 0.6;
+}
+.l16{
+  fill: #7ccc40; fill-opacity: 0.5;
+  stroke: #7ccc40;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width: 0.6;
+}
+.l17{
+  fill: #00ffcc; fill-opacity: 0.2;
+  stroke: #00ffcc;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width: 0.6;
+}
+.l18{
+  fill: #ce0097; fill-opacity: 0.5;
+  stroke: #ce0097;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width: 0.6;
+}
+.l19{
+  fill: #d2d46b; fill-opacity: 0.2;
+  stroke: #d2d46b;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width: 0.6;
+}
+.l20{
+  fill: #ef6158; fill-opacity: 0.2;
+  stroke: #ef6158;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width: 0.6;
+}
+.l21{
+  fill: #fdb200; fill-opacity: 0.2;
+  stroke: #fdb200;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width: 0.6;
+}
+text {font-family: Sans-Serif;}
+</style>
+<rect class="l0" x="0" y="0" width="1430" height="1050"/>
+<path class="l4" d="M411.765 510.131L480.392 510.131"/>
+<path class="l4" d="M446.078 518.709L457.516 510.131"/>
+<path class="l4" d="M446.078 501.552L457.516 510.131"/>
+<path class="l4" d="M759.477 377.451L956.209 377.451"/>
+<path class="l4" d="M759.477 642.81L956.209 642.81"/>
+<path class="l4" d="M759.477 377.451L759.477 642.81"/>
+<path class="l4" d="M956.209 377.451L956.209 642.81"/>
+<path class="l4" d="M857.843 327.124L857.843 693.137"/>
+<path class="l4" d="M674.837 510.131L857.843 510.131"/>
+<path class="l4" d="M834.967 466.667L880.719 466.667"/>
+<path class="l4" d="M834.967 466.667L857.843 426.634"/>
+<path class="l4" d="M857.843 426.634L880.719 466.667"/>
+<path class="l4" d="M834.967 426.634L880.719 426.634"/>
+<path class="l4" d="M834.967 592.484L880.719 592.484"/>
+<path class="l4" d="M834.967 592.484L857.843 552.451"/>
+<path class="l4" d="M857.843 552.451L880.719 592.484"/>
+<path class="l4" d="M834.967 552.451L880.719 552.451"/>
+<circle class="l4" cx="857.843" cy="510.131" r="3.43137" />
+<path class="l5" d="M213.746 258.497L217.32 258.497"/>
+<path class="l5" d="M201.593 264.216L197.304 258.497L201.593 252.778L209.457 252.778L213.746 258.497L209.457 264.216L201.593 264.216"/>
+<path class="l5" d="M215.891 257.067L218.75 257.067L218.75 259.926L215.891 259.926L215.891 257.067z"/>
+<path class="l5" d="M213.746 761.765L217.32 761.765"/>
+<path class="l5" d="M201.593 767.484L197.304 761.765L201.593 756.046L209.457 756.046L213.746 761.765L209.457 767.484L201.593 767.484"/>
+<path class="l5" d="M215.891 760.335L218.75 760.335L218.75 763.194L215.891 763.194L215.891 760.335z"/>
+<path class="l5" d="M211.601 510.131L217.32 510.131"/>
+<path class="l5" d="M211.601 510.131L207.312 504.412L197.304 504.412L201.593 510.131L197.304 515.85L207.312 515.85L211.601 510.131"/>
+<path class="l5" d="M215.891 508.701L218.75 508.701L218.75 511.56L215.891 511.56L215.891 508.701z"/>
+<path class="l5" d="M408.905 507.271L414.624 507.271L414.624 512.99L408.905 512.99L408.905 507.271z"/>
+<path class="l5" d="M477.533 507.271L483.252 507.271L483.252 512.99L477.533 512.99L477.533 507.271z"/>
+<path class="l5" d="M556.74 508.701L559.6 508.701L559.6 511.56L556.74 511.56L556.74 508.701z"/>
+<path class="l5" d="M671.977 507.271L677.696 507.271L677.696 512.99L671.977 512.99L671.977 507.271z"/>
+<path class="l5" d="M854.984 324.265L860.703 324.265L860.703 329.984L854.984 329.984L854.984 324.265z"/>
+<path class="l5" d="M854.984 690.278L860.703 690.278L860.703 695.997L854.984 695.997L854.984 690.278z"/>
+<text fill="#0099cc"  xml:space="preserve" font-size="19.6275" transform="translate(141.623, 265.595)" >AVDD</text>
+<text fill="#0099cc"  xml:space="preserve" font-size="19.6275" transform="translate(147.623, 768.863)" >AVSS</text>
+<text fill="#0099cc"  xml:space="preserve" font-size="19.6275" transform="translate(152.874, 517.944)" >SUM</text>
+<text fill="#222222"  xml:space="preserve" font-size="11.8954" transform="translate(435.433, 492.974) rotate(270)" >VMON</text>
+<text fill="#0099cc"  xml:space="preserve" font-size="19.6275" transform="translate(566.698, 553.709) rotate(270)" >AIO</text>
+<text fill="#222222"  xml:space="preserve" font-size="16.6536" transform="translate(977.941, 450.906)" >XPAD</text>
+<text fill="#222222"  xml:space="preserve" font-size="16.6536" transform="translate(977.941, 496.657)" >PDB3AC</text>
+<text fill="#222222"  xml:space="preserve" font-size="11.3007" transform="translate(781.209, 488.366)" >AIO</text>
+<text fill="#222222"  xml:space="preserve" font-size="11.3007" transform="translate(891.013, 442.614)" >×6</text>
+<text fill="#222222"  xml:space="preserve" font-size="11.3007" transform="translate(891.013, 571.862)" >×6</text>
+<path class="l1" d="M217.32 258.497L857.843 258.497"/>
+<path class="l1" d="M857.843 258.497L857.843 327.124"/>
+<path class="l1" d="M217.32 761.765L857.843 761.765"/>
+<path class="l1" d="M857.843 693.137L857.843 761.765"/>
+<path class="l1" d="M217.32 510.131L411.765 510.131"/>
+<path class="l1" d="M480.392 510.131L674.837 510.131"/>
+<text fill="#222222"  xml:space="preserve" font-size="30.9281" transform="translate(57.1895, 82.9847)" >Sensor protection   /   DC current control</text>
+<text fill="#222222"  xml:space="preserve" font-size="15.4641" transform="translate(57.1895, 144.434)" >Clamp the input near its operating point. The fixture loads the installed pad netlist.</text>
+<text fill="#222222"  xml:space="preserve" font-size="15.4641" transform="translate(57.1895, 897.048)" >VMON positive   ·   conventional current leaves SUM toward the pad</text>
+<text fill="#222222"  xml:space="preserve" font-size="15.4641" transform="translate(57.1895, 947.375)" >Repeat at smaller GMIN before interpreting femtoampere currents.</text>
+</svg>

@@ -31,5 +31,5 @@ document.addEventListener('DOMContentLoaded',async()=>{
   window.REPLENISHER_STATUS={ready:true,scopes:scopes.length,selectedIndex:Number(select.value),selected:record.variant};
  }
  select.value=Math.max(0,scopes.findIndex(v=>v.variant==='rate-50m-pex'&&v.notes.temperature_k===77));select.addEventListener('change',draw);draw();
- document.getElementById('provenance').textContent=JSON.stringify({physical:r.physical,calibration:r.calibration,training,inputs:data.provenance},null,2);
+ document.getElementById('provenance').textContent=JSON.stringify({physical:r.physical,calibration:r.calibration,training},null,2);
 });

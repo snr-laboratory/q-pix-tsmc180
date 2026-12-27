@@ -1,0 +1,65 @@
+#report .word {display:flex;align-items:stretch;gap:.64rem;flex-wrap:wrap;margin:.9rem 0;max-width:100%}
+.word>div {border-top:2px solid #929ca9;flex:1 1 auto;min-width:5rem;padding:.43rem 0}
+.word>div:nth-child(4) {border-color:var(--red)}
+.word b,.word span {display:block;font:500 .78rem/1.5 var(--sans)}
+.word span {color:var(--muted)}
+#report .word code {display:block;margin:.37rem 0;white-space:nowrap;font-size:1.05rem}
+.bitmap {display:grid;grid-template-columns:repeat(32,minmax(0,1fr));gap:3px;margin:1rem 0 .76rem}
+#report .bitmap button {display:block;padding:.35rem 0 .49rem;min-width:0;
+ font:500 .77rem/1.6 var(--sans);background:#f4f4f4;color:#55575b;border:1px solid #eee}
+#report .bitmap button span {display:block;font-size:.7rem}
+#report .bitmap button:enabled {background:#85222b;color:white;border-color:#85222b;cursor:pointer}
+#report .bitmap button[aria-pressed="true"] {outline:2px solid #85222b;outline-offset:1px;background:white;color:#84232b}
+#report .readback {font:.94rem/1.58 var(--sans);color:#232931;padding:.48rem 0;border-bottom:1px solid var(--line)}
+#report .questions {display:grid;grid-template-columns: minmax(9rem,22%) 1fr;column-gap:1.8rem;max-width:112ch}
+.questions dd,.questions dt{margin:0;border-top:1px solid var(--line);padding:.72rem 0 1rem}
+.questions dt {font:600 1rem/1.45 var(--sans)}
+#report .reading-list {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem;font:normal .92rem/1.6 var(--sans)}
+#report .reading-list h3 {font-size:1.05rem;margin:.7rem 0}
+.reading-list ul {padding:0;margin:0;list-style:none}
+.reading-list li {padding:.5rem 0;border-top:1px solid var(--line)}
+body[data-report="index"] #report #overview {padding:clamp(1.4rem,2.1vw,2.75rem) 0 1.15rem}
+body[data-report="index"] #report #overview .lead {margin:.2rem 0 .3rem;max-width:97ch}
+body #report #tapeout {padding:1.35rem 0 1.6rem}
+.instrument {display:grid;grid-template-columns:minmax(0,1.13fr) minmax(0,1fr);align-items:start;
+ gap:var(--gap);max-width:1540px}
+body #report .instrument figure {margin:.46rem 0 0}
+body #report .instrument img {height:auto}
+body #report .instrument h2 {font-size:1.56rem;margin:0 0 .55rem}
+body #report .features dl {margin:0}
+body #report .features dt {font:600 .94rem/1.42 var(--sans);letter-spacing:-.01em;margin:0 0 .23rem}
+body #report .features dd {font:normal 1.04rem/1.48 var(--text);margin:0 0 1.03rem}
+body #report .features dd:last-child {margin-bottom:0}
+body #report table.specs {width:100%;border-top:1.4px solid var(--ink);border-bottom:1.4px solid var(--ink)}
+body #report table.specs caption {font:italic 1rem/1.4 var(--text)}
+body #report table.specs th {background:white;font-weight:600;width:29%}
+body #report table.specs :is(th,td) {padding:.56rem .56rem .56rem 0;line-height:1.52;min-width:0;white-space:normal}
+body #report table.specs tr:last-child :is(th,td) {border:0}
+@media (min-width:876px) and (max-width:1120px) {
+ .instrument {grid-template-columns:1fr .85fr}
+ body #report .instrument dd {font-size:1rem;line-height:1.42}
+}
+@media (max-width:760px) {
+ body #report .instrument figure {margin:1.25rem 0 0}
+ body #report table.specs {min-width:0}
+ body #report table.specs :is(th,td){overflow-wrap:anywhere}
+}
+#report .main-schema {max-width:1450px}
+#report .main-schema img{min-width:640px}
+.main-schema>a{display:block;overflow-x:auto}
+#report .selector {display:grid;gap:8px;grid-template-columns:repeat(8,minmax(0,1fr))}
+#report :is(.rate-plot,#track-wire,#track-analog,#rate-tradeoff) {min-width:0;max-width:100%;overflow:clip}
+#report .controls input[type="number"] {padding:.45rem .61rem;width:8.8rem}
+#report .flow-caption {color:var(--muted);font:.87rem/1.55 var(--sans)}
+#report :is(.timing-plot,.channel-plot){overflow:clip}
+@media(max-width:1070px){
+ #report .reading-list {grid-template-columns:repeat(2,minmax(0,1fr))}
+ #report .bitmap{grid-template-columns:repeat(16,minmax(0,1fr));row-gap:7px}
+}
+@media(max-width:760px){
+ .instrument,#report .reading-list,#report .questions {display:block}
+ .questions dd {border:0;padding-top:0}
+ #report .questions dt {padding-bottom:.3rem}
+ #report .word code{font-size:.86rem}
+}
+@media(max-width:520px){#report .bitmap{grid-template-columns:repeat(8,minmax(0,1fr))}}

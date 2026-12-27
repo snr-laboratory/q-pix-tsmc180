@@ -67,7 +67,9 @@ window.QPIX_EVENT_VIEWER=(()=>{
   const short=error.map((_,i)=>prefix[i+1]-prefix[Math.max(0,i+1-length)]);
   add(time,error,'Per-clock charge error',3,colors[3]);
   add(time,short,'Fixed-window charge error',3,colors[2]);
-  const plot=layout(rows,record.scope.window_us,185);plot.margin.t=105;plot.height+=60;plot.showlegend=true;plot.legend={orientation:'h',y:1.12};
+  const plot=layout(rows,record.scope.window_us,185);
+  plot.margin.t=105;plot.height+=60;plot.showlegend=true;
+  plot.legend={orientation:'h',y:1.025,yanchor:'bottom',x:0,xanchor:'left',font:{size:11}};
   return {data:result,layout:plot};
  }
  async function init(records){
@@ -88,23 +90,45 @@ window.QPIX_EVENT_VIEWER=(()=>{
    if(token!==version||myGeneration!==generation)return;
    const rows=rowsFor(overview),full=entry.scope.window_us;
    const failed=Object.entries(m.checks).filter(([,value])=>!value).map(([key])=>key.replaceAll('_',' '));
-   document.getElementById('detector-note').textContent=`${entry.title}: ${m.accepted_detector_replay?'all declared bounded replay checks pass':'checks outside bounds: '+failed.join(', ')}. Frozen quantum ${fmt(metrics.quantum_c*1e15,6)} fC; ${metrics.operations} operations in the decoded acquisition. Gain and lag remain unfitted; analogue residual and short-record pedestal do not enter reconstruction. ${m.actual_threads} observed CPU threads. ${m.native_timing.join(' ')}`;
-   if(m.operating_point){const p=m.operating_point;document.getElementById('detector-note').textContent+=` A–F words ${p.clock_words.join(', ')}; replenisher seed ${fmt(p.replenisher_seed_scale,6)}; detector ${fmt(p.detector_f*1e12,2)} pF; external VCM / VTH ${fmt(p.common_mode_v,6)} / ${fmt(p.threshold_v,6)} V.`}
+   document.getElementById('detector-note').textContent=`${metrics.operations} event returns × ${fmt(metrics.quantum_c*1e15,6)} fC per return = ${fmt(metrics.count_only_charge_c*1e15,4)} fC. ${m.accepted_detector_replay?'All declared replay checks pass.':'Outside bounds for '+failed.join(', ')+'.'}`;
    const power=m.source_energy.whole_record_cycles||m.source_energy.whole_clock_record;
+   if(m.noise_enabled&&m.actual_noise){
+    const n=m.actual_noise,nearzero=m.noise_scale===1e-12;
+    const verdict=nearzero
+     ? (m.numerical_control_agreement_passed?'All four numerical controls pass.':'Numerical agreement is outside bounds.')
+     : (!m.noise_pair_complete?'The matched noise pair is incomplete.':m.noise_pair_numerical_controls_passed
+       ? 'The paired near-zero numerical control passes.':'The paired numerical control misses its bounds; noise interpretation remains provisional.');
+    document.getElementById('detector-note').textContent+=' '+(nearzero?'Positive near-zero numerical control; this is not noise off.':'Native device/resistor noise, one seed.')+' '+verdict+
+     ' Seed '+n.seed+'; actual coloured-noise corner '+fmt(n.native_reported.noisefmin/1e3,3)+' kHz and upper corner '+fmt(n.native_reported.noisefmax/1e6,3)+' MHz. No population-noise resolution is inferred.';
+   }
    const values=[['Decoded input charge',`${fmt(metrics.source_acquisition_charge_c*1e15,6)} fC`],['Count-only charge',`${fmt(metrics.count_only_charge_c*1e15,6)} fC`],
     ['Integrated count error',`${fmt(metrics.integrated_count_error_c*1e15,6)} fC`],['Per-clock error RMS',`${fmt(metrics.clock_bin_error_rms_c*1e15,6)} fC`],
     [`${fmt(metrics.short_window_s*1e6,3)}-µs window error RMS`,`${fmt(metrics.short_window_charge_error_rms_c*1e15,6)} fC`],
     ['Filtered-current relative RMS',`${fmt(metrics.relative_filtered_current_error_rms*100,3)}%`],['Preserved causal filter delay',`${fmt(metrics.filter_group_delay_s*1e6,4)} µs`],
     ['Complete-cycle fixture power',`${fmt(power.total_fixture_power_w*1e6,3)} µW over ${power.complete_clock_cycles} cycles`]];
    if(power.actual_channel_count>1)values.push(['Fixture / actual channel count',`${fmt(power.total_per_actual_channel_power_w*1e6,3)} µW per receiver, including shared overhead / ${power.actual_channel_count}`]);
-   if(m.conditioning)document.getElementById('detector-note').textContent+=` A declared ${fmt(m.conditioning.charge_per_channel_c*1e15,3)}-fC previous-charge pulse precedes the event. Acquisition starts at ${fmt(m.conditioning.event_origin_s*1e6,4)} µs; conditioning returns are excluded from the event count. The raw input-integral trace includes that previous charge.`;
+   // The single-channel fixture records its own count in the whole-cycle
+   // window. MIM4 records a disjoint partition over all four receivers.
+   const returns=power.replenishments??power.total_replenishments??
+    Object.values(m.source_energy.windows).reduce((sum,p)=>sum+p.total_replenishments,0);
+   const gross=power.whole_fixture_energy_per_replenishment_j??
+    power.gross_fixture_energy_per_replenishment_j??(returns?power.total_fixture_energy_j/returns:null);
+   if(gross!=null)values.push([
+    'Gross fixture source energy / actual return',fmt(gross*1e12,4)+' pJ; idle/shared overhead retained']);
+   if(m.conditioning)document.getElementById('detector-note').textContent+=` The event count starts at ${fmt(m.conditioning.event_origin_s*1e6,2)} µs and excludes the ${fmt(m.conditioning.charge_per_channel_c*1e15,1)} fC conditioning pulse shown on the raw trace.`;
    document.getElementById('detector-metrics').innerHTML=values.map(([name,value])=>`<tr><td>${name}</td><td>${value}</td></tr>`).join('');
    const powerPanel=document.getElementById('detector-power');
    if(powerPanel){
     const labels={clock_startup:'Clock startup',conditioning:'Previous charge',pre_event_settling:'Before event',event:'Event acquisition'};
     powerPanel.innerHTML=Object.entries(m.source_energy.windows).map(([name,p])=>`<tr><td>${labels[name]||name}</td><td>${p.complete_clock_cycles}</td><td>${fmt(p.upstream_rail_power_w.AVDD*1e6,3)}</td><td>${fmt(p.upstream_rail_power_w.DVDD*1e6,3)}</td><td>${fmt(p.total_fixture_power_w*1e6,3)}</td><td>${fmt(p.total_per_actual_channel_power_w*1e6,3)}</td><td>${p.total_replenishments}</td></tr>`).join('');
    }
-   document.getElementById('detector-details').textContent=JSON.stringify({record:m,display:entry.scope},null,2);
+   document.getElementById('detector-details').textContent=JSON.stringify({
+    id:entry.id,conditions:m.operating_point,temperature_k:m.temperature_k,frequency_hz:m.frequency_hz,
+    noise:m.actual_noise??false,checks:m.checks,calibration:m.frozen_constants,conditioning:m.conditioning,
+    reconstruction:metrics,diagnostic_ledger:m.diagnostic_ledger,source_energy:m.source_energy,
+    actual_threads:m.actual_threads,native_timing:m.native_timing,native_job_id:m.native_job_id,
+    input_intent_sha256:m.input_intent_sha256,display:entry.scope.overview.file
+   },null,2);
    const plots=['detector-reconstruction','detector-scope'];
    const reconstructed=reconstruction(entry.reconstruction?entry:{...entry,reconstruction:overview.reconstruction},overview);
    document.getElementById(plots[0]).style.height=reconstructed.layout.height+'px';
@@ -121,7 +145,11 @@ window.QPIX_EVENT_VIEWER=(()=>{
  }
  return {init};
 })();
-window.addEventListener('DOMContentLoaded',()=>window.QPIX_EVENT_VIEWER.init(window.QPIX_PROTOTYPE?.detector_replays||window.QPIX_CHANNEL?.detector_replays||window.QPIX_MIM?.detector_replays||[]).catch(error=>{
+window.addEventListener('DOMContentLoaded',async()=>{try{
+ const report=window.QPIX_PROTOTYPE||window.QPIX_CHANNEL||window.QPIX_MIM||{};
+ const extra=report.noise_events_asset?await window.QPIX_PLOTS.load(report.noise_events_asset):{replays:[]};
+ await window.QPIX_EVENT_VIEWER.init([...(report.detector_replays||[]),...extra.replays]);
+}catch(error){
  window.CHANNEL_ERRORS=window.CHANNEL_ERRORS||[];window.CHANNEL_ERRORS.push(String(error));
  document.getElementById('detector-note').textContent=String(error);
-}));
+}});

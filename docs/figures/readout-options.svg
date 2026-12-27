@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-labelledby="title desc">
+<title id="title">Readout bridge architecture options, no selection</title><desc id="desc">Q-Pix in liquid sends serial GPIO to gas-side line drivers or a parallel bus to a fixed serializer. Cables reach an outside FPGA. A return LVDS clock is converted to 1.8-V CMOS in gas. No FPGA is in the cryostat.</desc>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#526674"/></marker></defs><rect width="1280" height="720" fill="white"/>
+<style>text{font:15px system-ui,sans-serif;fill:#172c3b}.head{font-size:23px;font-weight:600}.label{font-weight:600}.small{font-size:12px;fill:#526674}.box{stroke:#b9cbd3;stroke-width:1.2;rx:5}.wire{fill:none;stroke:#526674;stroke-width:2;marker-end:url(#arr)}</style>
+<text x="30" y="35" class="head">COLD CHIP / COMMERCIAL GAS MODULE / OUTSIDE FPGA</text>
+<rect x="20" y="65" width="285" height="575" class="box" fill="#eaf5f1"/><text x="40" y="97" class="label">Q-Pix in liquid argon</text>
+<rect x="375" y="65" width="465" height="575" class="box" fill="#f9f1e4"/><text x="395" y="97" class="label">Commercial electronics in nearby gas</text>
+<rect x="1010" y="65" width="250" height="575" class="box" fill="#edf2fa"/><text x="1030" y="97" class="label">Outside the cryostat</text>
+<rect x="48" y="135" width="230" height="75" class="box" fill="white"/><text x="163" y="163" text-anchor="middle" class="label">Charge loops + capture</text><text x="163" y="188" text-anchor="middle" class="small">existing shared timing / bias</text>
+<path d="M163 210V243" class="wire"/><rect x="48" y="248" width="230" height="65" class="box" fill="white"/><text x="163" y="275" text-anchor="middle">Per-channel queues / packets</text><text x="163" y="298" text-anchor="middle" class="small">feedback never stalls for readout</text>
+<path d="M48 280H35V478H43" class="wire"/><path d="M35 378H43" class="wire"/>
+<rect x="48" y="350" width="230" height="58" class="box" fill="white"/><text x="163" y="374" text-anchor="middle" class="label">A · serial GPIO + clock</text><text x="163" y="396" text-anchor="middle" class="small">40 / 64 MHz output shifting</text>
+<path d="M278 378H410" class="wire"/><text x="315" y="360" class="small">1.8 V</text>
+<rect x="415" y="345" width="150" height="65" class="box" fill="white"/><text x="490" y="372" text-anchor="middle">Level translator</text><text x="490" y="395" text-anchor="middle" class="small">where VIH requires it</text>
+<path d="M565 378H605" class="wire"/><rect x="610" y="345" width="200" height="65" class="box" fill="white"/><text x="710" y="372" text-anchor="middle">LVDS line drivers</text><text x="710" y="395" text-anchor="middle" class="small">no serializer / PLL</text>
+<path d="M810 378H1035" class="wire"/><text x="877" y="360" class="small">data + clock</text>
+<rect x="48" y="450" width="230" height="58" class="box" fill="white"/><text x="163" y="474" text-anchor="middle" class="label">B1 / B2 · parallel GPIO bus</text><text x="163" y="496" text-anchor="middle" class="small">byte + valid + capture strobe</text>
+<path d="M278 478H410" class="wire"/><text x="315" y="461" class="small">1.8 V</text>
+<rect x="415" y="445" width="395" height="65" class="box" fill="white"/><text x="612" y="472" text-anchor="middle">Fixed serializer · FPD-Link I or camera-format</text><text x="612" y="495" text-anchor="middle" class="small">device-specific mapping / PLL / wake behavior</text>
+<path d="M810 478H1035" class="wire"/><text x="862" y="462" class="small">serialized pairs</text>
+<rect x="1040" y="315" width="195" height="230" class="box" fill="white"/><text x="1137" y="357" text-anchor="middle" class="label">FPGA</text><text x="1137" y="395" text-anchor="middle" class="small">LVDS capture / training</text><text x="1137" y="425" text-anchor="middle" class="small">packet / slot decoding</text><text x="1137" y="455" text-anchor="middle" class="small">CRC · timestamps · loss</text><text x="1137" y="491" text-anchor="middle" class="small">slow control / acquisition</text>
+<path d="M1137 315V175H815" class="wire"/><text x="875" y="156" class="small">master-clock pair</text>
+<rect x="505" y="140" width="305" height="70" class="box" fill="white"/><text x="657" y="166" text-anchor="middle">LVDS → 1.8-V CMOS receiver</text><text x="657" y="192" text-anchor="middle" class="small">optional fanout only when needed</text>
+<path d="M505 175H420" class="wire"/><text x="425" y="157" class="small">CLK_IN</text>
+<path d="M350 575H278" class="wire"/><text x="302" y="558" class="small">CLK_IN</text>
+<rect x="48" y="550" width="230" height="58" class="box" fill="white"/><text x="163" y="575" text-anchor="middle">One operating-clock input</text><text x="163" y="596" text-anchor="middle" class="small">divide for analogue sampling</text>
+<text x="395" y="575" class="small">Both routes stay open. This module contains no FPGA.</text><text x="395" y="602" class="small">Configuration/control cabling and thermal control need their own budget.</text>
+<text x="30" y="682" class="small">A few centimetres of CMOS is the assumed connection. Its load charging still draws ASIC supply energy; gas electronics and heater power remain explicit.</text>
+</svg>

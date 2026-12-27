@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 610" role="img" aria-labelledby="title desc">
+<title id="title">Slow configuration, safe commit and reserved DAC controls</title>
+<desc id="desc">A slow serial shift bank passes a complete CRC-checked image to shadow storage. An acknowledged clock-domain crossing copies it to active storage only while acquisition is stopped and old records have drained. Active words control timing, global DACs and channel/test modes. Readback is a stable snapshot.</desc>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#526674"/></marker></defs>
+<rect width="1260" height="610" fill="white"/>
+<style>text{font:15px system-ui,sans-serif;fill:#172c3b}.head{font-size:22px;font-weight:600}.small{font-size:12px;fill:#526674}.label{font-weight:600}.wire{fill:none;stroke:#526674;stroke-width:2;marker-end:url(#arr)}.box{stroke:#b9cbd3;stroke-width:1.2;rx:5}</style>
+<text x="30" y="36" class="head">SHIFT ACTIVITY STAYS SEPARATE FROM ACTIVE ANALOGUE CONTROLS</text>
+<rect x="20" y="70" width="695" height="285" class="box" fill="#f6f0f8"/><text x="40" y="101" class="label">Intermittent configuration domain · 0.1–1 MHz target</text>
+<rect x="760" y="70" width="480" height="285" class="box" fill="#f2f6fa"/><text x="780" y="101" class="label">Main-clock domain · safe apply / restart</text>
+<rect x="130" y="135" width="205" height="85" class="box" fill="white"/><text x="232" y="165" text-anchor="middle" class="label">1,024-bit shift bank</text><text x="232" y="190" text-anchor="middle" class="small">framing · CRC · readback</text>
+<text x="35" y="160" class="small">SDI / SCLK</text><path d="M90 175H125" class="wire"/>
+<path d="M335 178H390" class="wire"/>
+<rect x="395" y="135" width="265" height="85" class="box" fill="white"/><text x="527" y="165" text-anchor="middle" class="label">1,024-bit validated shadow</text><text x="527" y="190" text-anchor="middle" class="small">bad frames leave it unchanged</text>
+<path d="M660 178H795" class="wire"/><text x="729" y="158" text-anchor="middle" class="small">frozen bus</text>
+<rect x="800" y="135" width="165" height="85" class="box" fill="white"/><text x="882" y="161" text-anchor="middle" class="label">Safe commit</text><text x="882" y="183" text-anchor="middle" class="small">RUN off · phases low</text><text x="882" y="204" text-anchor="middle" class="small">old mode drained</text>
+<path d="M965 178H1010" class="wire"/><rect x="1015" y="135" width="205" height="85" class="box" fill="white"/><text x="1117" y="165" text-anchor="middle" class="label">1,024-bit active bank</text><text x="1117" y="190" text-anchor="middle" class="small">atomic update, then settle</text>
+<text x="445" y="260" class="small">CFG_LOAD request → synchronized apply → CFG_ACK toggle</text>
+<text x="40" y="320" class="small">SDO reads bank or status plus CRC. Shift even with MCLK stopped. Apply when MCLK runs.</text>
+<path d="M1080 220V285H232V225" class="wire"/><text x="350" y="278" class="small">stable readback snapshot</text>
+<path d="M1150 220V410H280V445" class="wire"/><path d="M630 410V445" class="wire"/><path d="M1000 410V445" class="wire"/>
+<rect x="150" y="450" width="260" height="95" class="box" fill="#e0e9f7"/><text x="280" y="480" text-anchor="middle" class="label">Timing / divider</text><text x="280" y="505" text-anchor="middle" class="small">60 trim bits reserved + mode</text><text x="280" y="528" text-anchor="middle" class="small">one pulse generator for 64 channels</text>
+<rect x="500" y="450" width="260" height="95" class="box" fill="#f6e8d3"/><text x="630" y="480" text-anchor="middle" class="label">Optional bias trims</text><text x="630" y="505" text-anchor="middle" class="small">5 DAC words reserved</text><text x="630" y="528" text-anchor="middle" class="small">external masters in the prototype</text>
+<rect x="850" y="450" width="300" height="95" class="box" fill="#dceee9"/><text x="1000" y="480" text-anchor="middle" class="label">Channel / test / output controls</text><text x="1000" y="505" text-anchor="middle" class="small">64 channel bytes · two spy selectors</text><text x="1000" y="528" text-anchor="middle" class="small">test masks · monitor enables · loss status</text>
+<text x="30" y="586" class="small">Functional plan only. No partial serial word drives a timing switch or a DAC; references settle before acquisition restarts.</text>
+</svg>

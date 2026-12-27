@@ -38,5 +38,5 @@ document.addEventListener('DOMContentLoaded',async()=>{
  select.value=Math.max(0,scopes.findIndex(s=>s.role==='physical'&&s.notes.temperature_k===298.15&&s.notes.frequency_hz===50e6&&s.notes.scenario==='nominal'));
  select.addEventListener('change',draw);await draw();
  document.getElementById('startup').addEventListener('click',()=>{const update={};scopes[Number(select.value)].signals.forEach((_,i)=>update['xaxis'+(i?String(i+1):'')+'.autorange']=true);Plotly.relayout('scope',update);});
- document.getElementById('provenance').textContent=JSON.stringify({complete:d.complete,inventory:d.inventory,records:d.records,cases:rows,inputs:d.provenance},null,2);
+ document.getElementById('provenance').textContent=JSON.stringify({complete:d.complete,inventory:d.inventory,records:d.records,cases:rows},null,2);
 });

@@ -32,6 +32,12 @@ window.QPIX_PLOTS=(()=>{
   const result={...layout,dragmode:layout.dragmode||'zoom'};
   for(const name of new Set(['xaxis','yaxis',...Object.keys(layout).filter(k=>/^[xy]axis\d*$/.test(k))]))
    result[name]={...layout[name],fixedrange:false};
+  result.font={...result.font,family:'Helvetica,Arial,sans-serif',color:'#26282b'};
+  result.paper_bgcolor='#fff';
+  result.plot_bgcolor='#fcfcfc';
+  for(const k of Object.keys(result).filter(k=>/^[xy]axis\d*$/.test(k))){
+    const a=result[k];a.gridcolor='#e5e6e7';a.linecolor='#bfc1c3';
+  }
   return result;
  }
  for(const method of ['newPlot','react']){

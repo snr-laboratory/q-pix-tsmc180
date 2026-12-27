@@ -1,0 +1,199 @@
+/* Shared reading layout for the Q-Pix technical description and circuit studies. */
+:root,body[data-report]{
+  color-scheme:light;
+  --ink:#18191b;--navy:#202124;--muted:#54575d;--teal:#8d2129;--accent:#ac2530;
+  --red:#aa202d;--line:#d9dadc;--wash:#f7f7f7;--paper:#fff;--green:#285b43;
+  --amber:#8a451b;--blue:#234e79;--link:#1f557e;--left:clamp(205px,16vw,275px);
+  --pad:clamp(26px,3.3vw,78px);--aside:clamp(225px,20vw,360px);
+  --gap:clamp(30px,3.5vw,90px);--measure:calc(100% - var(--aside) - var(--gap));
+  --sans:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --text:"STIX Two Text","Libertinus Serif","Latin Modern Roman","Times New Roman","Liberation Serif",serif;
+}
+html {font-size:17px;scroll-padding-top:18px;scroll-behavior:auto}
+body[data-report] {margin:0;background:#fff;color:var(--ink);font:normal 1.06rem/1.62 var(--text);
+ letter-spacing:normal;border-top:4px solid var(--red);text-rendering:optimizeLegibility}
+body[data-report] *,body[data-report] *::before,body[data-report] *::after{box-sizing:border-box}
+body .skip-link {position:fixed;top:-140px;left:24px;padding:.5rem .8rem;background:white;color:var(--link);z-index:1200}
+body .skip-link:focus{top:0}
+body[data-report] main#report {display:block;max-width:none;width:auto;margin:0 0 0 var(--left);
+  padding:0 var(--pad) 3.4rem;min-width:0}
+body[data-report] .sidebar{position:fixed;display:flex;flex-direction:column;align-items:stretch;
+ top:4px;bottom:0;left:0;right:auto;z-index:15;overflow-y:auto;width:var(--left);
+ background:#fbfbfa;border-right:1px solid var(--line);padding:0 clamp(16px,1.6vw,31px) 17px;
+ font: .82rem/1.45 var(--sans);color:var(--ink);scrollbar-width:thin;overscroll-behavior:contain}
+body[data-report] .sidebar a{color:#30353a;text-decoration:none}
+body[data-report] .sidebar .brand{display:flex;align-items:center;gap:0;min-height:62px;
+  color:var(--ink);font:600 1.72rem/1.1 var(--sans);letter-spacing:-.065em;margin:0}
+body[data-report] .sidebar .brand::after{display:inline-block;content:"";margin-left:.54em;
+ width:35px;height:15px;border-bottom:1px solid var(--red);
+ background:linear-gradient(to top,var(--red) 0 100%) 4px 6px/2px 9px no-repeat,
+ linear-gradient(var(--red),var(--red)) 14px 2px/2px 14px no-repeat,
+ linear-gradient(var(--red),var(--red)) 19px 2px/2px 14px no-repeat,
+ linear-gradient(var(--red),var(--red)) 29px 6px/2px 9px no-repeat}
+body[data-report] .sidebar-meta {border:0;border-top:1px solid var(--line);padding:1rem 0;
+ font: .78rem/1.48 var(--sans);color:var(--muted)}
+body[data-report] .sidebar .local-index{margin:0;border:0;background:none;padding:0;max-width:100%;border-radius:0}
+body[data-report] .sidebar .local-index summary {font:600 .73rem/1.4 var(--sans);
+ letter-spacing:.045em;margin:0;padding:.6rem 0;color:#414448}
+body[data-report] .sidebar nav {display:grid;gap:1px;margin:0 -.55rem 1.5rem;background:none}
+body[data-report] .sidebar nav a {display:block;padding:6px 9px;line-height:1.3;border-left:2px solid transparent;
+ border-radius:0;background:none;min-width:0}
+body[data-report] .sidebar nav a span {color:inherit;font:400 .81rem/1.36 var(--sans);text-transform:none}
+body[data-report] .sidebar nav a:is([aria-current],:focus-visible,:hover){
+ border-color:var(--red);color:var(--red);background:#f6efee}
+body[data-report] .sidebar-foot {margin-top:auto;padding:14px 0 2px;border-top:1px solid var(--line);font:.75rem/1.7 var(--sans)}
+body[data-report] .sidebar-foot a{display:block;color:var(--link)}
+body[data-report] .sidebar-foot a:hover{text-decoration:underline}
+body[data-report] .report-nav {display:flex;flex-wrap:wrap;justify-content:space-between;align-items:stretch;
+  min-height:63px;margin:0;padding:0;border-bottom:1px solid var(--line);gap:0 clamp(.4rem,1vw,1.8rem);
+  font: .86rem/1.4 var(--sans);background:#fff}
+body[data-report] .report-nav a {display:flex;align-items:center;padding:.95rem 0 .79rem;font:inherit;
+ color:#25282c;text-decoration:none;border-bottom:2px solid transparent;border-radius:0;background:transparent}
+body[data-report] .report-nav a:is([aria-current],:hover,:focus-visible) {border-color:var(--red);color:var(--red)}
+body[data-report] .report-nav a[aria-current]{font-weight:600}
+body[data-report] #report a:not(.report-nav a,button a,.schematic-card,.research-links a){
+ color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.15em;
+ text-decoration-color:#a3b4c0;overflow-wrap:anywhere}
+body[data-report] #report a:not(.report-nav a):hover{color:var(--red);text-decoration-color:currentColor}
+body[data-report] :is(a,button,summary,input,select):focus-visible{outline:2px solid #255176;outline-offset:3px}
+body #report header,body #report header.hero {padding:clamp(28px,3.4vw,62px) 0 24px;margin:0;background:white}
+body #report > section {padding:2.05rem 0 1.95rem;border:0;border-top:1px solid var(--line);background:white}
+body #report h1,body #report h2,body #report h3,body #report h4,body #report h5{
+ font-family:var(--text);color:var(--ink);text-wrap:balance;line-height:1.22;letter-spacing:-.012em;
+ overflow-wrap:break-word;max-width:46em}
+body #report h1 {font-size:clamp(2.08rem,3.2vw,3.15rem);font-weight:600;line-height:1.12;
+ margin:.43em 0 .44em;letter-spacing:-.022em}
+body #report h2 {font-size:clamp(1.52rem,2.04vw,2.1rem);font-weight:600;margin:.45em 0 .73em}
+body #report h3 {font-size:1.26rem;font-weight:600;margin:1.5em 0 .58em}
+body #report h4 {font-size:1.09rem;font-weight:600;margin:1.4em 0 .58em}
+body #report :is(.eyebrow,.section-number,.kicker,.panel-tag) {font:600 .74rem/1.4 var(--sans);
+ color:var(--red);letter-spacing:.055em;text-transform:uppercase;border:none;padding:0;gap:.6rem;flex-wrap:wrap}
+body #report .eyebrow span {font-weight:400;letter-spacing:.025em}
+/* Follow snr-laboratory.github.io/assets/style.css (14d6a28), adapted to the
+   available column measure. Leave figures, data tables and controls independent. */
+body[data-report] {letter-spacing:normal;word-spacing:normal;hyphens:none;text-rendering:optimizeLegibility}
+body #report p {margin:.74em 0 1.04em;overflow-wrap:break-word}
+body #report :is(p,li,blockquote,dd) {text-align:justify;text-align-last:left}
+body #report :is(.math.display,.equation,mjx-container[display="true"]) {text-align:center;text-align-last:center}
+body #report :is(.marginalia,.margin-pair>div,.reading-list>div,.cards>article,.steps>article,
+ .grid>article,.pair>article,.features,section,header) {container-type:inline-size}
+@container (width < 24rem) {
+ body #report :is(p,li,blockquote,dd) {text-align:left}
+}
+body #report :is(.local-links,.contents-links,.jump,.controls,.reading-list li,.plot-policy,.source-note) {
+ text-align:left;text-align-last:auto}
+body #report :is(header,section) > p + p:not([class],[id]) {margin-top:-.45em}
+body #report :is(p,li,blockquote,dd) {orphans:3;widows:3}
+body #report :is(.deck,.lead,.hero-deck){font:normal clamp(1.12rem,1.37vw,1.28rem)/1.48 var(--text);
+ max-width:78ch;margin:.65rem 0 1.1rem;color:#303236}
+body #report :is(header,section)>:is(p,ul,ol,dl):not(.notice,.pending,.limit,.runtime-error,.error,.summary){
+ max-width:min(88ch,var(--measure))}
+body #report section>ol li {margin-bottom:.65rem}
+body #report .margin-pair {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,var(--aside));
+ align-items:start;gap:var(--gap);margin:1.2rem 0 1.4rem}
+body #report .margin-pair>* {min-width:0}
+body #report .margin-pair>:is(p,div,ol,ul){max-width:90ch}
+body #report .margin-pair>:first-child,body #report .margin-pair>:first-child>:first-child{margin-top:0}
+body #report .margin-pair>:first-child>:last-child{margin-bottom:0}
+body #report .marginalia {display:block;border:0;border-left:2px solid var(--red);background:white;
+ font:normal .86rem/1.56 var(--sans);color:var(--muted);margin:0;padding:.15rem .3rem .15rem 1.06rem}
+body #report .marginalia :is(p,ul){margin:.45em 0 .65em}
+body #report .marginalia>:first-child {margin-top:0}
+body #report .marginalia>:last-child {margin-bottom:0}
+body #report .marginalia b,body #report .marginalia strong{color:#28282b}
+body #report :is(.notice,.pending,.limit,.summary,.notice.emphasis,.scope-note,.assumption){
+  border:0;border-left:2px solid var(--red);border-radius:0;background:#faf8f8;color:#433b3c;
+  padding:.6rem 1rem;font:normal .9rem/1.57 var(--sans);max-width:96ch}
+body #report figure {margin:1.25rem 0 1.8rem;min-width:0;max-width:100%}
+body #report figure img:not(.symbol){display:block;width:100%;height:auto;margin:auto;object-fit:contain}
+body #report img,body #report svg {max-width:100%}
+body #report .plot-container svg {max-width:none}
+body #report :is(figcaption,.plot-policy,.source-note,.legend-note,.caption,.overview-note,#mode-note,#detector-note,#detector-view-note){
+  color:var(--muted);font:normal .83rem/1.55 var(--sans);letter-spacing:0;max-width:116ch;margin:.65rem 0}
+body #report .plot-policy {font-size:.77rem;margin:1.4rem 0 0}
+body #report .figure-number {color:var(--red);font:600 .75rem/1.45 var(--sans);letter-spacing:.02em}
+body #report .plot,body #report .js-plotly-plot {min-width:0;overflow:clip}
+body #report :is(table,summary,.local-links,.contents-links,.controls,button,select,label,output,input,.score,.finding-strip,.cards,.download-row){
+  font-family:var(--sans);font-variant-numeric:tabular-nums}
+body #report .local-links,body #report .contents-links,body #report .jump {display:flex;gap:.4rem 1.1rem;flex-wrap:wrap;
+ padding:0;background:white;border:0;font:normal .86rem/1.5 var(--sans);margin:1.15rem 0}
+body #report .controls {background:#f7f7f6;border:0;box-shadow:none;border-radius:0;padding:.55rem .85rem;
+ margin:1rem 0;display:flex;gap:.65rem 1.4rem;flex-wrap:wrap;align-items:end;max-width:100%}
+body #report :is(label,button,select,input,output) {font-size:.83rem;max-width:100%}
+body #report :is(select,input,button) {color:var(--ink);border:1px solid #b3b6bb;background:white;border-radius:3px}
+body #report select {padding:.38rem 1.7rem .38rem .55rem;min-width:0}
+body #report button:hover,body #report button[aria-pressed="true"]{color:var(--red);border-color:var(--red)}
+body #report .controls label {margin:0;color:var(--muted);min-width:0;font-weight:400}
+body #report .controls label :is(select,input){margin:.22rem 0 0;display:block}
+body #report :is(.scroll,.table-wrap){overflow:auto;max-width:100%}
+body #report table {font-size:.83rem;line-height:1.45;border-collapse:collapse;border:0;color:var(--ink)}
+body #report :is(th,td){border:0;border-bottom:1px solid #dededf;vertical-align:top;
+  text-align:left;padding:.53rem .7rem;font-size:inherit;overflow-wrap:normal}
+body #report th{font-weight:600;color:#27292c;background:#f6f6f5;line-height:1.34;letter-spacing:0}
+body #report caption {font:500 .86rem/1.48 var(--sans);text-align:left;padding-bottom:.48rem}
+body #report tbody tr:hover {background:#faf6f4}
+body #report code {font:normal .88em/1.5 ui-monospace,Consolas,monospace;color:#362c2d;overflow-wrap:anywhere}
+body #report pre {font:normal .73rem/1.5 ui-monospace,Consolas,monospace;background:#f6f6f5;
+ border:1px solid var(--line);padding:.9rem;color:#26272a;max-height:480px;white-space:pre-wrap;overflow:auto;overflow-wrap:anywhere}
+body #report details {border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;background:white;
+  padding:.72rem 0;margin:1rem 0}
+body #report details>summary {cursor:pointer;font-weight:500;color:#354962;font-size:.9rem}
+body #report summary::marker{color:var(--red)}
+body #report details.comparison{padding:.9rem 0;border-top:1px solid #cec8c7}
+body #report details.comparison>summary{color:#7c252a;font:500 .95rem/1.5 var(--sans)}
+body #report details.comparison[open]>summary {margin-bottom:1.1rem}
+body #report details.comparison :is(p,ol,ul){max-width:88ch}
+body #report details.comparison summary:hover{text-decoration:underline;text-underline-offset:.22rem}
+body #report .equation {max-width:100%;font-size:.99em;overflow-x:auto;text-align:center;padding-block:.4rem}
+body #report mjx-container[display="true"] {overflow:auto;max-width:100%;padding:.33rem 0}
+body #report :is(.scorecard,.finding-strip,.cards,.study-metrics,.hero-grid,.metric-grid,.limit-grid){
+ border-color:var(--line);box-shadow:none;border-radius:0;background:white;color:var(--ink);gap:1rem}
+body #report :is(.score,.scorecard>div,.finding-strip>div,.cards>p,.study-metrics>article,.limit-grid>article,.operating-card){
+ border:0;border-top:1px solid var(--line);background:#fff;padding:.7rem .3rem;border-radius:0;
+ color:var(--ink);box-shadow:none}
+body #report :is(.score,.finding-strip,.cards,.study-metrics,.operating-card) :is(strong,b){
+ font:500 1.24rem/1.25 var(--sans);color:var(--ink);letter-spacing:-.015em}
+body #report :is(.score,.finding-strip,.cards,.study-metrics,.operating-card) span{color:var(--muted);font:.82rem/1.5 var(--sans)}
+body #report .schematic-card {background:white;border:1px solid var(--line);border-radius:0;color:var(--link)}
+body #report .schematic-card img{max-height:16rem}
+body #report footer {font:normal .82rem/1.52 var(--sans);color:var(--muted);background:white;
+ border-top:1px solid var(--line);padding:1.3rem 0;max-width:none}
+@media (max-width:1250px) {
+ body[data-report] .report-nav {font-size:.78rem;gap:0 .58rem;justify-content:flex-start;column-gap:1.15rem;align-content:center}
+ body[data-report] .report-nav a{padding:.48rem 0}
+ body[data-report]{--aside:218px;--gap:24px;--pad:27px}
+}
+@media (max-width:1100px) {
+ body #report .margin-pair{display:block}
+ body #report .marginalia{margin-top:1rem;max-width:76ch}
+ body[data-report]{--measure:100%}
+}
+@media (max-width:875px){
+ html{font-size:16px}
+ body[data-report]{--pad:clamp(15px,4vw,28px)}
+ body[data-report] main#report{margin-left:0}
+ body[data-report] .sidebar{position:static;width:100%;max-height:none;overflow:visible;
+   background:white;border:0;display:flex;flex-flow:row wrap;align-items:center;justify-content:space-between;padding:0 var(--pad)}
+ body[data-report] .sidebar .brand{min-height:51px;font-size:1.48rem}
+ body[data-report] .sidebar-meta,body[data-report] .sidebar-foot{display:none}
+ body[data-report] .sidebar details.local-index[open]{width:100%;order:2}
+ body[data-report] .sidebar details.local-index[open] nav{margin-bottom:.7rem;grid-template-columns:1fr 1fr}
+ body[data-report] .sidebar .local-index summary {font-size:.82rem;cursor:pointer}
+ body[data-report] .report-nav{font-size:.82rem;min-height:0;gap:.05rem 1.2rem;border-top:1px solid var(--line);
+  padding:.24rem 0;justify-content:flex-start}
+ body[data-report] .report-nav a{padding:.32rem 0}
+ body #report .plot-policy {margin-top:.9rem}
+ body #report .grid,body #report .pair,body #report .hero-grid,body #report .choice{grid-template-columns:1fr}
+ body #report h3{font-size:1.16rem}
+ body #report .controls{padding:.58rem}
+ body #report :is(th,td){padding:.45rem .5rem}
+}
+@media print{
+ body[data-report] .sidebar,body[data-report] .report-nav,.skip-link,.modebar,body #report .plot-policy{display:none!important}
+ body[data-report] main#report{margin:0;padding:0}
+ body[data-report] {--aside:25%;--measure:100%;font-size:10.4pt}
+ body #report > section {break-before:auto}
+ body #report .margin-pair {display:grid;gap:1rem}
+ body #report .marginalia {font-size:8.6pt}
+ body #report figure,body #report tr {break-inside:avoid}
+}

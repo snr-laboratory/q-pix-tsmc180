@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 705" role="img" aria-labelledby="title desc">
+<title id="title">Two clock routes and two ways to send data by switching a cold load</title>
+<desc id="desc">Each path represents one differential pair. Warm endpoints on the left and right lie outside the cryostat. The cold tap is in the centre. The clock is electrically independent of the modulated data line.</desc>
+<defs>
+ <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#17687a"/></marker>
+ <style>
+ text{font:15px system-ui,sans-serif;fill:#173647}.title{font-size:20px;font-weight:650}.head{font-weight:650}.note{font-size:13px;fill:#425e6f}
+ .signal,.branch{stroke:#17687a;stroke-width:2.4;fill:none}.signal{marker-end:url(#arrow)}
+ .node{fill:#17687a}.part{fill:#fff;stroke:#86a7ad;stroke-width:1.35}.thin{stroke:#d3dfdf}
+ .warm{fill:#f9f4e9}.cold{fill:#e8f3f5}.control{stroke:#a65634;stroke-width:2;fill:none}
+ </style>
+</defs>
+<rect width="1120" height="705" fill="white"/>
+<rect x="16" y="14" width="332" height="628" rx="7" class="warm"/>
+<rect x="358" y="14" width="404" height="628" rx="7" class="cold"/>
+<rect x="772" y="14" width="332" height="628" rx="7" class="warm"/>
+<g class="head" text-anchor="middle">
+ <text x="182" y="44" class="head">Room temperature · launch</text>
+ <text x="560" y="44" class="head">Liquid argon · Q-Pix</text>
+ <text x="938" y="44" class="head">Room temperature · return</text>
+</g>
+<path class="thin" d="M30 199H1090M30 338H1090M30 490H1090"/>
+<text x="35" y="80" class="title">1 · Clock through-loop</text>
+<rect x="40" y="106" width="220" height="48" rx="4" class="part"/>
+<text x="150" y="136" text-anchor="middle">Clock source</text>
+<path class="signal" d="M260 130H823"/><circle cx="555" cy="130" r="4.5" class="node"/>
+<text x="555" y="112" class="note" text-anchor="middle">Continuous 100 Ω line</text>
+<path class="branch" d="M555 130V150"/>
+<rect x="425" y="150" width="260" height="34" rx="4" class="part"/>
+<text x="555" y="172" text-anchor="middle">High-impedance clock input</text>
+<rect x="828" y="106" width="235" height="48" rx="4" class="part"/>
+<text x="945" y="136" text-anchor="middle">100 Ω load + monitor</text>
+<text x="35" y="229" class="title">2 · Clock to one endpoint</text>
+<rect x="40" y="246" width="265" height="46" rx="4" class="part"/>
+<text x="172" y="275" text-anchor="middle">Voltage drive · 100 Ω source</text>
+<path class="signal" d="M305 269H421"/>
+<rect x="425" y="246" width="287" height="46" rx="4" class="part"/>
+<text x="568" y="275" text-anchor="middle">High-impedance clock input</text>
+<text x="568" y="315" class="note" text-anchor="middle">One pair · check swing at the open end</text>
+<text x="938" y="263" class="note" text-anchor="middle">The reflected edge is absorbed</text>
+<text x="938" y="284" class="note" text-anchor="middle">at the matched source on the left.</text>
+<text x="35" y="368" class="title">3 · Data through-loop</text>
+<rect x="40" y="387" width="265" height="46" rx="4" class="part"/>
+<text x="172" y="415" text-anchor="middle">Quiet bias · matched source</text>
+<path class="signal" d="M305 410H823"/>
+<circle cx="555" cy="410" r="4.5" class="node"/>
+<path class="branch" d="M555 410V432"/>
+<rect x="439" y="432" width="232" height="39" rx="4" class="part"/>
+<text x="555" y="457" text-anchor="middle">Switchable shunt R</text>
+<path class="control" d="M439 451H392"/>
+<text x="393" y="437" class="note">Bit</text>
+<text x="555" y="395" class="note" text-anchor="middle">Separate data pair in and out</text>
+<rect x="828" y="387" width="235" height="46" rx="4" class="part"/>
+<text x="945" y="415" text-anchor="middle">100 Ω + differential sense</text>
+<text x="945" y="455" class="note" text-anchor="middle">Detect the transmitted level</text>
+<text x="35" y="523" class="title">4 · Data at one endpoint</text>
+<rect x="40" y="543" width="265" height="65" rx="4" class="part"/>
+<text x="172" y="569" text-anchor="middle">100 Ω source + sense</text>
+<text x="172" y="590" class="note" text-anchor="middle">Known DC bias</text>
+<path class="signal" d="M305 561H450"/><path class="signal" d="M455 589H309"/>
+<rect x="455" y="543" width="235" height="65" rx="4" class="part"/>
+<text x="572" y="569" text-anchor="middle">Switchable shunt R</text>
+<text x="572" y="590" class="note" text-anchor="middle">Open or loaded</text>
+<text x="377" y="580" text-anchor="middle" class="note">One pair</text>
+<text x="938" y="563" class="note" text-anchor="middle">Sense the outgoing data at the</text>
+<text x="938" y="586" class="note" text-anchor="middle">warm bias source. No return leg.</text>
+<text x="22" y="671" class="head">Each line represents a differential pair. Left and right can be on the same warm board.</text>
+<text x="22" y="693" class="note">The data switch bridges the two conductors. Its resistance includes the switch. Keep the operating clock on an independent line.</text>
+</svg>

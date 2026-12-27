@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-16 -45 880 665" width="1500" height="1100">
 <rect x="-16" y="-45" width="880" height="665" fill="white"/>
 <g font-family="sans-serif" fill="#203e4c">
-<text x="0" y="-25" font-size="15">Four-channel MIM core: native macro placement</text>
-<text x="0" y="-8" font-size="10">Routing and native assembly checks pending; qualified module masks remain unchanged</text>
+<text x="0" y="-25" font-size="15">Four-channel prototype · block placement</text>
+<text x="0" y="-8" font-size="10">The same six blocks serve both ground-return layouts</text>
 <rect x="24" y="32" width="424" height="544" fill="#dce8f0" stroke="#627c86"/>
 <text x="236" y="304" font-size="11" text-anchor="middle">X_CLOCK</text>
 <text x="236" y="320" font-size="8" text-anchor="middle">CLK_PHASE_MIM_V1</text>

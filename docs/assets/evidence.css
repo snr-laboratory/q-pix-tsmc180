@@ -1,0 +1,80 @@
+/* Module studies use the same typography as the overview, with room for wide plots. */
+:root { color-scheme:light; --ink:#172c3b; --muted:#526674; --teal:#147d82; --line:#dbe3e6; }
+* { box-sizing:border-box; }
+html { scroll-padding-top:20px; }
+body { margin:0; background:#fff; color:var(--ink); font:16px/1.65 system-ui,sans-serif; }
+main.evidence { max-width:1320px; margin:auto; padding:0 clamp(18px,4vw,54px) 60px; }
+a { color:#116b7c; text-underline-offset:3px; }
+a:hover { color:#184db2; }
+a:focus-visible, summary:focus-visible, select:focus-visible, button:focus-visible {
+  outline:3px solid #49a6c2; outline-offset:3px;
+}
+header { padding:30px 0 18px; }
+section { padding:32px 0; border-top:1px solid var(--line); }
+h1,h2 { font-family:"Iowan Old Style","Palatino Linotype","Book Antiqua",Georgia,serif;
+  font-weight:400; letter-spacing:-.035em; line-height:1.13; }
+h1 { margin:15px 0 18px; font-size:clamp(36px,4.6vw,60px); }
+h2 { margin:0 0 18px; font-size:clamp(28px,3vw,40px); }
+h3 { margin:28px 0 12px; font-size:20px; line-height:1.35; }
+p { margin:14px 0; }
+.kicker { color:var(--teal); font-weight:700; font-size:11px; letter-spacing:.12em; text-transform:uppercase; }
+.lead,.deck { font-size:18px; line-height:1.55; max-width:980px; color:#375263; }
+.notice,.limit,.pending { padding:14px 19px; color:#714f2a; border-left:3px solid #bd8645; background:#fbf5ec; font-size:14px; }
+.local-links,.contents-links { display:flex; flex-wrap:wrap; gap:6px 18px; margin:16px 0; font-size:13px; }
+.contents-links { padding:12px 16px; background:#f2f7f7; border-left:3px solid var(--teal); }
+.local-links a,.contents-links a { font-weight:600; }
+figure { margin:22px 0; min-width:0; }
+figure img { display:block; width:100%; height:auto; border:1px solid var(--line); }
+figcaption,.plot-policy,.scope-note,.legend-note { margin-top:12px; font-size:13px; line-height:1.65; color:var(--muted); }
+.grid,.vectors { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; }
+.grid > *, .vectors > * { min-width:0; }
+.cards { display:flex; gap:12px; flex-wrap:wrap; }
+.cards p { padding:15px 17px; flex:1 1 175px; background:#f2f7f7; font-size:14px; }
+.cards strong { display:block; font-size:24px; color:var(--teal); }
+table { border-collapse:collapse; width:100%; font-size:13px; font-variant-numeric:tabular-nums; }
+th,td { text-align:left; border-bottom:1px solid var(--line); padding:9px 12px; vertical-align:top; }
+th { background:#f2f7f7; color:#415b6b; font-weight:650; }
+tbody tr:hover { background:#f5fafa; }
+.scroll { overflow:auto; margin:14px 0 22px; }
+label { display:inline-block; margin:8px 0; max-width:100%; font-size:14px; }
+select,button { padding:7px 11px; font:inherit; color:var(--ink); background:white;
+  border:1px solid #b9cbd3; border-radius:3px; max-width:100%; }
+button,summary { cursor:pointer; }
+select { margin-right:8px; }
+details { border:1px solid var(--line); padding:14px 18px; margin:20px 0; }
+summary { font-size:14px; font-weight:650; }
+pre { white-space:pre-wrap; overflow-wrap:anywhere; font-size:12px; max-height:560px; overflow:auto; }
+code,p,td,a { overflow-wrap:anywhere; }
+.equation,mjx-container[display="true"] { max-width:100%; overflow-x:auto; overflow-y:hidden; padding:6px 0; }
+.equation { text-align:center; }
+.plot { min-width:0; max-width:100%; background:white; margin:14px 0; }
+/* Keep the previous SVG viewport contained until Plotly finishes a resize. */
+[data-report="isolation"] .plot { overflow:clip; }
+[data-report="csa-v4"] .plot { height:460px; border:1px solid var(--line); }
+[data-report="csa-v4"] #channel-scope { height:1500px; }
+[data-report="csa-v4"] table { display:block; overflow-x:auto; }
+#bode { height:650px; }
+.plot#area,#bias-power { height:450px; }
+[data-report="channel-v1"] #charge,[data-report="channel-v1"] #power,
+[data-report="shared-bias-v1"] #power { height:460px; }
+[data-report="shared-bias-v1"] #noise { height:470px; }
+[data-report^="clock-flat-"] #scope { min-height:1050px; }
+footer { border-top:1px solid var(--line); margin-top:24px; padding-top:18px; color:var(--muted); font-size:14px; }
+[data-report="isolation"] .kerf { background:#f2f7f7; padding:10px 22px; margin:8px 0 26px; }
+[data-report="isolation"] .kerf h3 { margin:10px 0; }
+.kerf-values { display:flex; align-items:flex-end; flex-wrap:wrap; gap:10px 20px; }
+.kerf-values label { margin:0; min-width:0; }
+.kerf-values input { display:block; box-sizing:border-box; margin-top:4px; padding:7px 10px; font:inherit;
+  background:#fff; border:1px solid #8ca1a9; color:var(--ink); border-radius:3px; width:12em; max-width:100%; }
+.kerf output { display:block; margin:15px 0; font-size:15px; font-variant-numeric:tabular-nums; }
+@media(max-width:860px) {
+  .grid,.vectors { grid-template-columns:minmax(0,1fr); gap:8px; }
+  header,section { padding:22px 0; }
+  body { font-size:15px; }
+  .lead,.deck { font-size:16px; }
+  header .local-links { gap:6px 12px; }
+  select { margin:5px 0; }
+  details { padding:12px; }
+}
+@media print { .contents-links,.local-links,select,.modebar { display:none!important; }
+  figure,.plot { break-inside:avoid; } body { font-size:10pt; } }

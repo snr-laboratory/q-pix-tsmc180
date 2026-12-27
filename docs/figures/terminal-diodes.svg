@@ -1,0 +1,213 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="2180" height="1510" version="1.1">
+<style type="text/css">
+.l0{
+  fill: #ffffff;
+  stroke: #ffffff;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width: 0.6;
+}
+.l1{
+  fill: #0099cc;
+  stroke: #0099cc;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width: 0.6;
+}
+.l2{
+  fill: #aaaaaa; fill-opacity: 0.2;
+  stroke: #aaaaaa;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width: 0.6;
+}
+.l3{
+  fill: #222222; fill-opacity: 0.5;
+  stroke: #222222;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width: 0.6;
+}
+.l4{
+  fill: #229900;
+  stroke: #229900;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width: 0.6;
+}
+.l5{
+  fill: #bb2200;
+  stroke: #bb2200;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width: 0.6;
+}
+.l6{
+  fill: #0066cc; fill-opacity: 0.5;
+  stroke: #0066cc;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width: 0.6;
+}
+.l7{
+  fill: #ff0000; fill-opacity: 0.5;
+  stroke: #ff0000;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width: 0.6;
+}
+.l8{
+  fill: #888800; fill-opacity: 0.5;
+  stroke: #888800;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width: 0.6;
+}
+.l9{
+  fill: #00aaaa; fill-opacity: 0.5;
+  stroke: #00aaaa;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width: 0.6;
+}
+.l10{
+  fill: #880088;
+  stroke: #880088;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width: 0.6;
+}
+.l11{
+  fill: #00ff00; fill-opacity: 0.5;
+  stroke: #00ff00;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width: 0.6;
+}
+.l12{
+  fill: #0000cc; fill-opacity: 0.5;
+  stroke: #0000cc;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width: 0.6;
+}
+.l13{
+  fill: #666600; fill-opacity: 0.5;
+  stroke: #666600;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width: 0.6;
+}
+.l14{
+  fill: #557755; fill-opacity: 0.2;
+  stroke: #557755;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width: 0.6;
+}
+.l15{
+  fill: #aa2222; fill-opacity: 0.5;
+  stroke: #aa2222;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width: 0.6;
+}
+.l16{
+  fill: #7ccc40; fill-opacity: 0.5;
+  stroke: #7ccc40;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width: 0.6;
+}
+.l17{
+  fill: #00ffcc; fill-opacity: 0.2;
+  stroke: #00ffcc;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width: 0.6;
+}
+.l18{
+  fill: #ce0097; fill-opacity: 0.5;
+  stroke: #ce0097;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width: 0.6;
+}
+.l19{
+  fill: #d2d46b; fill-opacity: 0.2;
+  stroke: #d2d46b;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width: 0.6;
+}
+.l20{
+  fill: #ef6158; fill-opacity: 0.2;
+  stroke: #ef6158;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width: 0.6;
+}
+.l21{
+  fill: #fdb200; fill-opacity: 0.2;
+  stroke: #fdb200;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width: 0.6;
+}
+text {font-family: Sans-Serif;}
+</style>
+<rect class="l0" x="0" y="0" width="2180" height="1510"/>
+<path class="l4" stroke-dasharray="10.2526,10.2526" style="fill:none;" d="M32.7 37.5674L2147.3 37.5674L2147.3 1487.35L32.7 1487.35L32.7 37.5674z"/>
+<path class="l4" d="M804.849 604.665L804.849 628.694"/>
+<path class="l4" d="M780.82 604.665L828.879 604.665"/>
+<path class="l4" d="M804.849 572.625L828.879 604.665"/>
+<path class="l4" d="M780.82 604.665L804.849 572.625"/>
+<path class="l4" d="M780.82 572.625L828.879 572.625"/>
+<path class="l4" d="M804.849 532.576L804.849 572.625"/>
+<path class="l4" d="M804.849 1011.57L804.849 1035.59"/>
+<path class="l4" d="M780.82 1011.57L828.879 1011.57"/>
+<path class="l4" d="M804.849 979.526L828.879 1011.57"/>
+<path class="l4" d="M780.82 1011.57L804.849 979.526"/>
+<path class="l4" d="M780.82 979.526L828.879 979.526"/>
+<path class="l4" d="M804.849 939.476L804.849 979.526"/>
+<path class="l5" d="M243.96 784.085L248.966 784.085"/>
+<path class="l5" d="M226.939 776.075L220.931 784.085L226.939 792.095L237.952 792.095L243.96 784.085L237.952 776.075L226.939 776.075"/>
+<path class="l5" d="M246.963 782.083L250.968 782.083L250.968 786.088L246.963 786.088L246.963 782.083z"/>
+<path class="l5" d="M243.96 377.185L248.966 377.185"/>
+<path class="l5" d="M226.939 369.175L220.931 377.185L226.939 385.195L237.952 385.195L243.96 377.185L237.952 369.175L226.939 369.175"/>
+<path class="l5" d="M246.963 375.183L250.968 375.183L250.968 379.187L246.963 379.187L246.963 375.183z"/>
+<path class="l5" d="M243.96 1190.99L248.966 1190.99"/>
+<path class="l5" d="M226.939 1182.98L220.931 1190.99L226.939 1199L237.952 1199L243.96 1190.99L237.952 1182.98L226.939 1182.98"/>
+<path class="l5" d="M246.963 1188.98L250.968 1188.98L250.968 1192.99L246.963 1192.99L246.963 1188.98z"/>
+<path class="l7" d="M243.96 1351.18L248.966 1351.18"/>
+<path class="l7" d="M226.939 1343.17L220.931 1351.18L226.939 1359.19L237.952 1359.19L243.96 1351.18L237.952 1343.17L226.939 1343.17"/>
+<path class="l7" d="M246.963 1349.18L250.968 1349.18L250.968 1353.19L246.963 1353.19L246.963 1349.18z"/>
+<path class="l5" d="M800.844 624.689L808.854 624.689L808.854 632.699L800.844 632.699L800.844 624.689z"/>
+<path class="l5" d="M800.844 528.571L808.854 528.571L808.854 536.581L800.844 536.581L800.844 528.571z"/>
+<path class="l5" d="M800.844 1031.59L808.854 1031.59L808.854 1039.6L800.844 1039.6L800.844 1031.59z"/>
+<path class="l5" d="M800.844 935.471L808.854 935.471L808.854 943.481L800.844 943.481L800.844 935.471z"/>
+<text fill="#0099cc"  xml:space="preserve" font-size="27.4898" transform="translate(162.177, 792.534)" >PAD</text>
+<text fill="#0099cc"  xml:space="preserve" font-size="27.4898" transform="translate(164.177, 385.633)" >POS</text>
+<text fill="#0099cc"  xml:space="preserve" font-size="27.4898" transform="translate(161.177, 1199.43)" >NEG</text>
+<text fill="#ff0000"  xml:space="preserve" font-size="27.4898" transform="translate(153.177, 1359.63)" >AVSS</text>
+<text fill="#222222"  xml:space="preserve" font-size="18.3265" transform="translate(836.889, 597.276)" >D_P</text>
+<text fill="#222222"  xml:space="preserve" font-size="18.3265" transform="translate(836.889, 1004.18)" >D_N</text>
+<path class="l1" d="M248.966 784.085L804.849 784.085"/>
+<path class="l1" d="M248.966 377.185L804.849 377.185"/>
+<path class="l1" d="M248.966 1190.99L804.849 1190.99"/>
+<path class="l1" d="M804.849 377.185L804.849 532.576"/>
+<path class="l1" d="M804.849 628.694L804.849 784.085"/>
+<path class="l1" d="M804.849 784.085L804.849 939.476"/>
+<path class="l1" d="M804.849 1035.59L804.849 1190.99"/>
+<circle class="l1" cx="804.849" cy="784.085" r="5.92729"/>
+<circle class="l1" cx="804.849" cy="784.085" r="5.92729"/>
+<circle class="l1" cx="804.849" cy="784.085" r="5.92729"/>
+<text fill="#222222"  xml:space="preserve" font-size="44.1503" transform="translate(112.798, 152.948)" >Primary pad diodes    /    1.8 V</text>
+<text fill="#222222"  xml:space="preserve" font-size="23.3247" transform="translate(112.798, 249.381)" >Both polarities use sixteen separate junction stripes with a common guard and current strap.</text>
+<text fill="#222222"  xml:space="preserve" font-size="31.6549" transform="translate(1282.24, 486.026)" >Two current paths</text>
+<text fill="#222222"  xml:space="preserve" font-size="24.1577" transform="translate(1282.24, 613.784)" >Positive input     PAD to POS</text>
+<text fill="#222222"  xml:space="preserve" font-size="24.1577" transform="translate(1282.24, 693.883)" >Negative input    NEG to PAD</text>
+<text fill="#222222"  xml:space="preserve" font-size="23.3247" transform="translate(1282.24, 843.711)" >16 × 1.2 × 8.8 µm per junction bank</text>
+<text fill="#222222"  xml:space="preserve" font-size="23.3247" transform="translate(1282.24, 923.81)" >320 µm of junction edge on each rail</text>
+<text fill="#222222"  xml:space="preserve" font-size="20.8256" transform="translate(346.686, 1354.07)" >P-well return and substrate pickup use separate metal.</text>
+</svg>

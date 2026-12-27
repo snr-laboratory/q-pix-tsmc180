@@ -1,0 +1,222 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 493" role="img" aria-labelledby="title desc">
+<title id="title">One 8 × 8 anode, three ways to instrument it</title>
+<desc id="desc">At four millimetre pitch, one chip serves the full tile, two chips each serve half, or four chips each serve one quadrant. Squares are sensing sites, circles show rear ASIC centres.</desc>
+<rect width="1140" height="493" fill="white"/>
+<style>text{font:15px system-ui,sans-serif;fill:#173647}.tag{font-size:19px;font-weight:650}.minor{font-size:13px;fill:#4c6678}</style>
+<text x="190" y="34" text-anchor="middle" class="tag">1 × 64 channels</text>
+<text x="190" y="58" text-anchor="middle" class="minor">8 × 8 pixels per ASIC</text>
+<rect x="48" y="82" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="84" y="82" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="120" y="82" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="156" y="82" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="192" y="82" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="228" y="82" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="264" y="82" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="300" y="82" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="48" y="118" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="84" y="118" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="120" y="118" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="156" y="118" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="192" y="118" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="228" y="118" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="264" y="118" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="300" y="118" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="48" y="154" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="84" y="154" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="120" y="154" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="156" y="154" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="192" y="154" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="228" y="154" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="264" y="154" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="300" y="154" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="48" y="190" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="84" y="190" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="120" y="190" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="156" y="190" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="192" y="190" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="228" y="190" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="264" y="190" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="300" y="190" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="48" y="226" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="84" y="226" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="120" y="226" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="156" y="226" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="192" y="226" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="228" y="226" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="264" y="226" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="300" y="226" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="48" y="262" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="84" y="262" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="120" y="262" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="156" y="262" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="192" y="262" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="228" y="262" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="264" y="262" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="300" y="262" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="48" y="298" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="84" y="298" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="120" y="298" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="156" y="298" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="192" y="298" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="228" y="298" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="264" y="298" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="300" y="298" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="48" y="334" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="84" y="334" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="120" y="334" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="156" y="334" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="192" y="334" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="228" y="334" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="264" y="334" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="300" y="334" width="32" height="32" rx="2" fill="#b9ded4"/>
+<path d="M190 224 L64 98" stroke="#244457" stroke-width="1.6" stroke-dasharray="5 4"/>
+<circle cx="190" cy="224" r="7" stroke="white" stroke-width="2" fill="#173647"/>
+<text x="190" y="398" text-anchor="middle">Farthest centre · 19.8 mm</text>
+<text x="570" y="34" text-anchor="middle" class="tag">2 × 32 channels</text>
+<text x="570" y="58" text-anchor="middle" class="minor">4 × 8 pixels per ASIC</text>
+<rect x="428" y="82" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="464" y="82" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="500" y="82" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="536" y="82" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="572" y="82" width="32" height="32" rx="2" fill="#abc8ea"/>
+<rect x="608" y="82" width="32" height="32" rx="2" fill="#abc8ea"/>
+<rect x="644" y="82" width="32" height="32" rx="2" fill="#abc8ea"/>
+<rect x="680" y="82" width="32" height="32" rx="2" fill="#abc8ea"/>
+<rect x="428" y="118" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="464" y="118" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="500" y="118" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="536" y="118" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="572" y="118" width="32" height="32" rx="2" fill="#abc8ea"/>
+<rect x="608" y="118" width="32" height="32" rx="2" fill="#abc8ea"/>
+<rect x="644" y="118" width="32" height="32" rx="2" fill="#abc8ea"/>
+<rect x="680" y="118" width="32" height="32" rx="2" fill="#abc8ea"/>
+<rect x="428" y="154" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="464" y="154" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="500" y="154" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="536" y="154" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="572" y="154" width="32" height="32" rx="2" fill="#abc8ea"/>
+<rect x="608" y="154" width="32" height="32" rx="2" fill="#abc8ea"/>
+<rect x="644" y="154" width="32" height="32" rx="2" fill="#abc8ea"/>
+<rect x="680" y="154" width="32" height="32" rx="2" fill="#abc8ea"/>
+<rect x="428" y="190" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="464" y="190" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="500" y="190" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="536" y="190" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="572" y="190" width="32" height="32" rx="2" fill="#abc8ea"/>
+<rect x="608" y="190" width="32" height="32" rx="2" fill="#abc8ea"/>
+<rect x="644" y="190" width="32" height="32" rx="2" fill="#abc8ea"/>
+<rect x="680" y="190" width="32" height="32" rx="2" fill="#abc8ea"/>
+<rect x="428" y="226" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="464" y="226" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="500" y="226" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="536" y="226" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="572" y="226" width="32" height="32" rx="2" fill="#abc8ea"/>
+<rect x="608" y="226" width="32" height="32" rx="2" fill="#abc8ea"/>
+<rect x="644" y="226" width="32" height="32" rx="2" fill="#abc8ea"/>
+<rect x="680" y="226" width="32" height="32" rx="2" fill="#abc8ea"/>
+<rect x="428" y="262" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="464" y="262" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="500" y="262" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="536" y="262" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="572" y="262" width="32" height="32" rx="2" fill="#abc8ea"/>
+<rect x="608" y="262" width="32" height="32" rx="2" fill="#abc8ea"/>
+<rect x="644" y="262" width="32" height="32" rx="2" fill="#abc8ea"/>
+<rect x="680" y="262" width="32" height="32" rx="2" fill="#abc8ea"/>
+<rect x="428" y="298" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="464" y="298" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="500" y="298" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="536" y="298" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="572" y="298" width="32" height="32" rx="2" fill="#abc8ea"/>
+<rect x="608" y="298" width="32" height="32" rx="2" fill="#abc8ea"/>
+<rect x="644" y="298" width="32" height="32" rx="2" fill="#abc8ea"/>
+<rect x="680" y="298" width="32" height="32" rx="2" fill="#abc8ea"/>
+<rect x="428" y="334" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="464" y="334" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="500" y="334" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="536" y="334" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="572" y="334" width="32" height="32" rx="2" fill="#abc8ea"/>
+<rect x="608" y="334" width="32" height="32" rx="2" fill="#abc8ea"/>
+<rect x="644" y="334" width="32" height="32" rx="2" fill="#abc8ea"/>
+<rect x="680" y="334" width="32" height="32" rx="2" fill="#abc8ea"/>
+<path d="M498 224 L444 98" stroke="#244457" stroke-width="1.6" stroke-dasharray="5 4"/>
+<circle cx="498" cy="224" r="7" stroke="white" stroke-width="2" fill="#173647"/>
+<path d="M642 224 L588 98" stroke="#244457" stroke-width="1.6" stroke-dasharray="5 4"/>
+<circle cx="642" cy="224" r="7" stroke="white" stroke-width="2" fill="#173647"/>
+<text x="570" y="398" text-anchor="middle">Farthest centre · 15.2 mm</text>
+<text x="950" y="34" text-anchor="middle" class="tag">4 × 16 channels</text>
+<text x="950" y="58" text-anchor="middle" class="minor">4 × 4 pixels per ASIC</text>
+<rect x="808" y="82" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="844" y="82" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="880" y="82" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="916" y="82" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="952" y="82" width="32" height="32" rx="2" fill="#abc8ea"/>
+<rect x="988" y="82" width="32" height="32" rx="2" fill="#abc8ea"/>
+<rect x="1024" y="82" width="32" height="32" rx="2" fill="#abc8ea"/>
+<rect x="1060" y="82" width="32" height="32" rx="2" fill="#abc8ea"/>
+<rect x="808" y="118" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="844" y="118" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="880" y="118" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="916" y="118" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="952" y="118" width="32" height="32" rx="2" fill="#abc8ea"/>
+<rect x="988" y="118" width="32" height="32" rx="2" fill="#abc8ea"/>
+<rect x="1024" y="118" width="32" height="32" rx="2" fill="#abc8ea"/>
+<rect x="1060" y="118" width="32" height="32" rx="2" fill="#abc8ea"/>
+<rect x="808" y="154" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="844" y="154" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="880" y="154" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="916" y="154" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="952" y="154" width="32" height="32" rx="2" fill="#abc8ea"/>
+<rect x="988" y="154" width="32" height="32" rx="2" fill="#abc8ea"/>
+<rect x="1024" y="154" width="32" height="32" rx="2" fill="#abc8ea"/>
+<rect x="1060" y="154" width="32" height="32" rx="2" fill="#abc8ea"/>
+<rect x="808" y="190" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="844" y="190" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="880" y="190" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="916" y="190" width="32" height="32" rx="2" fill="#b9ded4"/>
+<rect x="952" y="190" width="32" height="32" rx="2" fill="#abc8ea"/>
+<rect x="988" y="190" width="32" height="32" rx="2" fill="#abc8ea"/>
+<rect x="1024" y="190" width="32" height="32" rx="2" fill="#abc8ea"/>
+<rect x="1060" y="190" width="32" height="32" rx="2" fill="#abc8ea"/>
+<rect x="808" y="226" width="32" height="32" rx="2" fill="#edd2ad"/>
+<rect x="844" y="226" width="32" height="32" rx="2" fill="#edd2ad"/>
+<rect x="880" y="226" width="32" height="32" rx="2" fill="#edd2ad"/>
+<rect x="916" y="226" width="32" height="32" rx="2" fill="#edd2ad"/>
+<rect x="952" y="226" width="32" height="32" rx="2" fill="#d5c9e9"/>
+<rect x="988" y="226" width="32" height="32" rx="2" fill="#d5c9e9"/>
+<rect x="1024" y="226" width="32" height="32" rx="2" fill="#d5c9e9"/>
+<rect x="1060" y="226" width="32" height="32" rx="2" fill="#d5c9e9"/>
+<rect x="808" y="262" width="32" height="32" rx="2" fill="#edd2ad"/>
+<rect x="844" y="262" width="32" height="32" rx="2" fill="#edd2ad"/>
+<rect x="880" y="262" width="32" height="32" rx="2" fill="#edd2ad"/>
+<rect x="916" y="262" width="32" height="32" rx="2" fill="#edd2ad"/>
+<rect x="952" y="262" width="32" height="32" rx="2" fill="#d5c9e9"/>
+<rect x="988" y="262" width="32" height="32" rx="2" fill="#d5c9e9"/>
+<rect x="1024" y="262" width="32" height="32" rx="2" fill="#d5c9e9"/>
+<rect x="1060" y="262" width="32" height="32" rx="2" fill="#d5c9e9"/>
+<rect x="808" y="298" width="32" height="32" rx="2" fill="#edd2ad"/>
+<rect x="844" y="298" width="32" height="32" rx="2" fill="#edd2ad"/>
+<rect x="880" y="298" width="32" height="32" rx="2" fill="#edd2ad"/>
+<rect x="916" y="298" width="32" height="32" rx="2" fill="#edd2ad"/>
+<rect x="952" y="298" width="32" height="32" rx="2" fill="#d5c9e9"/>
+<rect x="988" y="298" width="32" height="32" rx="2" fill="#d5c9e9"/>
+<rect x="1024" y="298" width="32" height="32" rx="2" fill="#d5c9e9"/>
+<rect x="1060" y="298" width="32" height="32" rx="2" fill="#d5c9e9"/>
+<rect x="808" y="334" width="32" height="32" rx="2" fill="#edd2ad"/>
+<rect x="844" y="334" width="32" height="32" rx="2" fill="#edd2ad"/>
+<rect x="880" y="334" width="32" height="32" rx="2" fill="#edd2ad"/>
+<rect x="916" y="334" width="32" height="32" rx="2" fill="#edd2ad"/>
+<rect x="952" y="334" width="32" height="32" rx="2" fill="#d5c9e9"/>
+<rect x="988" y="334" width="32" height="32" rx="2" fill="#d5c9e9"/>
+<rect x="1024" y="334" width="32" height="32" rx="2" fill="#d5c9e9"/>
+<rect x="1060" y="334" width="32" height="32" rx="2" fill="#d5c9e9"/>
+<path d="M878 152 L824 98" stroke="#244457" stroke-width="1.6" stroke-dasharray="5 4"/>
+<circle cx="878" cy="152" r="7" stroke="white" stroke-width="2" fill="#173647"/>
+<path d="M1022 152 L968 98" stroke="#244457" stroke-width="1.6" stroke-dasharray="5 4"/>
+<circle cx="1022" cy="152" r="7" stroke="white" stroke-width="2" fill="#173647"/>
+<path d="M878 296 L824 242" stroke="#244457" stroke-width="1.6" stroke-dasharray="5 4"/>
+<circle cx="878" cy="296" r="7" stroke="white" stroke-width="2" fill="#173647"/>
+<path d="M1022 296 L968 242" stroke="#244457" stroke-width="1.6" stroke-dasharray="5 4"/>
+<circle cx="1022" cy="296" r="7" stroke="white" stroke-width="2" fill="#173647"/>
+<text x="950" y="398" text-anchor="middle">Farthest centre · 8.5 mm</text>
+<text x="570" y="442" text-anchor="middle">4.00 mm pitch · 28 mm between outer centres · 32 × 32 mm nominal coverage</text>
+<text x="570" y="470" text-anchor="middle" class="minor">Colour groups pixels by ASIC. Dots are rear-side chip centres. Dashed distances are geometric, before routing.</text></svg>

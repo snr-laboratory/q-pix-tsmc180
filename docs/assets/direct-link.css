@@ -1,0 +1,78 @@
+body[data-report="direct-link"] { --green:#117b78; --red:#aa4134; }
+.hero h1 { font-size:clamp(3rem,6.5vw,5.8rem); letter-spacing:-.05em; line-height:1.02; }
+.hero-deck { max-width:47em; }
+p, li { max-width:78ch; }
+p.notice, p.summary, .jump { max-width:none; }
+.pair,.steps { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; gap:20px; }
+.pair > figure { margin:0; }
+.pair { margin-block:22px; }
+.pair .schematic-main img { aspect-ratio:1.56;object-fit:contain; }
+.path { margin:32px 0 20px; }
+.path img { max-width:100%; }
+.jump { display:flex; gap:8px 22px; flex-wrap:wrap; font-weight:650; font-size:13px; }
+.jump a { text-decoration:none; border-bottom:1px solid #90c2c2; }
+.summary { margin:0 0 16px;padding:11px 15px; font-size:13px; color:var(--navy); border-left:3px solid var(--green); background:#f3f9f7; font-variant-numeric:tabular-nums; }
+.controls { margin-bottom:10px; }
+.controls select { font-size:13px; white-space:normal; }
+.controls button { cursor:pointer; color:white; background:#126579; font-weight:600; }
+.steps { gap:10px 26px; margin:24px 0; }
+.steps article { padding:12px 0 0; border-top:1px solid #aac5c7; }
+.steps p { font-size:14px; line-height:1.68; margin:6px 0 12px; }
+.steps b { color:var(--green); }
+.plot.tall { height:580px; }
+#pins {height:580px;}
+.flow-panel { border:1px solid #c6dbdf; border-radius:8px; padding:16px; background:#f8fbfc; font-size:14px; margin:22px 0 8px; }
+.flow-panel p { max-width:none; margin:14px 0; font-size:14px; line-height:1.6; }
+.flow-panel p:last-child { margin-bottom:0; }
+#flow-entries button { font:inherit; font-weight:650; padding:4px 8px; cursor:pointer; border:1px solid #8cbabb; border-radius:4px; background:white; color:#095856; }
+.flow-pick button:disabled { opacity:.42; cursor:default; }
+#flow-bitmap { display:grid; grid-template-columns:repeat(32,minmax(0,1fr)); gap:2px; font-variant-numeric:tabular-nums; }
+#flow-bitmap span { display:grid; gap:5px; text-align:center; }
+#flow-bitmap small { font-size:11px; color:#4f6a76; }
+#flow-bitmap b { background:#e0eaee; border-radius:2px; font:500 14px/2 monospace; color:#345368; }
+#flow-bitmap .set b { background:#107569; color:white; }
+#flow-bytes { display:flex; flex-wrap:wrap; gap:4px; }
+#flow-bytes span { background:#e1ebef; margin-top:8px; padding:6px 12px; border-radius:5px; font-size:12px; color:#2b485d; }
+#flow-bytes span:nth-child(4) { background:#d3ede6; }
+#flow-bytes code { display:block; padding:0; background:transparent; font-size:16px; color:#0a3849; }
+#flow-entries td:nth-child(3) { white-space:normal; text-align:left; min-width:136px; }
+@media (max-width:780px) { #flow-bitmap { grid-template-columns:repeat(16,minmax(0,1fr));row-gap:9px; } }
+@media (max-width:415px) { #flow-bitmap { grid-template-columns:repeat(8,minmax(0,1fr)); } }
+.link-cells figure { display:flex;flex-direction:column;align-items:stretch;gap:8px; }
+.link-cells img { display:block;width:100%;height:clamp(215px,26vw,375px);object-fit:contain; }
+.link-cells a:has(img) { display:block;border:1px solid #bfd4d7;border-radius:7px;background:white;overflow:hidden; }
+#spy-scope { height:630px; }
+#rx-trace, #hold-proof { height:480px; }
+#wire-summary, #spy-summary { min-height:60px; }
+#aperture-view {height:435px;}
+#detector-view {height:590px;}
+#power-bars { height:460px; }
+#power-curve, #phase-demand { height:390px; }
+#event-summary, #clip-summary, #power-summary, #pin-purpose { min-height:55px; }
+#source-ids { max-height:380px; overflow:auto; }
+table { font-size:12px; }
+td { text-align:right; }
+.wide td:last-child { text-align:left; white-space:normal; min-width:235px; }
+.wide th:last-child { text-align:left; }
+.selected-row { background:#e6f5ef; font-weight:650; }
+li { font-size:15px; margin-bottom:11px; }
+@media (max-width:1050px) {
+ .steps { gap:8px 16px; }
+ .pair {grid-template-columns:1fr;}
+ .die { max-width:720px; }
+}
+@media (max-width:700px) {
+ .steps { grid-template-columns:1fr; }
+ .plot.tall {height:620px;}
+ .hero h1 {font-size:clamp(2.9rem,12vw,4rem);}
+ .plot.large,#detector-view { height:430px; }
+ #pins { height:440px; }
+ #example, #clip, #pin { max-width:100%; min-width:0; width:100%; }
+ .controls label:has(#example),.controls label:has(#pin),.controls label:has(#clip) {flex-basis:100%;}
+ .controls button { min-height:40px; }
+ .finding-strip { grid-template-columns:1fr; gap:16px; }
+ .finding-strip div span { font-size:12px; margin-top:5px; }
+ .finding-strip div:last-child strong { font-size:23px; }
+ #power-bars {height:485px;}
+}
+@media print { .path { break-inside:avoid; } }
