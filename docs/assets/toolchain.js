@@ -84,14 +84,38 @@ window.REPORT_STATUS={ready:false,errors:[]};
      charge_extraction:fillrc.request.hashes,master_counts:physical.oa.libraries,
      project_views:physical.oa.cells,rerun_lvs:replay.lvs,rerun_bond:replay.bond},null,2);
  const cell=$('method-cell'),pin=$('method-pin'),viewer=$('pin-view');
- const oa=physical.oa;
+ const dataset=window.QPIX_DIE;
+ const proofs={}, extraction={};
+ for(const n of [167,196]){
+   const q=dataset['mask'+n], rc=dataset['rc'+n], src=q.source, a=q.oa;
+   const delta=rc.comparison;
+   const name=n===167?'Factory':'Project';
+   row('die-compare',[name,q.lvs.overall_result,...['ports','nets','instances'].map(k=>fmt(q.lvs['matched_'+k].layout)),
+       q.lvs.property_error_count,fmt(q.continuity.points)]);
+   row('die-sheets',[src.top+'.sch',1+Object.keys(src.hierarchy.sheets).length,src.calls,fmt(src.connections),
+       fmt(a.port_count),a.equal.xor_nm2+' nm²']);
+   row('native-deltas',[name,fmt(delta.inputs.samples),small(delta.inputs.max_delta_c_ff),small(delta.inputs.max_delta_r_ohm),
+       small(delta.well.max_delta_ohm),small(delta.supply.max_delta_ohm)]);
+   proofs[name]={layout:a.top,translator:a.translator,geometry:a.equal,masters:a.cells,supplier_checks:a.suppliers,
+       netlist:src,mask:q.qpix,lvs:q.lvs,combined:q.field.output_sha256,rules:q.rules};
+   extraction[name]={proof:rc.proof,files:rc.pex.files,inputs:rc.pex.request,source:rc.source,logs:rc.logs,
+       input:delta.inputs,grids:delta.supply,well:{...delta.well,wiring:Object.keys(delta.well.wiring)}};
+ }
+ $('native-results').textContent=JSON.stringify(proofs,null,2);
+ $('native-logs').textContent=JSON.stringify(extraction,null,2);
+ let oa;
  const directions={input:'Input',output:'Output',inputOutput:'Bidirectional'};
  const color={input:'#245783',output:'#ae2634',inputOutput:'#48604c'};
  const form={label:'pin-layer label on child metal',metal:'metal rectangle',pin:'pin-layer rectangle'};
- for(const k of Object.keys(oa.pins).sort((a,b)=>oa.cells[a].localeCompare(oa.cells[b]))){
-   cell.add(new Option(oa.cells[k],k));
+ function chooseDie(){
+   const pick=cell.value;
+   oa=dataset['mask'+$('method-die').value].oa;
+   const keys=Object.keys(oa.pins).filter(k=>Object.keys(oa.pins[k]).length);
+   keys.sort((a,b)=>oa.cells[a].localeCompare(oa.cells[b]));
+   cell.replaceChildren(...keys.map(k=>new Option(oa.cells[k],k)));
+   cell.value=keys.includes(pick)?pick:'QPIX_FRAME_TRIAL';
+   return show();
  }
- cell.value='QPIX_FRAME_TRIAL';
  function status(){
    const ports=oa.pins[cell.value],name=pin.value,v=ports[name];
    $('pin-fact').textContent=oa.cells[cell.value]+' · '+name+' · '+directions[v[3]]+
@@ -129,7 +153,8 @@ window.REPORT_STATUS={ready:false,errors:[]};
    status();const p=selected();
    return Plotly.restyle(viewer,{x:[p.x],y:[p.y],name:[pin.value]},[3]);
  }
- await show();
+ await chooseDie();
+ $('method-die').addEventListener('change',()=>chooseDie().catch(fail));
  function fail(e){REPORT_STATUS.errors.push(String(e));$('method-error').hidden=false;$('method-error').textContent=String(e)}
  pin.addEventListener('change',()=>select().catch(fail));
  cell.addEventListener('change',()=>show().catch(fail));

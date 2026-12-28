@@ -425,11 +425,11 @@ window.drawPhysical = async function drawPhysical(d) {
     const v=r.ac.results.decision,a=r.ac,n=r.dc,rate=r.estimate,c=i?color.b:color.a;
     const [idle,after]=r.live;
     const returned=after.packets_fc.reduce((x,y)=>x+y,0)/after.packets_fc.length;
-    cell('off-running',[r.k+' K',...[idle.held_fa,idle.average_fa,after.average_fa].map(q=>unit(q,1,5)),
+    cell('off-running',[r.k+' K',...[idle.held_fa,idle.average_fa,after.average_fa].map(q=>unit(-q,1,5)),
        unit(r.cost.charge_fc,1,5),unit(returned,1,5),unit(returned/r.cost.charge_fc-1,100,3)]);
     cell('series-table',[r.k+' K',unit(a.resistor_ohm),unit(v.plateau_mv_fc),unit(v.hz_3db,1e-6),
       unit(v.rms_uv),unit(v.enc_fc,1,4),unit(v.electrons,1,1)]);
-    cell('off-table',[r.k+' K',...[n.n_bulk_fa,n.p_bulk_fa,n.branch_fa,n.signal_fa,r.total_fa].map(t=>unit(t,1,3)),
+    cell('off-table',[r.k+' K',...[n.n_bulk_fa,n.p_bulk_fa,n.branch_fa,n.signal_fa,r.total_fa].map(t=>unit(-t,1,3)),
       unit(rate.seconds,1e3,1)+' ms',unit(rate.tile_hz,1,0)+' /s',unit(rate.duty,100,3)+'%',unit(rate.extra_uw)+' µW']);
     const x=a.frequency.map(f=>f/1e6);
     const curve=(y,yaxis,label,dash)=>({type:'scatter',x,y,yaxis,mode:'lines',name:r.k+' K · '+label,
@@ -438,14 +438,14 @@ window.drawPhysical = async function drawPhysical(d) {
                     curve(v.response_v_v.map(q=>q*a.thermal_nv_rt_hz),'y2','nV/√Hz','dash'));
     const sweep=r.off.cases.filter(s=>s.gmin_s===1e-20&&!s.delta_dummy_mv).sort((u,v)=>u.delta_sum_mv-v.delta_sum_mv);
     for(const key of ['sig','tied']){
-      offCurves.push({type:'scatter',x:sweep.map(s=>s.delta_sum_mv),y:sweep.map(s=>s.fa[key]),
+      offCurves.push({type:'scatter',x:sweep.map(s=>s.delta_sum_mv),y:sweep.map(s=>-s.fa[key]),
         name:r.k+' K · '+(key==='tied'?'NMOS replica':'Switch net'),mode:'lines+markers',
         line:{color:c,dash:key==='tied'?'dot':'solid'},marker:{symbol:i?'diamond-open':'circle',size:7},
         hovertemplate:'SUM shift %{x} mV · %{y:.4f} fA<extra>%{fullData.name}</extra>'});
     }
  });
  await plot('off-bias',offCurves,{height:405,xaxis:axis('SUM offset from operating point (mV)'),
-   yaxis:axis('Current leaving SUM (fA)'),margin:{...base.margin,t:112}});
+   yaxis:axis('Current entering SUM (fA)'),margin:{...base.margin,t:112}});
  await plot('series-gain',gainSeries,{height:525,xaxis:{...axis('Frequency (MHz)'),type:'log'},
    yaxis:{...axis('Gain (mV/fC)'),domain:[.56,1]},yaxis2:{...axis('Noise (nV/√Hz)'),domain:[0,.44]},
    margin:{...base.margin,t:105}});
@@ -957,7 +957,7 @@ window.drawPhysical = async function drawPhysical(d) {
  for(const r of c.contact.cases.filter(q=>q.gmin_s===1e-20)){
     const s=r.pex,v=s.leak_fa;
     cell('sensor-table',[r.k+' K',unit(s.series_ohm),unit(s.noise_nv_rt_hz,1,3),unit(r.bias_v,1,6),
-       ...[v.pri,v.sec,v.both].map(x=>r.k===77?'Unresolved':unit(x,1,5))]);
+       ...[v.pri,v.sec,v.both].map(x=>r.k===77?'Unresolved':unit(-x,1,5))]);
  }
  for(const r of c.trim){
     const t=r.timing;

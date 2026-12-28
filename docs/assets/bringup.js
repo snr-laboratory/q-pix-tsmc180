@@ -8,12 +8,32 @@ window.BRINGUP_STATUS=window.REPORT_STATUS={ready:false,errors:[]};
     $(name).addEventListener('change',()=>Promise.resolve().then(cb).catch(fail));
     return cb();
  };
- for(const [num,name] of data.pins) $('bench-pin').add(new Option(num+' · '+name,num));
- $('bench-pin').value='168';
- refresh('bench-pin',()=>{
-   const [,name,side,dir,purpose]=data.pins[Number($('bench-pin').value)-1];
-   $('pin-description').textContent=name+' · '+({N:'north',E:'east',S:'south',W:'west'})[side]+' · '+dir+'. '+purpose;
+ const maps={
+   167:[QPIX_WELL.pins167,'well-167.csv','well-factory.png','well-167.svg'],
+   196:[QPIX_WELL.pins196,'well-196.csv','well-project.png','well-196.svg']
+ };
+ let table=[];
+ const selector=$('bench-pin');
+ const current=()=>table.find(r=>r.site===Number(selector.value));
+ function describe(){
+   const pin=current(), group=$('bench-map').value;
+   $('pin-description').textContent=group+' bonds · site '+pin.site+' · '+pin.signal+' · '+
+      ({N:'north',E:'east',S:'south',W:'west'})[pin.side]+' · '+pin.direction+'. '+pin.function;
+ }
+ refresh('bench-map',()=>{
+   const selected=current();
+   const [items,csv,die,sch]=maps[$('bench-map').value];
+   table=items;
+   selector.replaceChildren(...table.map(p=>new Option(p.site+' · '+p.signal,p.site)));
+   const next=items.find(p=>p.signal===selected?.signal && p.direction!=='power')||
+       items.find(p=>p.signal==='AVDWELL_EXT')||items.find(p=>p.signal==='AIN_57');
+   selector.value=String(next.site);
+   $('bench-sites').href='data/'+csv;
+   $('bench-die').href='figures/'+die;
+   $('bench-top').href='figures/'+sch;
+   describe();
  });
+ refresh('bench-pin',describe);
  const state=()=>{
    const w=$('state').value.trim();
    $('decoded').textContent=/^[0-9a-f]{2}$/i.test(w)?

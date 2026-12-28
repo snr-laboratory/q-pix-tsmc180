@@ -8,210 +8,210 @@
 <text x="265" y="509">South · column increases to the right</text>
 <text x="86" y="488">0</text>
 <text x="43" y="452">0</text>
-<g><title>Row 0, column 0 · AIN_35 · die pad 202 · 16.86 mm</title>
+<g><title>Row 0, column 0 · AIN_35 · (-14, -14) mm</title>
 <rect x="62" y="423" width="48" height="48" rx="3" fill="#b9ded4"/>
 <text class="num" x="86" y="453">35</text></g>
 <text x="138" y="488">1</text>
-<g><title>Row 0, column 1 · AIN_34 · die pad 203 · 14.32 mm</title>
+<g><title>Row 0, column 1 · AIN_34 · (-10, -14) mm</title>
 <rect x="114" y="423" width="48" height="48" rx="3" fill="#b9ded4"/>
 <text class="num" x="138" y="453">34</text></g>
 <text x="190" y="488">2</text>
-<g><title>Row 0, column 2 · AIN_33 · die pad 204 · 12.58 mm</title>
+<g><title>Row 0, column 2 · AIN_33 · (-6, -14) mm</title>
 <rect x="166" y="423" width="48" height="48" rx="3" fill="#b9ded4"/>
 <text class="num" x="190" y="453">33</text></g>
 <text x="242" y="488">3</text>
-<g><title>Row 0, column 3 · AIN_32 · die pad 205 · 11.97 mm</title>
+<g><title>Row 0, column 3 · AIN_32 · (-2, -14) mm</title>
 <rect x="218" y="423" width="48" height="48" rx="3" fill="#b9ded4"/>
 <text class="num" x="242" y="453">32</text></g>
 <text x="294" y="488">4</text>
-<g><title>Row 0, column 4 · AIN_00 · die pad 58 · 11.97 mm</title>
+<g><title>Row 0, column 4 · AIN_00 · (+2, -14) mm</title>
 <rect x="270" y="423" width="48" height="48" rx="3" fill="#abc8ea"/>
 <text class="num" x="294" y="453">00</text></g>
 <text x="346" y="488">5</text>
-<g><title>Row 0, column 5 · AIN_01 · die pad 59 · 12.58 mm</title>
+<g><title>Row 0, column 5 · AIN_01 · (+6, -14) mm</title>
 <rect x="322" y="423" width="48" height="48" rx="3" fill="#abc8ea"/>
 <text class="num" x="346" y="453">01</text></g>
 <text x="398" y="488">6</text>
-<g><title>Row 0, column 6 · AIN_02 · die pad 60 · 14.32 mm</title>
+<g><title>Row 0, column 6 · AIN_02 · (+10, -14) mm</title>
 <rect x="374" y="423" width="48" height="48" rx="3" fill="#abc8ea"/>
 <text class="num" x="398" y="453">02</text></g>
 <text x="450" y="488">7</text>
-<g><title>Row 0, column 7 · AIN_03 · die pad 61 · 16.86 mm</title>
+<g><title>Row 0, column 7 · AIN_03 · (+14, -14) mm</title>
 <rect x="426" y="423" width="48" height="48" rx="3" fill="#abc8ea"/>
 <text class="num" x="450" y="453">03</text></g>
 <text x="43" y="400">1</text>
-<g><title>Row 1, column 0 · AIN_39 · die pad 195 · 14.61 mm</title>
+<g><title>Row 1, column 0 · AIN_39 · (-14, -10) mm</title>
 <rect x="62" y="371" width="48" height="48" rx="3" fill="#b9ded4"/>
 <text class="num" x="86" y="401">39</text></g>
-<g><title>Row 1, column 1 · AIN_38 · die pad 196 · 11.63 mm</title>
+<g><title>Row 1, column 1 · AIN_38 · (-10, -10) mm</title>
 <rect x="114" y="371" width="48" height="48" rx="3" fill="#b9ded4"/>
 <text class="num" x="138" y="401">38</text></g>
-<g><title>Row 1, column 2 · AIN_37 · die pad 200 · 9.17 mm</title>
+<g><title>Row 1, column 2 · AIN_37 · (-6, -10) mm</title>
 <rect x="166" y="371" width="48" height="48" rx="3" fill="#b9ded4"/>
 <text class="num" x="190" y="401">37</text></g>
-<g><title>Row 1, column 3 · AIN_36 · die pad 201 · 8.36 mm</title>
+<g><title>Row 1, column 3 · AIN_36 · (-2, -10) mm</title>
 <rect x="218" y="371" width="48" height="48" rx="3" fill="#b9ded4"/>
 <text class="num" x="242" y="401">36</text></g>
-<g><title>Row 1, column 4 · AIN_04 · die pad 62 · 8.36 mm</title>
+<g><title>Row 1, column 4 · AIN_04 · (+2, -10) mm</title>
 <rect x="270" y="371" width="48" height="48" rx="3" fill="#abc8ea"/>
 <text class="num" x="294" y="401">04</text></g>
-<g><title>Row 1, column 5 · AIN_05 · die pad 63 · 9.17 mm</title>
+<g><title>Row 1, column 5 · AIN_05 · (+6, -10) mm</title>
 <rect x="322" y="371" width="48" height="48" rx="3" fill="#abc8ea"/>
 <text class="num" x="346" y="401">05</text></g>
-<g><title>Row 1, column 6 · AIN_06 · die pad 67 · 11.63 mm</title>
+<g><title>Row 1, column 6 · AIN_06 · (+10, -10) mm</title>
 <rect x="374" y="371" width="48" height="48" rx="3" fill="#abc8ea"/>
 <text class="num" x="398" y="401">06</text></g>
-<g><title>Row 1, column 7 · AIN_07 · die pad 68 · 14.61 mm</title>
+<g><title>Row 1, column 7 · AIN_07 · (+14, -10) mm</title>
 <rect x="426" y="371" width="48" height="48" rx="3" fill="#abc8ea"/>
 <text class="num" x="450" y="401">07</text></g>
 <text x="43" y="348">2</text>
-<g><title>Row 2, column 0 · AIN_43 · die pad 191 · 12.73 mm</title>
+<g><title>Row 2, column 0 · AIN_43 · (-14, -6) mm</title>
 <rect x="62" y="319" width="48" height="48" rx="3" fill="#b9ded4"/>
 <text class="num" x="86" y="349">43</text></g>
-<g><title>Row 2, column 1 · AIN_42 · die pad 192 · 9.19 mm</title>
+<g><title>Row 2, column 1 · AIN_42 · (-10, -6) mm</title>
 <rect x="114" y="319" width="48" height="48" rx="3" fill="#b9ded4"/>
 <text class="num" x="138" y="349">42</text></g>
-<g><title>Row 2, column 2 · AIN_41 · die pad 193 · 6.23 mm</title>
+<g><title>Row 2, column 2 · AIN_41 · (-6, -6) mm</title>
 <rect x="166" y="319" width="48" height="48" rx="3" fill="#b9ded4"/>
 <text class="num" x="190" y="349">41</text></g>
-<g><title>Row 2, column 3 · AIN_40 · die pad 194 · 5.03 mm</title>
+<g><title>Row 2, column 3 · AIN_40 · (-2, -6) mm</title>
 <rect x="218" y="319" width="48" height="48" rx="3" fill="#b9ded4"/>
 <text class="num" x="242" y="349">40</text></g>
-<g><title>Row 2, column 4 · AIN_08 · die pad 69 · 5.03 mm</title>
+<g><title>Row 2, column 4 · AIN_08 · (+2, -6) mm</title>
 <rect x="270" y="319" width="48" height="48" rx="3" fill="#abc8ea"/>
 <text class="num" x="294" y="349">08</text></g>
-<g><title>Row 2, column 5 · AIN_09 · die pad 70 · 6.23 mm</title>
+<g><title>Row 2, column 5 · AIN_09 · (+6, -6) mm</title>
 <rect x="322" y="319" width="48" height="48" rx="3" fill="#abc8ea"/>
 <text class="num" x="346" y="349">09</text></g>
-<g><title>Row 2, column 6 · AIN_10 · die pad 71 · 9.19 mm</title>
+<g><title>Row 2, column 6 · AIN_10 · (+10, -6) mm</title>
 <rect x="374" y="319" width="48" height="48" rx="3" fill="#abc8ea"/>
 <text class="num" x="398" y="349">10</text></g>
-<g><title>Row 2, column 7 · AIN_11 · die pad 72 · 12.73 mm</title>
+<g><title>Row 2, column 7 · AIN_11 · (+14, -6) mm</title>
 <rect x="426" y="319" width="48" height="48" rx="3" fill="#abc8ea"/>
 <text class="num" x="450" y="349">11</text></g>
 <text x="43" y="296">3</text>
-<g><title>Row 3, column 0 · AIN_47 · die pad 184 · 11.74 mm</title>
+<g><title>Row 3, column 0 · AIN_47 · (-14, -2) mm</title>
 <rect x="62" y="267" width="48" height="48" rx="3" fill="#b9ded4"/>
 <text class="num" x="86" y="297">47</text></g>
-<g><title>Row 3, column 1 · AIN_46 · die pad 185 · 7.80 mm</title>
+<g><title>Row 3, column 1 · AIN_46 · (-10, -2) mm</title>
 <rect x="114" y="267" width="48" height="48" rx="3" fill="#b9ded4"/>
 <text class="num" x="138" y="297">46</text></g>
-<g><title>Row 3, column 2 · AIN_45 · die pad 186 · 3.99 mm</title>
+<g><title>Row 3, column 2 · AIN_45 · (-6, -2) mm</title>
 <rect x="166" y="267" width="48" height="48" rx="3" fill="#b9ded4"/>
 <text class="num" x="190" y="297">45</text></g>
-<g><title>Row 3, column 3 · AIN_44 · die pad 190 · 1.45 mm</title>
+<g><title>Row 3, column 3 · AIN_44 · (-2, -2) mm</title>
 <rect x="218" y="267" width="48" height="48" rx="3" fill="#b9ded4"/>
 <text class="num" x="242" y="297">44</text></g>
-<g><title>Row 3, column 4 · AIN_12 · die pad 73 · 1.45 mm</title>
+<g><title>Row 3, column 4 · AIN_12 · (+2, -2) mm</title>
 <rect x="270" y="267" width="48" height="48" rx="3" fill="#abc8ea"/>
 <text class="num" x="294" y="297">12</text></g>
-<g><title>Row 3, column 5 · AIN_13 · die pad 77 · 3.99 mm</title>
+<g><title>Row 3, column 5 · AIN_13 · (+6, -2) mm</title>
 <rect x="322" y="267" width="48" height="48" rx="3" fill="#abc8ea"/>
 <text class="num" x="346" y="297">13</text></g>
-<g><title>Row 3, column 6 · AIN_14 · die pad 78 · 7.80 mm</title>
+<g><title>Row 3, column 6 · AIN_14 · (+10, -2) mm</title>
 <rect x="374" y="267" width="48" height="48" rx="3" fill="#abc8ea"/>
 <text class="num" x="398" y="297">14</text></g>
-<g><title>Row 3, column 7 · AIN_15 · die pad 79 · 11.74 mm</title>
+<g><title>Row 3, column 7 · AIN_15 · (+14, -2) mm</title>
 <rect x="426" y="267" width="48" height="48" rx="3" fill="#abc8ea"/>
 <text class="num" x="450" y="297">15</text></g>
 <text x="43" y="244">4</text>
-<g><title>Row 4, column 0 · AIN_51 · die pad 177 · 11.66 mm</title>
+<g><title>Row 4, column 0 · AIN_51 · (-14, +2) mm</title>
 <rect x="62" y="215" width="48" height="48" rx="3" fill="#b9ded4"/>
 <text class="num" x="86" y="245">51</text></g>
-<g><title>Row 4, column 1 · AIN_50 · die pad 181 · 7.78 mm</title>
+<g><title>Row 4, column 1 · AIN_50 · (-10, +2) mm</title>
 <rect x="114" y="215" width="48" height="48" rx="3" fill="#b9ded4"/>
 <text class="num" x="138" y="245">50</text></g>
-<g><title>Row 4, column 2 · AIN_49 · die pad 182 · 4.03 mm</title>
+<g><title>Row 4, column 2 · AIN_49 · (-6, +2) mm</title>
 <rect x="166" y="215" width="48" height="48" rx="3" fill="#b9ded4"/>
 <text class="num" x="190" y="245">49</text></g>
-<g><title>Row 4, column 3 · AIN_48 · die pad 183 · 2.00 mm</title>
+<g><title>Row 4, column 3 · AIN_48 · (-2, +2) mm</title>
 <rect x="218" y="215" width="48" height="48" rx="3" fill="#b9ded4"/>
 <text class="num" x="242" y="245">48</text></g>
-<g><title>Row 4, column 4 · AIN_16 · die pad 80 · 2.00 mm</title>
+<g><title>Row 4, column 4 · AIN_16 · (+2, +2) mm</title>
 <rect x="270" y="215" width="48" height="48" rx="3" fill="#abc8ea"/>
 <text class="num" x="294" y="245">16</text></g>
-<g><title>Row 4, column 5 · AIN_17 · die pad 81 · 4.03 mm</title>
+<g><title>Row 4, column 5 · AIN_17 · (+6, +2) mm</title>
 <rect x="322" y="215" width="48" height="48" rx="3" fill="#abc8ea"/>
 <text class="num" x="346" y="245">17</text></g>
-<g><title>Row 4, column 6 · AIN_18 · die pad 82 · 7.78 mm</title>
+<g><title>Row 4, column 6 · AIN_18 · (+10, +2) mm</title>
 <rect x="374" y="215" width="48" height="48" rx="3" fill="#abc8ea"/>
 <text class="num" x="398" y="245">18</text></g>
-<g><title>Row 4, column 7 · AIN_19 · die pad 86 · 11.66 mm</title>
+<g><title>Row 4, column 7 · AIN_19 · (+14, +2) mm</title>
 <rect x="426" y="215" width="48" height="48" rx="3" fill="#abc8ea"/>
 <text class="num" x="450" y="245">19</text></g>
 <text x="43" y="192">5</text>
-<g><title>Row 5, column 0 · AIN_55 · die pad 173 · 12.61 mm</title>
+<g><title>Row 5, column 0 · AIN_55 · (-14, +6) mm</title>
 <rect x="62" y="163" width="48" height="48" rx="3" fill="#b9ded4"/>
 <text class="num" x="86" y="193">55</text></g>
-<g><title>Row 5, column 1 · AIN_54 · die pad 174 · 9.13 mm</title>
+<g><title>Row 5, column 1 · AIN_54 · (-10, +6) mm</title>
 <rect x="114" y="163" width="48" height="48" rx="3" fill="#b9ded4"/>
 <text class="num" x="138" y="193">54</text></g>
-<g><title>Row 5, column 2 · AIN_53 · die pad 175 · 6.31 mm</title>
+<g><title>Row 5, column 2 · AIN_53 · (-6, +6) mm</title>
 <rect x="166" y="163" width="48" height="48" rx="3" fill="#b9ded4"/>
 <text class="num" x="190" y="193">53</text></g>
-<g><title>Row 5, column 3 · AIN_52 · die pad 176 · 5.31 mm</title>
+<g><title>Row 5, column 3 · AIN_52 · (-2, +6) mm</title>
 <rect x="218" y="163" width="48" height="48" rx="3" fill="#b9ded4"/>
 <text class="num" x="242" y="193">52</text></g>
-<g><title>Row 5, column 4 · AIN_20 · die pad 87 · 5.31 mm</title>
+<g><title>Row 5, column 4 · AIN_20 · (+2, +6) mm</title>
 <rect x="270" y="163" width="48" height="48" rx="3" fill="#abc8ea"/>
 <text class="num" x="294" y="193">20</text></g>
-<g><title>Row 5, column 5 · AIN_21 · die pad 88 · 6.31 mm</title>
+<g><title>Row 5, column 5 · AIN_21 · (+6, +6) mm</title>
 <rect x="322" y="163" width="48" height="48" rx="3" fill="#abc8ea"/>
 <text class="num" x="346" y="193">21</text></g>
-<g><title>Row 5, column 6 · AIN_22 · die pad 89 · 9.13 mm</title>
+<g><title>Row 5, column 6 · AIN_22 · (+10, +6) mm</title>
 <rect x="374" y="163" width="48" height="48" rx="3" fill="#abc8ea"/>
 <text class="num" x="398" y="193">22</text></g>
-<g><title>Row 5, column 7 · AIN_23 · die pad 90 · 12.61 mm</title>
+<g><title>Row 5, column 7 · AIN_23 · (+14, +6) mm</title>
 <rect x="426" y="163" width="48" height="48" rx="3" fill="#abc8ea"/>
 <text class="num" x="450" y="193">23</text></g>
 <text x="43" y="140">6</text>
-<g><title>Row 6, column 0 · AIN_59 · die pad 166 · 14.27 mm</title>
+<g><title>Row 6, column 0 · AIN_59 · (-14, +10) mm</title>
 <rect x="62" y="111" width="48" height="48" rx="3" fill="#b9ded4"/>
 <text class="num" x="86" y="141">59</text></g>
-<g><title>Row 6, column 1 · AIN_58 · die pad 167 · 11.34 mm</title>
+<g><title>Row 6, column 1 · AIN_58 · (-10, +10) mm</title>
 <rect x="114" y="111" width="48" height="48" rx="3" fill="#b9ded4"/>
 <text class="num" x="138" y="141">58</text></g>
-<g><title>Row 6, column 2 · AIN_57 · die pad 171 · 9.52 mm</title>
+<g><title>Row 6, column 2 · AIN_57 · (-6, +10) mm</title>
 <rect x="166" y="111" width="48" height="48" rx="3" fill="#b9ded4"/>
 <text class="num" x="190" y="141">57</text></g>
-<g><title>Row 6, column 3 · AIN_56 · die pad 172 · 8.92 mm</title>
+<g><title>Row 6, column 3 · AIN_56 · (-2, +10) mm</title>
 <rect x="218" y="111" width="48" height="48" rx="3" fill="#b9ded4"/>
 <text class="num" x="242" y="141">56</text></g>
-<g><title>Row 6, column 4 · AIN_24 · die pad 91 · 8.92 mm</title>
+<g><title>Row 6, column 4 · AIN_24 · (+2, +10) mm</title>
 <rect x="270" y="111" width="48" height="48" rx="3" fill="#abc8ea"/>
 <text class="num" x="294" y="141">24</text></g>
-<g><title>Row 6, column 5 · AIN_25 · die pad 92 · 9.52 mm</title>
+<g><title>Row 6, column 5 · AIN_25 · (+6, +10) mm</title>
 <rect x="322" y="111" width="48" height="48" rx="3" fill="#abc8ea"/>
 <text class="num" x="346" y="141">25</text></g>
-<g><title>Row 6, column 6 · AIN_26 · die pad 96 · 11.34 mm</title>
+<g><title>Row 6, column 6 · AIN_26 · (+10, +10) mm</title>
 <rect x="374" y="111" width="48" height="48" rx="3" fill="#abc8ea"/>
 <text class="num" x="398" y="141">26</text></g>
-<g><title>Row 6, column 7 · AIN_27 · die pad 97 · 14.27 mm</title>
+<g><title>Row 6, column 7 · AIN_27 · (+14, +10) mm</title>
 <rect x="426" y="111" width="48" height="48" rx="3" fill="#abc8ea"/>
 <text class="num" x="450" y="141">27</text></g>
 <text x="43" y="88">7</text>
-<g><title>Row 7, column 0 · AIN_63 · die pad 162 · 16.65 mm</title>
+<g><title>Row 7, column 0 · AIN_63 · (-14, +14) mm</title>
 <rect x="62" y="59" width="48" height="48" rx="3" fill="#b9ded4"/>
 <text class="num" x="86" y="89">63</text></g>
-<g><title>Row 7, column 1 · AIN_62 · die pad 163 · 14.24 mm</title>
+<g><title>Row 7, column 1 · AIN_62 · (-10, +14) mm</title>
 <rect x="114" y="59" width="48" height="48" rx="3" fill="#b9ded4"/>
 <text class="num" x="138" y="89">62</text></g>
-<g><title>Row 7, column 2 · AIN_61 · die pad 164 · 12.67 mm</title>
+<g><title>Row 7, column 2 · AIN_61 · (-6, +14) mm</title>
 <rect x="166" y="59" width="48" height="48" rx="3" fill="#b9ded4"/>
 <text class="num" x="190" y="89">61</text></g>
-<g><title>Row 7, column 3 · AIN_60 · die pad 165 · 12.26 mm</title>
+<g><title>Row 7, column 3 · AIN_60 · (-2, +14) mm</title>
 <rect x="218" y="59" width="48" height="48" rx="3" fill="#b9ded4"/>
 <text class="num" x="242" y="89">60</text></g>
-<g><title>Row 7, column 4 · AIN_28 · die pad 98 · 12.26 mm</title>
+<g><title>Row 7, column 4 · AIN_28 · (+2, +14) mm</title>
 <rect x="270" y="59" width="48" height="48" rx="3" fill="#abc8ea"/>
 <text class="num" x="294" y="89">28</text></g>
-<g><title>Row 7, column 5 · AIN_29 · die pad 99 · 12.67 mm</title>
+<g><title>Row 7, column 5 · AIN_29 · (+6, +14) mm</title>
 <rect x="322" y="59" width="48" height="48" rx="3" fill="#abc8ea"/>
 <text class="num" x="346" y="89">29</text></g>
-<g><title>Row 7, column 6 · AIN_30 · die pad 100 · 14.24 mm</title>
+<g><title>Row 7, column 6 · AIN_30 · (+10, +14) mm</title>
 <rect x="374" y="59" width="48" height="48" rx="3" fill="#abc8ea"/>
 <text class="num" x="398" y="89">30</text></g>
-<g><title>Row 7, column 7 · AIN_31 · die pad 101 · 16.65 mm</title>
+<g><title>Row 7, column 7 · AIN_31 · (+14, +14) mm</title>
 <rect x="426" y="59" width="48" height="48" rx="3" fill="#abc8ea"/>
 <text class="num" x="450" y="89">31</text></g>
 </svg>

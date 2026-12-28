@@ -1,0 +1,197 @@
+site,side,signal,contact,x_um,y_um,pitch_um,landing,cell,direction,function
+1,S,AVDD,AVDD,184.0,76.78,0,PAD60LA,bond_POS,power,Analog 1.8 V
+2,S,AVSS,AVSS,294.0,76.78,110,PAD60LA,bond_NEG,power,"Analog, substrate and protection return"
+3,S,AVSS,AVSS,379.0,76.78,85,PAD60LA,bond_NEG,power,"Analog, substrate and protection return"
+4,S,I_CLK_EXT,I_CLK_EXT,469.0,76.78,90,PAD60LA,QPIX_DIODE_D,in,Source 5 µA into the clock receiver NMOS reference. Separate from the three sink masters.
+5,S,AVSS,AVSS,564.0,76.78,95,PAD60LA,bond_NEG,power,"Analog, substrate and protection return"
+6,S,MCLK_P,MCLK_P,659.0,76.78,95,PAD60LA,QPIX_DIODE_D,in,Differential MCLK at 40 MHz. Terminate at the tap or continue to the warm end.
+7,S,MCLK_N,MCLK_N,754.0,76.78,95,PAD60LA,QPIX_DIODE_D,in,Differential MCLK at 40 MHz. Terminate at the tap or continue to the warm end.
+8,S,AVSS,AVSS,849.0,76.78,95,PAD60LA,bond_NEG,power,"Analog, substrate and protection return"
+10,S,AVDD,AVDD,1016.0,76.78,167,PAD60LA,bond_POS,power,Analog 1.8 V
+11,S,DVSS,DVSS,1126.0,76.78,110,PAD60LA,bond_NEG,power,Digital core return
+12,S,DVDD,DVDD,1236.0,76.78,110,PAD60LA,bond_POS,power,Digital 1.8 V
+13,S,MCLK,PAD_MCLK,1321.0,76.78,85,PAD60LA,QPIX_DIODE_D,in,Optional single-ended bench clock. Park low for differential operation.
+14,S,CLK_SEL,PAD_CLK_SEL,1408.0,76.78,87,PAD60LA,QPIX_DIODE_D,in,Select the bench clock while stopped. Default to the differential receiver. Provide external startup bias.
+15,S,RESET_N,PAD_RESET_N,1503.0,76.78,95,PAD60LA,QPIX_DIODE_D,in,"Asynchronous assertion, synchronized release in each clock domain; inhibits acquisition, never shorts Cf. Provide external startup bias."
+16,S,RUN_EN,PAD_RUN_EN,1598.0,76.78,95,PAD60LA,QPIX_DIODE_D,in,"Hardware acquisition permit, default low; AND with valid active ACQ_ARM and settled-reference state. Provide external startup bias."
+17,S,SYNC_IN,PAD_SYNC_IN,1693.0,76.78,95,PAD60LA,QPIX_DIODE_D,in,Fresh start edge after RUN_EN if bit 193 is set. Hold low otherwise. A late edge raises ALERT_N.
+18,S,DVSS,DVSS,1788.0,76.78,95,PAD60LA,bond_NEG,power,Digital core return
+19,S,DVSS,DVSS,1875.0,76.78,87,PAD60LA,bond_NEG,power,Digital core return
+20,S,DVDD,DVDD,1985.0,76.78,110,PAD60LA,bond_POS,power,Digital 1.8 V
+21,S,CFG_SCLK,PAD_CFG_SCLK,2073.0,76.78,88,PAD60LA,QPIX_DIODE_D,in,"Intermittent configuration clock, idle low; 0.1..1 MHz design target. Provide external startup bias."
+22,S,CFG_SDI,PAD_CFG_SDI,2168.0,76.78,95,PAD60LA,QPIX_DIODE_D,in,Sample on rising CFG_SCLK; MSB-first frame. Provide external startup bias.
+23,S,CFG_SDO,PAD_CFG_SDO,2263.0,76.78,95,PAD60LA,QPIX_DIODE_D,out,Readback changes on falling CFG_SCLK; high impedance when CFG_CS_N is high.
+24,S,CFG_CS_N,PAD_CFG_CS_N,2358.0,76.78,95,PAD60LA,QPIX_DIODE_D,in,Active-low frame select; default high. Provide external startup bias.
+25,S,CFG_LOAD,PAD_CFG_LOAD,2453.0,76.78,95,PAD60LA,QPIX_DIODE_D,in,Rising request applies a valid frozen shadow image only after the safe-commit handshake. Provide external startup bias.
+26,S,CFG_ACK,PAD_CFG_ACK,2547.0,76.78,94,PAD60LA,QPIX_DIODE_D,out,Toggle on successful commit after restart holdoff.
+27,S,DVSS,DVSS,2634.0,76.78,87,PAD60LA,bond_NEG,power,Digital core return
+28,S,DVDD,DVDD,2744.0,76.78,110,PAD60LA,bond_POS,power,Digital 1.8 V
+29,S,ALERT_N,PAD_ALERT_N,2832.0,76.78,88,PAD60LA,QPIX_DIODE_D,out,"Open drain. Pull up to local 1.8 V. Low reports loss, fault or a late sync."
+30,S,DVSS,DVSS,2919.0,76.78,87,PAD60LA,bond_NEG,power,Digital core return
+31,S,DVDD,DVDD,3029.0,76.78,110,PAD60LA,bond_POS,power,Digital 1.8 V
+32,S,DATA_P,PAD_DATA_P,3117.0,76.78,88,PAD60LA,QPIX_DIODE_D,out,One side of the complementary burst pair. High impedance at idle. Fit 47 Ω in this leg at the die. Terminate in 50 Ω at the receiver to 0.9125 V.
+33,S,DATA_N,PAD_DATA_N,3212.0,76.78,95,PAD60LA,QPIX_DIODE_D,out,One side of the complementary burst pair. High impedance at idle. Fit 47 Ω in this leg at the die. Terminate in 50 Ω at the receiver to 0.8875 V.
+34,S,DVSS,DVSS,3307.0,76.78,95,PAD60LA,bond_NEG,power,Digital core return
+35,S,SPY_A_P,PAD_SPY_A_P,3402.0,76.78,95,PAD60LA,QPIX_DIODE_D,out,Registered EVENT before record masking. Requires channel OBSERVE_EN. Bit 908 enables both legs. High impedance at reset. Fit 47 Ω in this leg at the die. Terminate in 50 Ω at the receiver to 0.9125 V.
+36,S,SPY_A_N,PAD_SPY_A_N,3497.0,76.78,95,PAD60LA,QPIX_DIODE_D,out,Registered EVENT before record masking. Requires channel OBSERVE_EN. Bit 908 enables both legs. High impedance at reset. Fit 47 Ω in this leg at the die. Terminate in 50 Ω at the receiver to 0.8875 V.
+37,S,DVDD,DVDD,3592.0,76.78,95,PAD60LA,bond_POS,power,Digital 1.8 V
+38,S,SPY_B_P,PAD_SPY_B_P,3687.0,76.78,95,PAD60LA,QPIX_DIODE_D,out,Registered EVENT before record masking. Requires channel OBSERVE_EN. Bit 909 enables both legs. High impedance at reset. Fit 47 Ω in this leg at the die. Terminate in 50 Ω at the receiver to 0.9125 V.
+39,S,SPY_B_N,PAD_SPY_B_N,3782.0,76.78,95,PAD60LA,QPIX_DIODE_D,out,Registered EVENT before record masking. Requires channel OBSERVE_EN. Bit 909 enables both legs. High impedance at reset. Fit 47 Ω in this leg at the die. Terminate in 50 Ω at the receiver to 0.8875 V.
+40,S,DVSS,DVSS,3876.0,76.78,94,PAD60LA,bond_NEG,power,Digital core return
+41,S,SPY_CLK_P,PAD_SPY_CLK_P,3971.0,76.78,95,PAD60LA,QPIX_DIODE_D,out,"Sample strobe, falling edge at the centre of a sample. Bit 910 enables both legs. High impedance at reset. Fit 47 Ω in this leg at the die. Terminate in 50 Ω at the receiver to 0.9125 V."
+42,S,SPY_CLK_N,PAD_SPY_CLK_N,4065.0,76.78,94,PAD60LA,QPIX_DIODE_D,out,"Sample strobe, falling edge at the centre of a sample. Bit 910 enables both legs. High impedance at reset. Fit 47 Ω in this leg at the die. Terminate in 50 Ω at the receiver to 0.8875 V."
+43,S,DVDD,DVDD,4150.0,76.78,85,PAD60LA,bond_POS,power,Digital 1.8 V
+44,S,DVSS,DVSS,4260.0,76.78,110,PAD60LA,bond_NEG,power,Digital core return
+45,S,DVSS,DVSS,4345.0,76.78,85,PAD60LA,bond_NEG,power,Digital core return
+46,S,AVDD,AVDD,4455.0,76.78,110,PAD60LA,bond_POS,power,Analog 1.8 V
+48,S,AVSS,AVSS,4621.0,76.78,166,PAD60LA,bond_NEG,power,"Analog, substrate and protection return"
+49,S,AVSS,AVSS,4706.0,76.78,85,PAD60LA,bond_NEG,power,"Analog, substrate and protection return"
+50,S,AVDD,AVDD,4816.0,76.78,110,PAD60LA,bond_POS,power,Analog 1.8 V
+51,E,AVDD,AVDD,4923.22,184.0,0,PAD60LA,bond_POS,power,Analog 1.8 V
+52,E,AVSS,AVSS,4923.22,294.0,110,PAD60LA,bond_NEG,power,"Analog, substrate and protection return"
+53,E,AVSS,AVSS,4923.22,379.0,85,PAD60LA,bond_NEG,power,"Analog, substrate and protection return"
+54,E,AIN_00,PAD_AIN_00,4923.22,468.0,89,PAD60LA,QPIX_DIODE_D,in,Detector current into the local CSA summing node.
+55,E,AIN_01,PAD_AIN_01,4923.22,562.0,94,PAD60LA,QPIX_DIODE_D,in,Detector current into the local CSA summing node.
+56,E,AIN_02,PAD_AIN_02,4923.22,657.0,95,PAD60LA,QPIX_DIODE_D,in,Detector current into the local CSA summing node.
+57,E,AIN_03,PAD_AIN_03,4923.22,751.0,94,PAD60LA,QPIX_DIODE_D,in,Detector current into the local CSA summing node.
+58,E,AIN_04,PAD_AIN_04,4923.22,846.0,95,PAD60LA,QPIX_DIODE_D,in,Detector current into the local CSA summing node.
+59,E,AIN_05,PAD_AIN_05,4923.22,940.0,94,PAD60LA,QPIX_DIODE_D,in,Detector current into the local CSA summing node.
+60,E,AVDD,AVDD,4923.22,1027.0,87,PAD60LA,bond_POS,power,Analog 1.8 V
+61,E,AVSS,AVSS,4923.22,1137.0,110,PAD60LA,bond_NEG,power,"Analog, substrate and protection return"
+62,E,AVSS,AVSS,4923.22,1224.0,87,PAD60LA,bond_NEG,power,"Analog, substrate and protection return"
+63,E,AIN_06,PAD_AIN_06,4923.22,1318.0,94,PAD60LA,QPIX_DIODE_D,in,Detector current into the local CSA summing node.
+64,E,AIN_07,PAD_AIN_07,4923.22,1413.0,95,PAD60LA,QPIX_DIODE_D,in,Detector current into the local CSA summing node.
+65,E,AIN_08,PAD_AIN_08,4923.22,1507.0,94,PAD60LA,QPIX_DIODE_D,in,Detector current into the local CSA summing node.
+66,E,AIN_09,PAD_AIN_09,4923.22,1602.0,95,PAD60LA,QPIX_DIODE_D,in,Detector current into the local CSA summing node.
+67,E,AIN_10,PAD_AIN_10,4923.22,1696.0,94,PAD60LA,QPIX_DIODE_D,in,Detector current into the local CSA summing node.
+68,E,AIN_11,PAD_AIN_11,4923.22,1791.0,95,PAD60LA,QPIX_DIODE_D,in,Detector current into the local CSA summing node.
+69,E,AIN_12,PAD_AIN_12,4923.22,1886.0,95,PAD60LA,QPIX_DIODE_D,in,Detector current into the local CSA summing node.
+70,E,AVDD,AVDD,4923.22,1972.0,86,PAD60LA,bond_POS,power,Analog 1.8 V
+71,E,AVSS,AVSS,4923.22,2082.0,110,PAD60LA,bond_NEG,power,"Analog, substrate and protection return"
+72,E,AVSS,AVSS,4923.22,2169.0,87,PAD60LA,bond_NEG,power,"Analog, substrate and protection return"
+73,E,AIN_13,PAD_AIN_13,4923.22,2264.0,95,PAD60LA,QPIX_DIODE_D,in,Detector current into the local CSA summing node.
+74,E,AIN_14,PAD_AIN_14,4923.22,2358.0,94,PAD60LA,QPIX_DIODE_D,in,Detector current into the local CSA summing node.
+75,E,AIN_15,PAD_AIN_15,4923.22,2453.0,95,PAD60LA,QPIX_DIODE_D,in,Detector current into the local CSA summing node.
+76,E,AIN_16,PAD_AIN_16,4923.22,2547.0,94,PAD60LA,QPIX_DIODE_D,in,Detector current into the local CSA summing node.
+77,E,AIN_17,PAD_AIN_17,4923.22,2642.0,95,PAD60LA,QPIX_DIODE_D,in,Detector current into the local CSA summing node.
+78,E,AIN_18,PAD_AIN_18,4923.22,2736.0,94,PAD60LA,QPIX_DIODE_D,in,Detector current into the local CSA summing node.
+79,E,AVDD,AVDD,4923.22,2831.0,95,PAD60LA,bond_POS,power,Analog 1.8 V
+80,E,AVSS,AVSS,4923.22,2941.0,110,PAD60LA,bond_NEG,power,"Analog, substrate and protection return"
+81,E,AVSS,AVSS,4923.22,3026.0,85,PAD60LA,bond_NEG,power,"Analog, substrate and protection return"
+82,E,AIN_19,PAD_AIN_19,4923.22,3114.0,88,PAD60LA,QPIX_DIODE_D,in,Detector current into the local CSA summing node.
+83,E,AIN_20,PAD_AIN_20,4923.22,3209.0,95,PAD60LA,QPIX_DIODE_D,in,Detector current into the local CSA summing node.
+84,E,AIN_21,PAD_AIN_21,4923.22,3304.0,95,PAD60LA,QPIX_DIODE_D,in,Detector current into the local CSA summing node.
+85,E,AIN_22,PAD_AIN_22,4923.22,3398.0,94,PAD60LA,QPIX_DIODE_D,in,Detector current into the local CSA summing node.
+86,E,AIN_23,PAD_AIN_23,4923.22,3493.0,95,PAD60LA,QPIX_DIODE_D,in,Detector current into the local CSA summing node.
+87,E,AIN_24,PAD_AIN_24,4923.22,3587.0,94,PAD60LA,QPIX_DIODE_D,in,Detector current into the local CSA summing node.
+88,E,AIN_25,PAD_AIN_25,4923.22,3682.0,95,PAD60LA,QPIX_DIODE_D,in,Detector current into the local CSA summing node.
+89,E,AVDD,AVDD,4923.22,3768.0,86,PAD60LA,bond_POS,power,Analog 1.8 V
+90,E,AVSS,AVSS,4923.22,3878.0,110,PAD60LA,bond_NEG,power,"Analog, substrate and protection return"
+91,E,AVSS,AVSS,4923.22,3965.0,87,PAD60LA,bond_NEG,power,"Analog, substrate and protection return"
+92,E,AIN_26,PAD_AIN_26,4923.22,4060.0,95,PAD60LA,QPIX_DIODE_D,in,Detector current into the local CSA summing node.
+93,E,AIN_27,PAD_AIN_27,4923.22,4154.0,94,PAD60LA,QPIX_DIODE_D,in,Detector current into the local CSA summing node.
+94,E,AIN_28,PAD_AIN_28,4923.22,4249.0,95,PAD60LA,QPIX_DIODE_D,in,Detector current into the local CSA summing node.
+95,E,AIN_29,PAD_AIN_29,4923.22,4343.0,94,PAD60LA,QPIX_DIODE_D,in,Detector current into the local CSA summing node.
+96,E,AIN_30,PAD_AIN_30,4923.22,4438.0,95,PAD60LA,QPIX_DIODE_D,in,Detector current into the local CSA summing node.
+97,E,AIN_31,PAD_AIN_31,4923.22,4532.0,94,PAD60LA,QPIX_DIODE_D,in,Detector current into the local CSA summing node.
+98,E,AVSS,AVSS,4923.22,4621.0,89,PAD60LA,bond_NEG,power,"Analog, substrate and protection return"
+99,E,AVSS,AVSS,4923.22,4706.0,85,PAD60LA,bond_NEG,power,"Analog, substrate and protection return"
+100,E,AVDD,AVDD,4923.22,4816.0,110,PAD60LA,bond_POS,power,Analog 1.8 V
+101,N,AVDD,AVDD,4816.0,4923.22,0,PAD60LA,bond_POS,power,Analog 1.8 V
+103,N,AVSS,AVSS,4644.0,4923.22,172,PAD60LA,bond_NEG,power,"Analog, substrate and protection return"
+104,N,VCM_EXT,PAD_VCM_EXT,4559.0,4923.22,85,PAD60LA,QPIX_DIODE_D,in,External quiet voltage master into the on-chip filter.
+105,N,VTH_EXT,PAD_VTH_EXT,4473.0,4923.22,86,PAD60LA,QPIX_DIODE_D,in,External quiet voltage master into the on-chip filter.
+106,N,I_CSA_EXT,PAD_I_CSA_EXT,4387.0,4923.22,86,PAD60LA,QPIX_DIODE_D,in,External current sink into shared bias mirror.
+107,N,I_CMP_EXT,PAD_I_CMP_EXT,4301.0,4923.22,86,PAD60LA,QPIX_DIODE_D,in,External current sink into shared bias mirror.
+108,N,I_REPL_EXT,PAD_I_REPL_EXT,4215.0,4923.22,86,PAD60LA,QPIX_DIODE_D,in,External current sink into shared bias mirror.
+109,N,AVDD,AVDD,4130.0,4923.22,85,PAD60LA,bond_POS,power,Analog 1.8 V
+111,N,AVSS,AVSS,3958.0,4923.22,172,PAD60LA,bond_NEG,power,"Analog, substrate and protection return"
+112,N,MON_REF,PAD_MON_REF,3872.0,4923.22,86,PAD60LA,QPIX_DIODE_D,out,High impedance probe only. LAB 20 hex selects one of four buffered test bias nodes.
+113,N,VREF_L,PAD_VREF_L,3786.0,4923.22,86,PAD60LA,QPIX_DIODE_D,in,Test VCM master. Park at 0.900 V during acquisition.
+114,N,VREF_H,PAD_VREF_H,3700.0,4923.22,86,PAD60LA,QPIX_DIODE_D,in,Test VTH master. Park at 0.900 V during acquisition. LAB 80 hex instead uses a 5 µA source. Disconnect voltage drive first.
+115,N,REPL_SUM,PAD_REPL_SUM,3615.0,4923.22,85,PAD60LA,QPIX_DIODE_D,inout,Charge steering measurement at a controlled input voltage.
+116,N,REPL_DUMMY,PAD_REPL_DUMMY,3529.0,4923.22,86,PAD60LA,QPIX_DIODE_D,inout,Separate complementary return measurement.
+117,N,AVSS,AVSS,3443.0,4923.22,86,PAD60LA,bond_NEG,power,"Analog, substrate and protection return"
+119,N,DVSS,DVSS,3292.0,4923.22,151,PAD60LA,bond_NEG,power,Digital core return
+120,N,DVDD,DVDD,3182.0,4923.22,110,PAD60LA,bond_POS,power,Digital 1.8 V
+121,N,HW_TEST_EN,PAD_HW_TEST_EN,3097.0,4923.22,85,PAD60LA,QPIX_DIODE_D,in,"Hardware witness-only override, default low; forces main acquisition off before enabling test routing. Provide external startup bias."
+122,N,EXT_EVAL,PAD_EXT_EVAL,3012.0,4923.22,85,PAD60LA,QPIX_DIODE_D,in,"Park low. Witness or component EVAL, replica shift clock or loopback data."
+123,N,EXT_CAPTURE,PAD_EXT_CAPTURE,2927.0,4923.22,85,PAD60LA,QPIX_DIODE_D,in,"Park low. Witness or component CAPTURE, or replica serial data."
+124,N,EXT_PHASE,PAD_EXT_PHASE,2842.0,4923.22,85,PAD60LA,QPIX_DIODE_D,in,"Park low. Witness PHASE, component steering enable or replica scan select."
+125,N,DVDD,DVDD,2757.0,4923.22,85,PAD60LA,bond_POS,power,Digital 1.8 V
+127,N,DVDD,DVDD,2586.0,4923.22,171,PAD60LA,bond_POS,power,Digital 1.8 V
+128,N,WIT_EVENT,PAD_WIT_EVENT,2500.0,4923.22,86,PAD60LA,QPIX_DIODE_D,out,"Witness decision, component latch or recovered loop data. Driver disabled in acquisition."
+129,N,WIT_EN,PAD_WIT_EN,2414.0,4923.22,86,PAD60LA,QPIX_DIODE_D,out,"Witness enable or EVENT copy (AUX bit 2), component enable or loop driver active. Disabled in acquisition."
+130,N,DVSS,DVSS,2328.0,4923.22,86,PAD60LA,bond_NEG,power,Digital core return
+131,N,MON_NEAR,PAD_MON_NEAR,2243.0,4923.22,85,PAD60LA,QPIX_DIODE_D,out,"Near timing, scan input echo or selected test output. Driver disabled in acquisition."
+132,N,MON_FAR,PAD_MON_FAR,2157.0,4923.22,86,PAD60LA,QPIX_DIODE_D,out,"Timing, outgoing scan bit or selected test output. Driver disabled in acquisition."
+133,N,DVDD,DVDD,2071.0,4923.22,86,PAD60LA,bond_POS,power,Digital 1.8 V
+134,N,DVDD,DVDD,1985.0,4923.22,86,PAD60LA,bond_POS,power,Digital 1.8 V
+136,N,DVSS,DVSS,1849.0,4923.22,136,PAD60LA,bond_NEG,power,Digital core return
+137,N,AVDD,AVDD,1739.0,4923.22,110,PAD60LA,bond_POS,power,Analog 1.8 V
+138,N,AVDWELL_EXT,AVDWELL,1654.0,4923.22,85,PAD60LA,QPIX_DIODE_D,bias,"Drive from a quiet source. Follow AVDD at startup, then trim after conditioning."
+139,N,AVSS,AVSS,1544.0,4923.22,110,PAD60LA,bond_NEG,power,"Analog, substrate and protection return"
+140,N,WIT_SUM,PAD_WIT_SUM,1459.0,4923.22,85,PAD60LA,QPIX_DIODE_D,in,Direct sensor entry to the independent witness.
+141,N,INJ_CAL,PAD_INJ_CAL,1374.0,4923.22,85,PAD60LA,QPIX_DIODE_D,in,"Park low. Injection step couples only to WIT, HOT and OLD. Main channels use their AIN pads."
+142,N,WIT_CSA,PAD_WIT_CSA,1289.0,4923.22,85,PAD60LA,QPIX_DIODE_D,out,Buffered witness CSA output. Include isolation and actual observation load.
+143,N,CMP_P,PAD_CMP_P,1204.0,4923.22,85,PAD60LA,QPIX_DIODE_D,in,Independent comparator positive input.
+144,N,CMP_N,PAD_CMP_N,1119.0,4923.22,85,PAD60LA,QPIX_DIODE_D,in,Independent comparator negative input.
+145,N,CMP_MON,PAD_CMP_MON,1034.0,4923.22,85,PAD60LA,QPIX_DIODE_D,out,Digital result through an analog pad. Driven low outside component mode. Do not drive externally.
+146,N,AVDD,AVDD,949.0,4923.22,85,PAD60LA,bond_POS,power,Analog 1.8 V
+148,N,AVSS,AVSS,785.0,4923.22,164,PAD60LA,bond_NEG,power,"Analog, substrate and protection return"
+149,N,RAW_P,PAD_RAW_P,699.0,4923.22,86,PAD60LA,QPIX_DIODE_D,in,Dedicated amplifier positive input.
+150,N,RAW_N,PAD_RAW_N,613.0,4923.22,86,PAD60LA,QPIX_DIODE_D,in,Dedicated amplifier feedback input.
+151,N,RAW_OUT,PAD_RAW_OUT,527.0,4923.22,86,PAD60LA,QPIX_DIODE_D,out,Buffered amplifier output. Verify this monitor against its bonded load.
+152,N,CAP_A,PAD_CAP_A,441.0,4923.22,86,PAD60LA,QPIX_DIODE_D,inout,"Passive array with open and short controls, selected while stopped."
+153,N,CAP_B,PAD_CAP_B,356.0,4923.22,85,PAD60LA,QPIX_DIODE_D,inout,Second terminal of the passive control. De-embed switch and pad loads.
+155,N,AVDD,AVDD,184.0,4923.22,172,PAD60LA,bond_POS,power,Analog 1.8 V
+156,W,AVDD,AVDD,76.78,4816.0,0,PAD60LA,bond_POS,power,Analog 1.8 V
+157,W,AVSS,AVSS,76.78,4706.0,110,PAD60LA,bond_NEG,power,"Analog, substrate and protection return"
+158,W,AVSS,AVSS,76.78,4621.0,85,PAD60LA,bond_NEG,power,"Analog, substrate and protection return"
+159,W,AIN_63,PAD_AIN_63,76.78,4532.0,89,PAD60LA,QPIX_DIODE_D,in,Detector current into the local CSA summing node.
+160,W,AIN_62,PAD_AIN_62,76.78,4438.0,94,PAD60LA,QPIX_DIODE_D,in,Detector current into the local CSA summing node.
+161,W,AIN_61,PAD_AIN_61,76.78,4343.0,95,PAD60LA,QPIX_DIODE_D,in,Detector current into the local CSA summing node.
+162,W,AIN_60,PAD_AIN_60,76.78,4249.0,94,PAD60LA,QPIX_DIODE_D,in,Detector current into the local CSA summing node.
+163,W,AIN_59,PAD_AIN_59,76.78,4154.0,95,PAD60LA,QPIX_DIODE_D,in,Detector current into the local CSA summing node.
+164,W,AIN_58,PAD_AIN_58,76.78,4060.0,94,PAD60LA,QPIX_DIODE_D,in,Detector current into the local CSA summing node.
+165,W,AVDD,AVDD,76.78,3973.0,87,PAD60LA,bond_POS,power,Analog 1.8 V
+166,W,AVSS,AVSS,76.78,3863.0,110,PAD60LA,bond_NEG,power,"Analog, substrate and protection return"
+167,W,AVSS,AVSS,76.78,3776.0,87,PAD60LA,bond_NEG,power,"Analog, substrate and protection return"
+168,W,AIN_57,PAD_AIN_57,76.78,3682.0,94,PAD60LA,QPIX_DIODE_D,in,Detector current into the local CSA summing node.
+169,W,AIN_56,PAD_AIN_56,76.78,3587.0,95,PAD60LA,QPIX_DIODE_D,in,Detector current into the local CSA summing node.
+170,W,AIN_55,PAD_AIN_55,76.78,3493.0,94,PAD60LA,QPIX_DIODE_D,in,Detector current into the local CSA summing node.
+171,W,AIN_54,PAD_AIN_54,76.78,3398.0,95,PAD60LA,QPIX_DIODE_D,in,Detector current into the local CSA summing node.
+172,W,AIN_53,PAD_AIN_53,76.78,3304.0,94,PAD60LA,QPIX_DIODE_D,in,Detector current into the local CSA summing node.
+173,W,AIN_52,PAD_AIN_52,76.78,3209.0,95,PAD60LA,QPIX_DIODE_D,in,Detector current into the local CSA summing node.
+174,W,AIN_51,PAD_AIN_51,76.78,3114.0,95,PAD60LA,QPIX_DIODE_D,in,Detector current into the local CSA summing node.
+175,W,AVDD,AVDD,76.78,3028.0,86,PAD60LA,bond_POS,power,Analog 1.8 V
+176,W,AVSS,AVSS,76.78,2918.0,110,PAD60LA,bond_NEG,power,"Analog, substrate and protection return"
+177,W,AVSS,AVSS,76.78,2831.0,87,PAD60LA,bond_NEG,power,"Analog, substrate and protection return"
+178,W,AIN_50,PAD_AIN_50,76.78,2736.0,95,PAD60LA,QPIX_DIODE_D,in,Detector current into the local CSA summing node.
+179,W,AIN_49,PAD_AIN_49,76.78,2642.0,94,PAD60LA,QPIX_DIODE_D,in,Detector current into the local CSA summing node.
+180,W,AIN_48,PAD_AIN_48,76.78,2547.0,95,PAD60LA,QPIX_DIODE_D,in,Detector current into the local CSA summing node.
+181,W,AIN_47,PAD_AIN_47,76.78,2453.0,94,PAD60LA,QPIX_DIODE_D,in,Detector current into the local CSA summing node.
+182,W,AIN_46,PAD_AIN_46,76.78,2358.0,95,PAD60LA,QPIX_DIODE_D,in,Detector current into the local CSA summing node.
+183,W,AIN_45,PAD_AIN_45,76.78,2264.0,94,PAD60LA,QPIX_DIODE_D,in,Detector current into the local CSA summing node.
+184,W,AVDD,AVDD,76.78,2177.0,87,PAD60LA,bond_POS,power,Analog 1.8 V
+185,W,AVSS,AVSS,76.78,2067.0,110,PAD60LA,bond_NEG,power,"Analog, substrate and protection return"
+186,W,AVSS,AVSS,76.78,1980.0,87,PAD60LA,bond_NEG,power,"Analog, substrate and protection return"
+187,W,AIN_44,PAD_AIN_44,76.78,1886.0,94,PAD60LA,QPIX_DIODE_D,in,Detector current into the local CSA summing node.
+188,W,AIN_43,PAD_AIN_43,76.78,1791.0,95,PAD60LA,QPIX_DIODE_D,in,Detector current into the local CSA summing node.
+189,W,AIN_42,PAD_AIN_42,76.78,1696.0,95,PAD60LA,QPIX_DIODE_D,in,Detector current into the local CSA summing node.
+190,W,AIN_41,PAD_AIN_41,76.78,1602.0,94,PAD60LA,QPIX_DIODE_D,in,Detector current into the local CSA summing node.
+191,W,AIN_40,PAD_AIN_40,76.78,1507.0,95,PAD60LA,QPIX_DIODE_D,in,Detector current into the local CSA summing node.
+192,W,AIN_39,PAD_AIN_39,76.78,1413.0,94,PAD60LA,QPIX_DIODE_D,in,Detector current into the local CSA summing node.
+193,W,AIN_38,PAD_AIN_38,76.78,1318.0,95,PAD60LA,QPIX_DIODE_D,in,Detector current into the local CSA summing node.
+194,W,AVDD,AVDD,76.78,1232.0,86,PAD60LA,bond_POS,power,Analog 1.8 V
+195,W,AVSS,AVSS,76.78,1122.0,110,PAD60LA,bond_NEG,power,"Analog, substrate and protection return"
+196,W,AVSS,AVSS,76.78,1035.0,87,PAD60LA,bond_NEG,power,"Analog, substrate and protection return"
+197,W,AIN_37,PAD_AIN_37,76.78,940.0,95,PAD60LA,QPIX_DIODE_D,in,Detector current into the local CSA summing node.
+198,W,AIN_36,PAD_AIN_36,76.78,846.0,94,PAD60LA,QPIX_DIODE_D,in,Detector current into the local CSA summing node.
+199,W,AIN_35,PAD_AIN_35,76.78,751.0,95,PAD60LA,QPIX_DIODE_D,in,Detector current into the local CSA summing node.
+200,W,AIN_34,PAD_AIN_34,76.78,657.0,94,PAD60LA,QPIX_DIODE_D,in,Detector current into the local CSA summing node.
+201,W,AIN_33,PAD_AIN_33,76.78,562.0,95,PAD60LA,QPIX_DIODE_D,in,Detector current into the local CSA summing node.
+202,W,AIN_32,PAD_AIN_32,76.78,468.0,94,PAD60LA,QPIX_DIODE_D,in,Detector current into the local CSA summing node.
+203,W,AVSS,AVSS,76.78,379.0,89,PAD60LA,bond_NEG,power,"Analog, substrate and protection return"
+204,W,AVSS,AVSS,76.78,294.0,85,PAD60LA,bond_NEG,power,"Analog, substrate and protection return"
+205,W,AVDD,AVDD,76.78,184.0,110,PAD60LA,bond_POS,power,Analog 1.8 V

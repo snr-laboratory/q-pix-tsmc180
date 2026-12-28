@@ -1,0 +1,169 @@
+number,side,slot,signal,x_um,y_um,cell,landing,contact,prior,pitch_um,direction,purpose
+1,S,1,AVSS,340.0,78.0,PVSS3AC,PAD50LA,AVSS,,0,power,Substrate and protection return
+2,S,2,I_CLK_EXT,469.0,78.0,PDB3AC,PAD50LA,I_CLK_EXT,4,129,in,Source 5 µA into the clock receiver NMOS reference. Separate from the three sink masters.
+3,S,3,MCLK_P,659.0,78.0,PDB3AC,PAD50LA,MCLK_P,6,190,in,Differential MCLK at 40 MHz. Terminate at the tap or continue to the warm end.
+4,S,4,MCLK_N,754.0,78.0,PDB3AC,PAD50LA,MCLK_N,7,95,in,Differential MCLK at 40 MHz. Terminate at the tap or continue to the warm end.
+5,S,5,AVDD,845.0,78.0,PVDD3AC,PAD50LA,TACVDD_W,,91,power,Analog +1.8 V feed
+6,S,6,AVSS,1045.0,78.0,PVSS3AC,PAD50LA,AVSS,,200,power,Substrate and protection return
+7,S,7,DVSS,1165.0,78.0,PVSS3AC,PAD50LA,DVSS,,120,power,Isolated logic return
+8,S,8,DVSS,1240.0,78.0,PVSS3AC,PAD50LA,DVSS,,75,power,Isolated logic return
+9,S,9,MCLK,1313.0,78.0,PDB3AC,PAD50LA,PAD_MCLK,13,73,in,Optional single-ended bench clock. Park low for differential operation.
+10,S,10,CLK_SEL,1408.0,78.0,PDB3AC,PAD50LA,PAD_CLK_SEL,14,95,in,Select the bench clock while stopped. Default to the differential receiver. Provide external startup bias.
+11,S,11,RESET_N,1503.0,78.0,PDB3AC,PAD50LA,PAD_RESET_N,15,95,in,"Asynchronous assertion, synchronized release in each clock domain; inhibits acquisition, never shorts Cf. Provide external startup bias."
+12,S,12,RUN_EN,1598.0,78.0,PDB3AC,PAD50LA,PAD_RUN_EN,16,95,in,"Hardware acquisition permit, default low; AND with valid active ACQ_ARM and settled-reference state. Provide external startup bias."
+13,S,13,SYNC_IN,1693.0,78.0,PDB3AC,PAD50LA,PAD_SYNC_IN,17,95,in,Fresh start edge after RUN_EN if bit 193 is set. Hold low otherwise. A late edge raises ALERT_N.
+14,S,14,DVDD,1785.0,78.0,PVDD3AC,PAD50LA,TDCVDD_S,,92,power,Digital +1.8 V feed
+15,S,15,AVSS,1985.0,78.0,PVSS3AC,PAD50LA,AVSS,,200,power,Substrate and protection return
+16,S,16,CFG_SCLK,2073.0,78.0,PDB3AC,PAD50LA,PAD_CFG_SCLK,21,88,in,"Intermittent configuration clock, idle low; 0.1..1 MHz design target. Provide external startup bias."
+17,S,17,CFG_SDI,2168.0,78.0,PDB3AC,PAD50LA,PAD_CFG_SDI,22,95,in,Sample on rising CFG_SCLK; MSB-first frame. Provide external startup bias.
+18,S,18,CFG_SDO,2263.0,78.0,PDB3AC,PAD50LA,PAD_CFG_SDO,23,95,out,Readback changes on falling CFG_SCLK; high impedance when CFG_CS_N is high.
+19,S,19,CFG_CS_N,2358.0,78.0,PDB3AC,PAD50LA,PAD_CFG_CS_N,24,95,in,Active-low frame select; default high. Provide external startup bias.
+20,S,20,CFG_LOAD,2453.0,78.0,PDB3AC,PAD50LA,PAD_CFG_LOAD,25,95,in,Rising request applies a valid frozen shadow image only after the safe-commit handshake. Provide external startup bias.
+21,S,21,CFG_ACK,2547.0,78.0,PDB3AC,PAD50LA,PAD_CFG_ACK,26,94,out,Toggle on successful commit after restart holdoff.
+22,S,22,DVSS,2650.0,78.0,PVSS3AC,PAD50LA,DVSS,,103,power,Isolated logic return
+23,S,23,ALERT_N,2832.0,78.0,PDB3AC,PAD50LA,PAD_ALERT_N,29,182,out,"Open drain. Pull up to local 1.8 V. Low reports loss, fault or a late sync."
+24,S,24,DVSS,2940.0,78.0,PVSS3AC,PAD50LA,DVSS,,108,power,Isolated logic return
+25,S,25,DATA_P,3117.0,78.0,PDB3AC,PAD50LA,PAD_DATA_P,32,177,out,One side of the complementary burst pair. High impedance at idle. Fit 47 Ω in this leg at the die. Terminate in 50 Ω at the receiver to 0.9125 V.
+26,S,26,DATA_N,3212.0,78.0,PDB3AC,PAD50LA,PAD_DATA_N,33,95,out,One side of the complementary burst pair. High impedance at idle. Fit 47 Ω in this leg at the die. Terminate in 50 Ω at the receiver to 0.8875 V.
+27,S,27,DVSS,3307.0,78.0,PVSS3AC,PAD50LA,DVSS,,95,power,Isolated logic return
+28,S,28,SPY_A_P,3402.0,78.0,PDB3AC,PAD50LA,PAD_SPY_A_P,35,95,out,Registered EVENT before record masking. Requires channel OBSERVE_EN. Bit 908 enables both legs. High impedance at reset. Fit 47 Ω in this leg at the die. Terminate in 50 Ω at the receiver to 0.9125 V.
+29,S,29,SPY_A_N,3497.0,78.0,PDB3AC,PAD50LA,PAD_SPY_A_N,36,95,out,Registered EVENT before record masking. Requires channel OBSERVE_EN. Bit 908 enables both legs. High impedance at reset. Fit 47 Ω in this leg at the die. Terminate in 50 Ω at the receiver to 0.8875 V.
+30,S,30,DVSS,3592.0,78.0,PVSS3AC,PAD50LA,DVSS,,95,power,Isolated logic return
+31,S,31,SPY_B_P,3687.0,78.0,PDB3AC,PAD50LA,PAD_SPY_B_P,38,95,out,Registered EVENT before record masking. Requires channel OBSERVE_EN. Bit 909 enables both legs. High impedance at reset. Fit 47 Ω in this leg at the die. Terminate in 50 Ω at the receiver to 0.9125 V.
+32,S,32,SPY_B_N,3782.0,78.0,PDB3AC,PAD50LA,PAD_SPY_B_N,39,95,out,Registered EVENT before record masking. Requires channel OBSERVE_EN. Bit 909 enables both legs. High impedance at reset. Fit 47 Ω in this leg at the die. Terminate in 50 Ω at the receiver to 0.8875 V.
+33,S,33,DVSS,3876.0,78.0,PVSS3AC,PAD50LA,DVSS,,94,power,Isolated logic return
+34,S,34,SPY_CLK_P,3971.0,78.0,PDB3AC,PAD50LA,PAD_SPY_CLK_P,41,95,out,"Sample strobe, falling edge at the centre of a sample. Bit 910 enables both legs. High impedance at reset. Fit 47 Ω in this leg at the die. Terminate in 50 Ω at the receiver to 0.9125 V."
+35,S,35,SPY_CLK_N,4066.0,78.0,PDB3AC,PAD50LA,PAD_SPY_CLK_N,42,95,out,"Sample strobe, falling edge at the centre of a sample. Bit 910 enables both legs. High impedance at reset. Fit 47 Ω in this leg at the die. Terminate in 50 Ω at the receiver to 0.8875 V."
+36,S,36,DVDD,4141.0,67.22,PVDD1DGZ,PAD60L,DVDD,,75,power,Digital +1.8 V feed
+37,S,37,AVSS,4213.0,67.22,PVSS1DGZ,PAD60L,AVSS,,72,power,Substrate and protection return
+38,S,38,DVDD,4285.0,67.22,PVDD2POC,PAD60L,DVDD,,72,power,VDDPST on DVDD at +1.8 V. The local POC has no signal load.
+39,S,39,AVSS,4357.0,67.22,PVSS2DGZ,PAD60L,AVSS,,72,power,Substrate and protection return
+40,S,40,DVDD,4429.0,67.22,PVDD1DGZ,PAD60L,DVDD,,72,power,Digital +1.8 V feed
+41,E,1,AVSS,4922.0,345.0,PVSS3AC,PAD50LA,AVSS,,0,power,Substrate and protection return
+42,E,2,AIN_00,4922.0,468.0,PDB3AC,PAD50LA,PAD_AIN_00,54,123,in,Detector current into the local CSA summing node.
+43,E,3,AIN_01,4922.0,562.0,PDB3AC,PAD50LA,PAD_AIN_01,55,94,in,Detector current into the local CSA summing node.
+44,E,4,AIN_02,4922.0,657.0,PDB3AC,PAD50LA,PAD_AIN_02,56,95,in,Detector current into the local CSA summing node.
+45,E,5,AIN_03,4922.0,751.0,PDB3AC,PAD50LA,PAD_AIN_03,57,94,in,Detector current into the local CSA summing node.
+46,E,6,AIN_04,4922.0,846.0,PDB3AC,PAD50LA,PAD_AIN_04,58,95,in,Detector current into the local CSA summing node.
+47,E,7,AIN_05,4922.0,940.0,PDB3AC,PAD50LA,PAD_AIN_05,59,94,in,Detector current into the local CSA summing node.
+48,E,8,AVDD,4922.0,1028.0,PVDD3AC,PAD50LA,TACVDD_E,,88,power,Analog +1.8 V feed
+49,E,9,AVSS,4922.0,1228.0,PVSS3AC,PAD50LA,AVSS,,200,power,Substrate and protection return
+50,E,10,AIN_06,4922.0,1318.0,PDB3AC,PAD50LA,PAD_AIN_06,63,90,in,Detector current into the local CSA summing node.
+51,E,11,AIN_07,4922.0,1413.0,PDB3AC,PAD50LA,PAD_AIN_07,64,95,in,Detector current into the local CSA summing node.
+52,E,12,AIN_08,4922.0,1507.0,PDB3AC,PAD50LA,PAD_AIN_08,65,94,in,Detector current into the local CSA summing node.
+53,E,13,AIN_09,4922.0,1602.0,PDB3AC,PAD50LA,PAD_AIN_09,66,95,in,Detector current into the local CSA summing node.
+54,E,14,AIN_10,4922.0,1696.0,PDB3AC,PAD50LA,PAD_AIN_10,67,94,in,Detector current into the local CSA summing node.
+55,E,15,AIN_11,4922.0,1791.0,PDB3AC,PAD50LA,PAD_AIN_11,68,95,in,Detector current into the local CSA summing node.
+56,E,16,AIN_12,4922.0,1886.0,PDB3AC,PAD50LA,PAD_AIN_12,69,95,in,Detector current into the local CSA summing node.
+57,E,17,AVDD,4922.0,1975.0,PVDD3AC,PAD50LA,TACVDD_E,,89,power,Analog +1.8 V feed
+58,E,18,AVSS,4922.0,2175.0,PVSS3AC,PAD50LA,AVSS,,200,power,Substrate and protection return
+59,E,19,AIN_13,4922.0,2264.0,PDB3AC,PAD50LA,PAD_AIN_13,73,89,in,Detector current into the local CSA summing node.
+60,E,20,AIN_14,4922.0,2358.0,PDB3AC,PAD50LA,PAD_AIN_14,74,94,in,Detector current into the local CSA summing node.
+61,E,21,AIN_15,4922.0,2453.0,PDB3AC,PAD50LA,PAD_AIN_15,75,95,in,Detector current into the local CSA summing node.
+62,E,22,AIN_16,4922.0,2547.0,PDB3AC,PAD50LA,PAD_AIN_16,76,94,in,Detector current into the local CSA summing node.
+63,E,23,AIN_17,4922.0,2642.0,PDB3AC,PAD50LA,PAD_AIN_17,77,95,in,Detector current into the local CSA summing node.
+64,E,24,AIN_18,4922.0,2736.0,PDB3AC,PAD50LA,PAD_AIN_18,78,94,in,Detector current into the local CSA summing node.
+65,E,25,AVDD,4922.0,2825.0,PVDD3AC,PAD50LA,TACVDD_E,,89,power,Analog +1.8 V feed
+66,E,26,AVSS,4922.0,3025.0,PVSS3AC,PAD50LA,AVSS,,200,power,Substrate and protection return
+67,E,27,AIN_19,4922.0,3114.0,PDB3AC,PAD50LA,PAD_AIN_19,82,89,in,Detector current into the local CSA summing node.
+68,E,28,AIN_20,4922.0,3209.0,PDB3AC,PAD50LA,PAD_AIN_20,83,95,in,Detector current into the local CSA summing node.
+69,E,29,AIN_21,4922.0,3304.0,PDB3AC,PAD50LA,PAD_AIN_21,84,95,in,Detector current into the local CSA summing node.
+70,E,30,AIN_22,4922.0,3398.0,PDB3AC,PAD50LA,PAD_AIN_22,85,94,in,Detector current into the local CSA summing node.
+71,E,31,AIN_23,4922.0,3493.0,PDB3AC,PAD50LA,PAD_AIN_23,86,95,in,Detector current into the local CSA summing node.
+72,E,32,AIN_24,4922.0,3587.0,PDB3AC,PAD50LA,PAD_AIN_24,87,94,in,Detector current into the local CSA summing node.
+73,E,33,AIN_25,4922.0,3682.0,PDB3AC,PAD50LA,PAD_AIN_25,88,95,in,Detector current into the local CSA summing node.
+74,E,34,AVDD,4922.0,3770.0,PVDD3AC,PAD50LA,TACVDD_E,,88,power,Analog +1.8 V feed
+75,E,35,AVSS,4922.0,3970.0,PVSS3AC,PAD50LA,AVSS,,200,power,Substrate and protection return
+76,E,36,AIN_26,4922.0,4060.0,PDB3AC,PAD50LA,PAD_AIN_26,92,90,in,Detector current into the local CSA summing node.
+77,E,37,AIN_27,4922.0,4154.0,PDB3AC,PAD50LA,PAD_AIN_27,93,94,in,Detector current into the local CSA summing node.
+78,E,38,AIN_28,4922.0,4249.0,PDB3AC,PAD50LA,PAD_AIN_28,94,95,in,Detector current into the local CSA summing node.
+79,E,39,AIN_29,4922.0,4343.0,PDB3AC,PAD50LA,PAD_AIN_29,95,94,in,Detector current into the local CSA summing node.
+80,E,40,AIN_30,4922.0,4438.0,PDB3AC,PAD50LA,PAD_AIN_30,96,95,in,Detector current into the local CSA summing node.
+81,E,41,AIN_31,4922.0,4532.0,PDB3AC,PAD50LA,PAD_AIN_31,97,94,in,Detector current into the local CSA summing node.
+82,E,42,AVSS,4922.0,4660.0,PVSS3AC,PAD50LA,AVSS,,128,power,Substrate and protection return
+83,N,1,AVSS,4670.0,4922.0,PVSS3AC,PAD50LA,AVSS,,0,power,Substrate and protection return
+84,N,2,VCM_EXT,4559.0,4922.0,PDB3AC,PAD50LA,PAD_VCM_EXT,104,111,in,External quiet voltage master into the on-chip filter.
+85,N,3,VTH_EXT,4473.0,4922.0,PDB3AC,PAD50LA,PAD_VTH_EXT,105,86,in,External quiet voltage master into the on-chip filter.
+86,N,4,I_CSA_EXT,4387.0,4922.0,PDB3AC,PAD50LA,PAD_I_CSA_EXT,106,86,in,External current sink into shared bias mirror.
+87,N,5,I_CMP_EXT,4301.0,4922.0,PDB3AC,PAD50LA,PAD_I_CMP_EXT,107,86,in,External current sink into shared bias mirror.
+88,N,6,I_REPL_EXT,4215.0,4922.0,PDB3AC,PAD50LA,PAD_I_REPL_EXT,108,86,in,External current sink into shared bias mirror.
+89,N,7,AVDD,4145.0,4922.0,PVDD3AC,PAD50LA,TACVDD_E,,70,power,Analog +1.8 V feed
+90,N,8,AVSS,3945.0,4922.0,PVSS3AC,PAD50LA,AVSS,,200,power,Substrate and protection return
+91,N,9,MON_REF,3872.0,4922.0,PDB3AC,PAD50LA,PAD_MON_REF,112,73,out,High impedance probe only. LAB 20 hex selects one of four buffered test bias nodes.
+92,N,10,VREF_L,3786.0,4922.0,PDB3AC,PAD50LA,PAD_VREF_L,113,86,in,Test VCM master. Park at 0.900 V during acquisition.
+93,N,11,VREF_H,3700.0,4922.0,PDB3AC,PAD50LA,PAD_VREF_H,114,86,in,Test VTH master. Park at 0.900 V during acquisition. LAB 80 hex instead uses a 5 µA source. Disconnect voltage drive first.
+94,N,12,REPL_SUM,3615.0,4922.0,PDB3AC,PAD50LA,PAD_REPL_SUM,115,85,inout,Charge steering measurement at a controlled input voltage.
+95,N,13,REPL_DUMMY,3529.0,4922.0,PDB3AC,PAD50LA,PAD_REPL_DUMMY,116,86,inout,Separate complementary return measurement.
+96,N,14,DVSS,3180.0,4922.0,PVSS3AC,PAD50LA,DVSS,,349,power,Isolated logic return
+97,N,15,HW_TEST_EN,3101.0,4922.0,PDB3AC,PAD50LA,PAD_HW_TEST_EN,121,79,in,"Hardware witness-only override, default low; forces main acquisition off before enabling test routing. Provide external startup bias."
+98,N,16,EXT_EVAL,3015.0,4922.0,PDB3AC,PAD50LA,PAD_EXT_EVAL,122,86,in,"Park low. Witness or component EVAL, replica shift clock or loopback data."
+99,N,17,EXT_CAPTURE,2929.0,4922.0,PDB3AC,PAD50LA,PAD_EXT_CAPTURE,123,86,in,"Park low. Witness or component CAPTURE, or replica serial data."
+100,N,18,EXT_PHASE,2843.0,4922.0,PDB3AC,PAD50LA,PAD_EXT_PHASE,124,86,in,"Park low. Witness PHASE, component steering enable or replica scan select."
+101,N,19,DVDD,2770.0,4922.0,PVDD3AC,PAD50LA,TDCVDD_N,,73,power,Digital +1.8 V feed
+102,N,20,AVSS,2570.0,4922.0,PVSS3AC,PAD50LA,AVSS,,200,power,Substrate and protection return
+103,N,21,WIT_EVENT,2500.0,4922.0,PDB3AC,PAD50LA,PAD_WIT_EVENT,128,70,out,"Witness decision, component latch or recovered loop data. Driver disabled in acquisition."
+104,N,22,WIT_EN,2414.0,4922.0,PDB3AC,PAD50LA,PAD_WIT_EN,129,86,out,"Witness enable or EVENT copy (AUX bit 2), component enable or loop driver active. Disabled in acquisition."
+105,N,23,DVSS,2330.0,4922.0,PVSS3AC,PAD50LA,DVSS,,84,power,Isolated logic return
+106,N,24,MON_NEAR,2243.0,4922.0,PDB3AC,PAD50LA,PAD_MON_NEAR,131,87,out,"Near timing, scan input echo or selected test output. Driver disabled in acquisition."
+107,N,25,MON_FAR,2157.0,4922.0,PDB3AC,PAD50LA,PAD_MON_FAR,132,86,out,"Timing, outgoing scan bit or selected test output. Driver disabled in acquisition."
+108,N,26,DVDD,2060.0,4932.78,PVDD1DGZ,PAD60L,DVDD,,97,power,Digital +1.8 V feed
+109,N,27,AVSS,1965.0,4932.78,PVSS1DGZ,PAD60L,AVSS,,95,power,Substrate and protection return
+110,N,28,DVDD,1870.0,4932.78,PVDD2POC,PAD60L,DVDD,,95,power,VDDPST on DVDD at +1.8 V. The local POC has no signal load.
+111,N,29,AVSS,1775.0,4932.78,PVSS2DGZ,PAD60L,AVSS,,95,power,Substrate and protection return
+112,N,30,DVDD,1680.0,4932.78,PVDD1DGZ,PAD60L,DVDD,,95,power,Digital +1.8 V feed
+113,N,31,AVSS,1570.0,4922.0,PVSS3AC,PAD50LA,AVSS,,110,power,Substrate and protection return
+114,N,32,WIT_SUM,1471.0,4922.0,PDB3AC,PAD50LA,PAD_WIT_SUM,140,99,in,Direct sensor entry to the independent witness.
+115,N,33,INJ_CAL,1385.0,4922.0,PDB3AC,PAD50LA,PAD_INJ_CAL,141,86,in,"Park low. Injection step couples only to WIT, HOT and OLD. Main channels use their AIN pads."
+116,N,34,WIT_CSA,1300.0,4922.0,PDB3AC,PAD50LA,PAD_WIT_CSA,142,85,out,Buffered witness CSA output. Include isolation and actual observation load.
+117,N,35,CMP_P,1214.0,4922.0,PDB3AC,PAD50LA,PAD_CMP_P,143,86,in,Independent comparator positive input.
+118,N,36,CMP_N,1128.0,4922.0,PDB3AC,PAD50LA,PAD_CMP_N,144,86,in,Independent comparator negative input.
+119,N,37,CMP_MON,1042.0,4922.0,PDB3AC,PAD50LA,PAD_CMP_MON,145,86,out,Digital result through an analog pad. Driven low outside component mode. Do not drive externally.
+120,N,38,AVDD,970.0,4922.0,PVDD3AC,PAD50LA,TACVDD_W,,72,power,Analog +1.8 V feed
+121,N,39,AVSS,770.0,4922.0,PVSS3AC,PAD50LA,AVSS,,200,power,Substrate and protection return
+122,N,40,RAW_P,699.0,4922.0,PDB3AC,PAD50LA,PAD_RAW_P,149,71,in,Dedicated amplifier positive input.
+123,N,41,RAW_N,613.0,4922.0,PDB3AC,PAD50LA,PAD_RAW_N,150,86,in,Dedicated amplifier feedback input.
+124,N,42,RAW_OUT,527.0,4922.0,PDB3AC,PAD50LA,PAD_RAW_OUT,151,86,out,Buffered amplifier output. Verify this monitor against its bonded load.
+125,N,43,CAP_A,441.0,4922.0,PDB3AC,PAD50LA,PAD_CAP_A,152,86,inout,"Passive array with open and short controls, selected while stopped."
+126,N,44,CAP_B,356.0,4922.0,PDB3AC,PAD50LA,PAD_CAP_B,153,85,inout,Second terminal of the passive control. De-embed switch and pad loads.
+127,W,1,AVSS,78.0,4655.0,PVSS3AC,PAD50LA,AVSS,,0,power,Substrate and protection return
+128,W,2,AIN_63,78.0,4532.0,PDB3AC,PAD50LA,PAD_AIN_63,159,123,in,Detector current into the local CSA summing node.
+129,W,3,AIN_62,78.0,4438.0,PDB3AC,PAD50LA,PAD_AIN_62,160,94,in,Detector current into the local CSA summing node.
+130,W,4,AIN_61,78.0,4343.0,PDB3AC,PAD50LA,PAD_AIN_61,161,95,in,Detector current into the local CSA summing node.
+131,W,5,AIN_60,78.0,4249.0,PDB3AC,PAD50LA,PAD_AIN_60,162,94,in,Detector current into the local CSA summing node.
+132,W,6,AIN_59,78.0,4154.0,PDB3AC,PAD50LA,PAD_AIN_59,163,95,in,Detector current into the local CSA summing node.
+133,W,7,AIN_58,78.0,4060.0,PDB3AC,PAD50LA,PAD_AIN_58,164,94,in,Detector current into the local CSA summing node.
+134,W,8,AVDD,78.0,3972.0,PVDD3AC,PAD50LA,TACVDD_W,,88,power,Analog +1.8 V feed
+135,W,9,AVSS,78.0,3772.0,PVSS3AC,PAD50LA,AVSS,,200,power,Substrate and protection return
+136,W,10,AIN_57,78.0,3682.0,PDB3AC,PAD50LA,PAD_AIN_57,168,90,in,Detector current into the local CSA summing node.
+137,W,11,AIN_56,78.0,3587.0,PDB3AC,PAD50LA,PAD_AIN_56,169,95,in,Detector current into the local CSA summing node.
+138,W,12,AIN_55,78.0,3493.0,PDB3AC,PAD50LA,PAD_AIN_55,170,94,in,Detector current into the local CSA summing node.
+139,W,13,AIN_54,78.0,3398.0,PDB3AC,PAD50LA,PAD_AIN_54,171,95,in,Detector current into the local CSA summing node.
+140,W,14,AIN_53,78.0,3304.0,PDB3AC,PAD50LA,PAD_AIN_53,172,94,in,Detector current into the local CSA summing node.
+141,W,15,AIN_52,78.0,3209.0,PDB3AC,PAD50LA,PAD_AIN_52,173,95,in,Detector current into the local CSA summing node.
+142,W,16,AIN_51,78.0,3114.0,PDB3AC,PAD50LA,PAD_AIN_51,174,95,in,Detector current into the local CSA summing node.
+143,W,17,AVDD,78.0,3025.0,PVDD3AC,PAD50LA,TACVDD_W,,89,power,Analog +1.8 V feed
+144,W,18,AVSS,78.0,2825.0,PVSS3AC,PAD50LA,AVSS,,200,power,Substrate and protection return
+145,W,19,AIN_50,78.0,2736.0,PDB3AC,PAD50LA,PAD_AIN_50,178,89,in,Detector current into the local CSA summing node.
+146,W,20,AIN_49,78.0,2642.0,PDB3AC,PAD50LA,PAD_AIN_49,179,94,in,Detector current into the local CSA summing node.
+147,W,21,AIN_48,78.0,2547.0,PDB3AC,PAD50LA,PAD_AIN_48,180,95,in,Detector current into the local CSA summing node.
+148,W,22,AIN_47,78.0,2453.0,PDB3AC,PAD50LA,PAD_AIN_47,181,94,in,Detector current into the local CSA summing node.
+149,W,23,AIN_46,78.0,2358.0,PDB3AC,PAD50LA,PAD_AIN_46,182,95,in,Detector current into the local CSA summing node.
+150,W,24,AIN_45,78.0,2264.0,PDB3AC,PAD50LA,PAD_AIN_45,183,94,in,Detector current into the local CSA summing node.
+151,W,25,AVDD,78.0,2175.0,PVDD3AC,PAD50LA,TACVDD_W,,89,power,Analog +1.8 V feed
+152,W,26,AVSS,78.0,1975.0,PVSS3AC,PAD50LA,AVSS,,200,power,Substrate and protection return
+153,W,27,AIN_44,78.0,1886.0,PDB3AC,PAD50LA,PAD_AIN_44,187,89,in,Detector current into the local CSA summing node.
+154,W,28,AIN_43,78.0,1791.0,PDB3AC,PAD50LA,PAD_AIN_43,188,95,in,Detector current into the local CSA summing node.
+155,W,29,AIN_42,78.0,1696.0,PDB3AC,PAD50LA,PAD_AIN_42,189,95,in,Detector current into the local CSA summing node.
+156,W,30,AIN_41,78.0,1602.0,PDB3AC,PAD50LA,PAD_AIN_41,190,94,in,Detector current into the local CSA summing node.
+157,W,31,AIN_40,78.0,1507.0,PDB3AC,PAD50LA,PAD_AIN_40,191,95,in,Detector current into the local CSA summing node.
+158,W,32,AIN_39,78.0,1413.0,PDB3AC,PAD50LA,PAD_AIN_39,192,94,in,Detector current into the local CSA summing node.
+159,W,33,AIN_38,78.0,1318.0,PDB3AC,PAD50LA,PAD_AIN_38,193,95,in,Detector current into the local CSA summing node.
+160,W,34,AVDD,78.0,1230.0,PVDD3AC,PAD50LA,TACVDD_W,,88,power,Analog +1.8 V feed
+161,W,35,AVSS,78.0,1030.0,PVSS3AC,PAD50LA,AVSS,,200,power,Substrate and protection return
+162,W,36,AIN_37,78.0,940.0,PDB3AC,PAD50LA,PAD_AIN_37,197,90,in,Detector current into the local CSA summing node.
+163,W,37,AIN_36,78.0,846.0,PDB3AC,PAD50LA,PAD_AIN_36,198,94,in,Detector current into the local CSA summing node.
+164,W,38,AIN_35,78.0,751.0,PDB3AC,PAD50LA,PAD_AIN_35,199,95,in,Detector current into the local CSA summing node.
+165,W,39,AIN_34,78.0,657.0,PDB3AC,PAD50LA,PAD_AIN_34,200,94,in,Detector current into the local CSA summing node.
+166,W,40,AIN_33,78.0,562.0,PDB3AC,PAD50LA,PAD_AIN_33,201,95,in,Detector current into the local CSA summing node.
+167,W,41,AIN_32,78.0,468.0,PDB3AC,PAD50LA,PAD_AIN_32,202,94,in,Detector current into the local CSA summing node.
+168,W,42,AVSS,78.0,340.0,PVSS3AC,PAD50LA,AVSS,,128,power,Substrate and protection return

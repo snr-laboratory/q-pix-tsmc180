@@ -9,16 +9,38 @@ window.QPIX_INPUT_LOAD=async function(data,plot,layout,rows,fmt,fail){
  const bySize=values=>values.slice().sort((a,b)=>a-b);
  const med=values=>{const a=bySize(values);return (a[31]+a[32])/2};
  const number=id=>Number($(id).value);
- const visible=cases=>cases.map(c=>[cls(c),fmt(c.trace_pf_mm*1000,1),fmt(c.base.pcb_median_pf),
-     fmt(c.base.pcb_maximum_pf),fmt(c.base.minimum_pf),fmt(c.base.median_pf),fmt(c.base.maximum_pf),
-     c.base.above_3pf+' / '+c.base.above_check]);
- rows('load-baseline',visible(s.cases.filter(c=>c.medium==='lar')));
- rows('load-stress',base.map(c=>[c.name,fmt(c.base.maximum_pf),fmt(c.tight.maximum_pf),
-     fmt(c.base.maximum_pf+s.via_pf),fmt(c.detour.maximum_pf),c.detour.above_check]));
+ function compute(c,geometry,chip,settings){
+  const {gap,count,factor,extra}=settings;
+  const via=s.via_pf*board.plane_clearance_mm/gap*count;
+  const perMm=c.trace_pf_mm*(1+extra);
+  return geometry.map(g=>{
+   const length=g.distance_45_mm*factor+board.escape_mm,trace=length*perMm;
+   const pcb=via+trace+c.finger_pf,wire=g.wire_mm*c.wire_pf_mm;
+   const die=chip?g[chip]:c.landing_pf+c.protection_pf+g.die_route_pf;
+   const fixed=pcb-trace+wire+die;
+   return {...g,length,trace,via,finger:c.finger_pf,board:pcb,wire,landing:c.landing_pf,chip,die,
+    esd:c.protection_pf,total:fixed+trace,limit:(target-fixed)/perMm};
+  });
+ }
+ function summary(geometry,chip){
+  const calc=(c,opts)=>compute(c,geometry,chip,{gap:board.plane_clearance_mm,count:1,
+          factor:board.route_factor,extra:board.trace_allowance,...opts});
+  const detour={count:2,factor:1.35,extra:.25};
+  rows('load-baseline',s.cases.filter(c=>c.medium==='lar').map(c=>{
+   const a=calc(c),q=a.map(r=>r.total),pcb=a.map(r=>r.board);
+   return [cls(c),fmt(c.trace_pf_mm*1000,1),fmt(med(pcb)),fmt(Math.max(...pcb)),fmt(Math.min(...q)),
+      fmt(med(q)),fmt(Math.max(...q)),q.filter(x=>x>reference).length+' / '+q.filter(x=>x>target).length];
+  }));
+  rows('load-stress',base.map(c=>{
+   const max=opts=>fmt(Math.max(...calc(c,opts).map(r=>r.total)));
+   return [c.name,max(),max({gap:board.clearance_mm}),max({count:2}),max(detour),
+      calc(c,detour).filter(p=>p.total>target).length];
+  }));
+ }
  const selector=$('load-channel');
- const inputs=['load-stack','load-medium','load-clearance','load-count','load-length','load-extra'];
+ const inputs=['load-ring','load-k','load-stack','load-medium','load-clearance','load-count','load-length','load-extra'];
  for(let n=0;n<64;n++)selector.append(new Option('AIN_'+String(n).padStart(2,'0'),String(n)));
- selector.value='19';
+ selector.value='57';
  let selected;
  function inspect(){
   const p=selected.find(row=>row.channel===number('load-channel'));
@@ -29,9 +51,9 @@ window.QPIX_INPUT_LOAD=async function(data,plot,layout,rows,fmt,fail){
     ['PCB finger',fmt(p.finger,3)],
     ['PCB subtotal',fmt(p.board,3)],
     ['Bond wire · '+fmt(p.wire_mm,1)+' mm',fmt(p.wire,3)],
-    ['Die landing',fmt(p.landing,3)],
-    ['Protection cell',fmt(p.esd,3)],
-    ['Die route to SUM',fmt(p.die_route_pf,3)],
+    ['PCB + wire',fmt(p.board+p.wire,3)],
+    ...(p.chip?[['Pad through SUM · extracted',fmt(p.die,3)]]:[
+      ['Die landing',fmt(p.landing,3)],['Protection cell',fmt(p.esd,3)],['Die route to SUM',fmt(p.die_route_pf,3)]]),
     ['External to channel',fmt(p.total,3)]
   ]);
   const delta=target-p.total;
@@ -41,16 +63,16 @@ window.QPIX_INPUT_LOAD=async function(data,plot,layout,rows,fmt,fail){
   const [layers,space]=$('load-stack').value.split('/');
   const c=s.cases.find(a=>a.layers===Number(layers) && a.compressed===(space==='close') &&
      a.medium===$('load-medium').value);
-  const gap=number('load-clearance'), count=number('load-count'), factor=number('load-length'),
-   extra=number('load-extra'),via=s.via_pf*board.plane_clearance_mm/gap*count;
-  const perMm=c.trace_pf_mm*(1+extra);
-  selected=s.geometry.map(g=>{
-   const length=g.distance_45_mm*factor+board.escape_mm,trace=length*perMm;
-   const pcb=via+trace+c.finger_pf,wire=g.wire_mm*c.wire_pf_mm;
-   const fixed=pcb-trace+wire+c.landing_pf+c.protection_pf+g.die_route_pf;
-   return {...g,length,trace,via,finger:c.finger_pf,board:pcb,wire,landing:c.landing_pf,
-    esd:c.protection_pf,total:fixed+trace,limit:(target-fixed)/perMm};
-  });
+  const ring=number('load-ring');
+  const chip=ring===208?null:$('load-k').value;
+  $('load-k').disabled=ring===208;
+  const geometry=chip?window.QPIX_WELL['tile'+ring].geometry:s.geometry;
+  const gap=number('load-clearance'),count=number('load-count'),factor=number('load-length'),
+        extra=number('load-extra');
+  selected=compute(c,geometry,chip,{gap,count,factor,extra});
+  summary(geometry,chip);
+  $('load-id').textContent=chip?ring+' bonds · '+(chip==='warm_pf'?'298.15 K':'77 K exploratory')+' die admittance':
+         'Earlier 208-pad study · geometric estimate';
   const values=selected.map(p=>p.total);
   const max=Math.max(...values),median=med(values);
   const above=values.filter(v=>v>target).length,aboveRef=values.filter(v=>v>reference).length;
@@ -74,7 +96,7 @@ window.QPIX_INPUT_LOAD=async function(data,plot,layout,rows,fmt,fail){
   fig.xaxis.zeroline=false;fig.yaxis.zeroline=false;
   fig.xaxis.constrain='domain';fig.yaxis.constrain='domain';fig.yaxis.scaleanchor='x';
   await plot('load-map',[trace],fig);
-  window.QPIX_INPUT_VIEW={layers:c.layers,medium:c.medium,gap_mm:c.gap_mm,count,extra,factor,
+  window.QPIX_INPUT_VIEW={ring,chip,layers:c.layers,medium:c.medium,gap_mm:c.gap_mm,count,extra,factor,
     clearance_mm:gap,median,maximum:max,above,aboveRef,selected};
  }
  await draw();

@@ -5,22 +5,25 @@
 <meta name="description" content="Features, operating points, pinout and signal reconstruction for the Q-Pix 64-channel charge readout ASIC in TSMC 180 nm.">
 <link rel="stylesheet" href="assets/evidence.css">
 <link rel="stylesheet" href="assets/measurement.css">
-<script>window.QPIX_ISOLATION={};window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},startup:{typeset:false}};</script>
+<script>window.QPIX_DIE={};window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},startup:{typeset:false}};</script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@latest/tex-svg.js"></script><script defer src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@latest/plotly.min.js"></script><script defer src="assets/plot-data.js"></script>
-<script defer src="data/physical-track.js"></script>
+<script defer src="data/die-stimulus.js"></script>
+<script defer src="data/die-event167k298.js"></script><script defer src="data/die-event167k77.js"></script>
+<script defer src="data/die-event196k298.js"></script><script defer src="data/die-event196k77.js"></script>
 <script defer src="assets/field-track.js"></script>
 <script defer src="assets/measurement.js"></script><link rel="stylesheet" href="assets/report-nav.css">
 <script defer src="assets/reading.js"></script>
 </head>
 <body data-report="index">
 <a class="skip-link" href="#report">Skip to text</a>
-<aside class="sidebar"><a class="brand" href="index.html">Q-Pix</a><div class="sidebar-meta">64-channel ASIC<br>TSMC 180 nm</div><details open class="local-index"><summary>On this page</summary><nav aria-label="Section index"><a href="#tapeout"><span>Features</span></a><a href="#specifications"><span>Operating specifications</span></a><a href="#detector"><span>Track example</span></a><a href="#record"><span>Decode one word</span></a><a href="#charge"><span>Charge calibration</span></a><a href="#rates"><span>What sets resolution?</span></a><a href="#limits"><span>Limits of the measurement</span></a><a href="#research"><span>Further reading</span></a></nav></details><div class="sidebar-foot"><a href="data/shared-pins.csv" download>Bond map ↓</a><a href="data/bringup-frames.csv" download>Setup frames ↓</a><a href="#report">Back to top ↑</a></div></aside>
+<aside class="sidebar"><a class="brand" href="index.html">Q-Pix</a><div class="sidebar-meta">64-channel ASIC<br>TSMC 180 nm</div><details open class="local-index"><summary>On this page</summary><nav aria-label="Section index"><a href="#tapeout"><span>Features</span></a><a href="#specifications"><span>Operating specifications</span></a><a href="#detector"><span>Track example</span></a><a href="#record"><span>Decode one word</span></a><a href="#charge"><span>Charge calibration</span></a><a href="#rates"><span>What sets resolution?</span></a><a href="#limits"><span>Limits of the measurement</span></a><a href="#research"><span>Further reading</span></a></nav></details><div class="sidebar-foot"><a href="data/well-167.csv" download>Factory · 167 bonds ↓</a><a href="data/well-196.csv" download>Project · 196 bonds ↓</a><a href="data/bringup-frames.csv" download>Setup frames ↓</a><a href="#report">Back to top ↑</a></div></aside>
 <main id="report" class="evidence">
-<nav class="report-nav" aria-label="Q-Pix chapters"><a href="index.html" aria-current="page">Chip overview</a><a href="receiver.html">Circuits &amp; timing</a><a href="direct-link.html">Data &amp; control</a><a href="tapeout-64.html">Detector tile</a><a href="isolation.html">Physical design</a><a href="bringup.html">Bring-up</a><a href="toolchain.html">Toolchain</a><a href="index.html#research">Circuit studies</a></nav>
+<nav class="report-nav" aria-label="Q-Pix chapters"><a href="index.html" aria-current="page">Chip overview</a><a href="receiver.html">Circuits &amp; timing</a><a href="direct-link.html">Data &amp; control</a><a href="tapeout-64.html">Detector tile</a><a href="die.html">Layout &amp; pins</a><a href="bringup.html">Bring-up</a><a href="toolchain.html">Toolchain</a><a href="index.html#research">Circuit studies</a></nav>
 <header id="overview">
 <div class="kicker">Q-Pix &ensp; / &ensp; Preliminary data sheet &ensp; · &ensp; TSMC 180 nm</div>
 <h1>Q-Pix 64-channel charge readout ASIC</h1>
 <p class="lead">One Q-Pix chip reads an 8 × 8 array of charge collection electrodes in liquid argon. It measures when each pixel accumulates charge and sends the time history of active pixels to a room-temperature FPGA over one differential pair.</p>
+<p>The <a href="die.html#map">167-bond factory die</a> is the first choice for the detector. Its TSMC pad cells keep the input capacitance low. The <a href="die.html#pads-and-protection">196-bond project die</a> uses a custom protection ring and more supply bonds. Both fit a 5 × 5 mm field and run the same 64-channel readout.</p>
 <p id="runtime-error" role="alert" hidden></p>
 </header>
 <section id="tapeout">
@@ -38,56 +41,64 @@
 <dd>A separate 1.8 V serial port programs timing, channel masks and test modes. Two selectable differential monitors and a clock can expose raw decisions. All three drivers can be disabled.</dd>
 </dl>
 </div>
-<figure><a href="figures/wired-field.png"><img fetchpriority="high" src="figures/wired-field.png" width="5200" height="5200" alt="Q-Pix layout with 32 front ends along each side, the readout at the bottom and a diagnostic strip across the top."></a>
-<figcaption><span class="figure-number">Fig. 1</span> &ensp; The 5 × 5 mm die, metal side up. The two banks of 32 channels flank the shared timing and bias circuits. <a href="isolation.html#field">Explore the layout</a> · <a href="data/shared-pins.csv" download>205 bond assignments</a></figcaption></figure>
+<figure><a href="figures/well-factory.png"><img fetchpriority="high" src="figures/well-factory.png" width="5200" height="5200" alt="Q-Pix layout with 32 front ends along each side, the readout at the bottom and a diagnostic strip across the top."></a>
+<figcaption><span class="figure-number">Fig. 1</span> &ensp; The 5 × 5 mm chip with 167 bonds, metal side up. Two banks of 32 channels flank the timing and bias circuits. <a href="die.html#map">Inspect the layout</a> · <a href="data/well-167.csv" download>Bond assignments</a> · <a href="figures/well-167.svg">Circuit sheet</a></figcaption></figure>
 </div>
 </section>
 <section id="specifications">
 <h2>Operating specifications</h2>
 <div class="margin-pair">
 <div><table class="specs">
-<caption>Operating choices and simulation estimates</caption>
+<caption>Factory die · operating choices and pre-silicon estimates</caption>
 <tbody>
 <tr><th scope="row">Detector</th><td>64 wire-bonded inputs · <a href="tapeout-64.html#input-load">4 mm pixel pitch</a> on the proposed tile</td></tr>
 <tr><th scope="row">Process</th><td>TSMC 180 nm, six metals, MIM capacitors, deep N-well isolation</td></tr>
-<tr><th scope="row">Supplies</th><td>1.8 V analog, digital and I/O · external current and voltage references</td></tr>
+<tr><th scope="row">Supplies and bias</th><td>1.8 V analog, digital and I/O · three current sinks, one 5 µA source, two reference voltages and a <a href="die.html#bench">steering well supply</a></td></tr>
+<tr><th scope="row">Startup</th><td>Hold reset through the supply ramp. Let AVDWELL_EXT follow AVDD, then adjust toward 1.2 V after conditioning.</td></tr>
+<tr><th scope="row">Input load</th><td><a href="die.html#loading">0.582–0.594 pF per input</a> through the protected pad to SUM at 1 MHz, 298 K. Add the detector, PCB and bond wire.</td></tr>
 <tr><th scope="row">Sampling</th><td>40 MHz differential clock · <a href="receiver.html#pulses">10 or 5 MHz</a> per channel · 100 or 200 ns per decision</td></tr>
 <tr><th scope="row">Charge per return</th><td><strong>Tunable</strong> · about 0.5–1 fC (3,100–6,200 electrons) by adjusting the <a href="receiver.html#tuning">shared current and PHASE width</a>. Calibrate each channel.</td></tr>
+<tr><th scope="row">Analog bandwidth</th><td><a href="die.html#bandwidth">11–19 MHz warm and 12–21 MHz cold</a> for the two external load extremes on a four-layer tile</td></tr>
 <tr><th scope="row">Data output</th><td>One differential pair · <a href="direct-link.html#frames">104 bits per record</a> · 30 Mbit/s available with one quiet slot in four</td></tr>
 <tr><th scope="row">Slow control</th><td>1,024 configuration bits · <a href="bringup.html#serial">1,088 clocks per transaction</a> · single-ended CMOS</td></tr>
-<tr><th scope="row">Power at low activity</th><td>5.62 mW at 298 K · 4.72 mW at 77 K with warm clock termination</td></tr>
+<tr><th scope="row">Power · 64 channels</th><td><a href="die.html#heat">5.54–5.56 mW warm · 4.70–4.71 mW at 77 K</a> at low activity with warm clock termination</td></tr>
 </tbody></table></div>
 <aside class="marginalia"><strong>How to use these values</strong>
 <p>The layout and circuit simulations describe the design before fabrication. Charge and power are model estimates. The 77 K fit is exploratory. The chip has yet to be measured in liquid argon.</p>
-<p>The <a href="receiver.html#tuning">two current settings</a> span 0.498–0.967 fC warm and 0.533–1.138 fC cold on one channel. These samples do not establish manufacturing limits.</p>
-<p>The cold power estimate includes the shared digital core. Moving the clock termination to the tile raises the estimate from 73.7 to 91.8 µW per pixel. Continuous data and enabled monitors cost extra.</p>
-<a href="isolation.html#power-64">Change the activity and termination</a></aside></div>
-<p><strong>The design is ready for prototype evaluation.</strong> A <a href="isolation.html#shared-supply">3.2 fC pulse on the final layout</a> gave four returns warm and three cold. The three neighboring receivers stayed quiet. Clock pickup exceeded the 2 mV design target, so the arrival time of that disturbance relative to comparator evaluation matters. Verify the margin when setting up the chip.</p>
-<p>Full-chip geometry, antenna and wire-bond checks cover the assembled layout. The Q-Pix layout matches its source across 120 electrical terminals. See the <a href="isolation.html#die-checks">physical checks and manual review</a> for the scope of those results. The toolchain chapter shows how to <a href="toolchain.html#recheck">reproduce the comparison</a> or <a href="toolchain.html#trial-archive">restore the trial GDS</a>. For bias, clock and reset sequencing, use the <a href="bringup.html">bring-up procedure</a>.</p>
+<p>On the four-layer tile model the two <a href="receiver.html#tuning">charge settings on AIN 57</a> give 0.501 and 0.993 fC warm, 0.510 and 1.006 fC cold. The board sets the shared reference current. Calibration is per channel.</p>
+<p>The cold estimate of 73.4–73.7 µW per pixel includes shared analog and digital power. Terminating the clock on the tile adds about 18 µW per pixel. Continuous data transmission and active monitors draw more.</p>
+<a href="die.html#heat">Inspect the heat budget</a></aside></div>
+<p>Each receiver keeps the integrator connected while a pair of switches directs the return current. Matched polysilicon resistors isolate the two branches. A shared well supply sets the body voltage of the switches and helps control <a href="die.html#switch">input leakage</a>. Local bypass capacitors and a repeated M6 pattern limit <a href="die.html#events">disturbance from neighboring returns</a>.</p>
+<p>Both dies match their electrical sources in Calibre. Full-field checks found no geometry, antenna or wire-bond violations. The main deck leaves one manual reminder. Review the <a href="die.html#checks">physical findings</a> and the <a href="die.html#whole">factory supply ramp at low temperature</a> before release. The <a href="toolchain.html#trial-archive">two mask packages</a> retain the layout and its matching reports.</p>
 </section>
 <section id="detector">
 <div class="kicker">Worked example</div><h2>A track on one electrode</h2>
-<div class="margin-pair"><p>A simulated track delivers <strong>38.25 fC</strong> to AIN 57 in 120 µs. At room temperature the channel reports 40 replenishments, equivalent to <strong>38.56 fC</strong>. The 77 K model gives 34 returns and <strong>38.53 fC</strong>. Each uses an independent charge calibration. The return times resolve two sharp peaks followed by a broader arrival. Zoom in near 33 µs to inspect the first peak.</p>
-<aside class="marginalia"><strong>What was simulated?</strong><p>The replay uses the extracted input at bond 168, three adjacent channels and the routed digital readout. It precedes the final M6 fill adjustment, which shifted the calibrated packet by less than 0.5% in the short test. The injected current comes from a detector simulation. The <a href="direct-link.html#events">occupancy study</a> uses recorded LArPix events.</p></aside>
+<div class="margin-pair"><p>A simulated track delivers <strong>38.248 fC</strong> to AIN 57 over 120 µs. The source peaks at 3.91 nA. Zoom in near 33 µs to see the fast arrivals, then move along the broader tail. The steps come directly from the returned bits. A calibration pulse measured separately sets the height of each step.</p>
+<aside class="marginalia"><strong>Which inputs were active?</strong><p>One extracted analog receiver drives the full digital readout. The other 63 digital inputs are held low. Compare <a href="die.html#events">simultaneous neighbor hits</a> separately. The input here is a <a href="../../../reference/qpix_sim/QPix_Spice/InCurrent_Mod.txt">simulated detector current</a>. The <a href="direct-link.html#events">occupancy analysis</a> uses recorded LArPix events.</p></aside>
 </div>
+<p>On the factory die, the room-temperature replay gives <strong>76 returns and 38.060 fC</strong>. The 77 K model gives <strong>75 returns and 38.276 fC</strong>. The digital path recovered every decision on both dies.</p>
 <div id="event-die">
-<div class="controls"><label>Device model <select id="track-choice"></select></label>
+<div class="controls"><label>Die and temperature <select id="track-choice"></select></label>
 <label>Packet charge <select id="track-gain"><option value="0">Independent calibration</option><option value="1">Rescale to event total</option></select></label></div>
-<figure><div id="track-analog" style="min-width:0;overflow:clip"></div><figcaption>All 2,002 original current samples and all 1,200 event ticks. Time zero is 6.02 µs into the simulation. Squares mark the recovered tick for each return on AIN 57. Zoom over the busiest region to see the quantization. The bottom panel compares current after identical smoothing on both inputs.</figcaption></figure>
+<figure><div id="track-analog" style="min-width:0;overflow:clip"></div><figcaption>All 2,002 original current samples and all 1,200 event ticks. Time zero is 6.02 µs into the simulation. Each square marks the end of a 100 ns bin containing a return on AIN 57. The decoder below gives the launch time at the start of that bin. Zoom over the busiest region to see the quantization. The bottom panel compares current after identical smoothing on both inputs.</figcaption></figure>
 <p id="track-result" aria-live="polite"></p>
 <p id="track-scale" aria-live="polite"></p>
-<div class="table-wrap scroll"><table><caption>Event interval only · charge per packet from a separate calibration</caption><thead><tr><th>Temperature</th><th>Returns<br>56 / 57 / 58 / 59</th><th>Packet (fC)</th><th>Reconstructed (fC)</th><th>Error (fC)</th><th>100 ns RMS (fC)</th><th>1 µs RMS (fC)</th><th>Current RMS / signal</th></tr></thead><tbody id="track-results"></tbody></table></div>
+<p class="local-links"><a id="detector-ticks" download>Download all 1,280 samples ↓</a><a id="detector-frames" download>Download transmitted records ↓</a><a href="toolchain.html#electrical">Simulation and decode procedure</a></p>
+<div class="table-wrap scroll"><table><caption>Event interval only · charge per packet from a separate calibration</caption><thead><tr><th>Layout and model</th><th>Returns<br>AIN 57</th><th>Packet (fC)</th><th>Reconstructed (fC)</th><th>Error (fC)</th><th>100 ns RMS (fC)</th><th>1 µs RMS (fC)</th><th>Current RMS / signal</th></tr></thead><tbody id="track-results"></tbody></table></div>
 <p>The charge estimate uses only the transmitted time masks, channel and calibrated packet charge. Every bit counts, including adjacent ones. The two cascaded 1 µs moving averages have 0.9 µs group delay. Compare errors from 18 to 110 µs within the event, retaining the original lag. For a given calibration \(q\),</p>
 <div class="equation">\[\widehat Q_m=q\sum_{j=0}^{m-1}b_j,\qquad \epsilon_m^{(w)}=q\sum_{j=m-w}^{m-1}b_j-\int_{t_{m-w}}^{t_m} I_{\rm in}(t)\,dt.\]</div>
 <p>Use \(w=1\) for the individual tick error and \(w=10\) for the sliding 1 µs error. Rescaling to this same event makes the final charge agree by construction. The remaining short-window errors measure how well the return times reproduce the waveform.</p>
-<h4>Where do the bits appear in time?</h4>
-<label>Block to inspect <select id="track-block"><option value="-1">Full acquisition and drain</option></select></label>
-<figure><div id="track-wire" style="min-width:0;overflow:clip"></div><figcaption>All 1,280 launches. Time zero is the start of the physics waveform. Before zero, each analog channel receives 4 fC to establish a prior state. After the event, 20 extra ticks close the 40th block. The voltage envelope preserves the min and max in each clock interval relative to the initial CSA voltage. The final panel is the digital command at the transmitter. An idle level means the output pair is disabled. Clocks continue through FIFO drain.</figcaption></figure>
+<h3>Where do the bits appear in time?</h3>
+<p>A timestamp names the sample interval that initiated a return. The corresponding word can leave much later. Choose a block to follow its decisions, then locate its frame on DATA. The transmitter may be sending an earlier block while the selected samples arrive.</p>
+<div class="controls"><label>Block to inspect <select id="track-block"><option value="-1">Full acquisition and drain</option></select></label>
+<label>View<select id="track-view"><option value="together">Acquisition through transmission</option><option value="ticks">32 samples</option><option value="transmit">Transmitted word</option></select></label></div>
+<figure><div id="track-wire" style="min-width:0;overflow:clip"></div><figcaption>All 1,280 launches. Time zero is the start of the physics waveform. Before zero, AIN 57 receives a 4 fC conditioning pulse. After the event, 20 extra ticks close the 40th block. The pale envelope spans the minimum and maximum CSA voltages in each tick relative to the operating point. The blue line samples the output 85 ns after launch. The final panel is the digital command at the transmitter. In a block view, blue marks acquisition and red marks the frame for that block. An idle level means the output pair is disabled. Clocks continue through FIFO drain.</figcaption></figure>
 <p id="track-records" aria-live="polite"></p>
+<p><a href="#record" id="inspect-frame">Decode the selected DATA word ↓</a></p>
 <details><summary>Decoded records, measured power and verification boundary</summary>
-<p id="track-description"></p><p>The <a href="figures/track-fixture.svg">replay fixture</a> drives bond 168 through both protection stages at a 905 mV threshold and adds 2.5 pF external input capacitance. Device noise is off. The 4 fC preamble follows a solved operating point. See the <a href="isolation.html#entry">separate uncharged start</a>. Each measured EVENT level must be stable through the readout aperture at all six gate contacts for its channel. The Verilator and routed gate traces agree including control, training, quiet slots, CRC, order and masks. The long replay stops at digital commands. The <a href="isolation.html#field-packet">electrical cable test</a> uses a shorter burst.</p>
+<p id="track-description"></p><p>The <a href="figures/well-bias.svg">analog fixture</a> uses the actual protection path, shared mirrors, 905 mV threshold and an explicit initial condition. The selected layout supplies the detector and well wiring. The launch waveforms replay the measured pulse timing. Intrinsic noise is off. The sample at +25 ns must agree with the local logic and physical return. The <a href="toolchain.html#decode">digital replay</a> compares the RTL and routed gate commands including training, quiet slots, CRC, END and drain. It ends at the transmitter command. A separate <a href="die.html#traffic">electrical test</a> drives a shorter pattern through the pads and cable.</p>
 <div class="table-wrap scroll"><table><thead><tr><th>Sequence</th><th>Kind</th><th>AIN</th><th>Block</th><th>Payload (hex)</th><th>Return ticks, epoch origin</th></tr></thead><tbody id="track-frames"></tbody></table></div>
-<p>Power is integrated at the analog and digital feeds upstream of the local storage, with positive stimulus work listed separately. The power of the full clock generator, 60 other channels, controller, serializer and pads is outside this four-channel analog fixture. See the <a href="isolation.html#power-64">64-channel budget</a>.</p>
+<p>Power is the signed source work per unit time over the 1,200 event ticks with both bypass capacitors in place. It includes one dynamic receiver, shared references, a follower with three static loads and the applied signal drivers. The clock tree, neighbors, controller, FIFO and pad drivers enter the separate <a href="die.html#heat">64-channel heat budget</a>.</p>
 <pre id="track-proof" style="max-height:430px;overflow:auto"></pre>
 </details></div>
 
@@ -95,15 +106,16 @@
 <section id="record">
 <h2>Read a record from this event</h2>
 <div class="margin-pair">
-<div><p>Take block 12 in the warm replay. Its mask is <code>00001140</code> in hexadecimal. Bits 6, 8 and 12 give ticks 390, 392 and 396. The detector pulse starts at tick 60, so these three charge returns fall at 33.0, 33.2 and 33.6 µs on the plot.</p>
-<p>Choose any transmitted DATA record, then select a filled square to read its time. The row runs from the earliest sample on the left to the latest on the right.</p></div>
+<div><p>Start with the 32-bit mask for block 12. It covers ticks 384–415 of the acquisition. Tick 60 marks the start of the incident waveform, so this block begins at 32.4 µs on the plot. The first two bytes identify the frame and the channel. The following eight bytes encode the block number and the decisions.</p>
+<p>Choose a DATA record and select a marked bit to read its time. The acquisition starts with a conditioning pulse in block 0. The row runs from the earliest sample on the left to the latest on the right.</p></div>
 <aside class="marginalia"><strong>Position on the tile</strong><p>The proposed rear view assigns AIN 57 to \((-6,+10)\) mm at 4 mm pitch. The <a href="tapeout-64.html#input-load">electrode map</a> separates the channel address from the board coordinates.</p></aside>
 </div>
 <div class="controls"><label for="word-choice">Transmitted record<select id="word-choice"></select></label>
-<button type="button" id="word-zoom">Locate block on waveform</button><button type="button" id="word-reset">Whole event</button></div>
+<button type="button" id="word-zoom">Locate block on waveform</button><button type="button" id="word-burst">Show this transmission</button><button type="button" id="word-reset">Whole event</button></div>
+<p id="word-summary" class="readback" aria-live="polite"></p>
 <div class="word" id="word-fields" aria-label="Transmitted bytes, most significant byte first"></div>
 <div class="bitmap" id="word-row" aria-label="32 consecutive samples"></div>
-<p class="readback" id="word-answer" aria-live="polite"></p>
+<p class="readback" id="word-answer" aria-live="polite"></p><p id="word-time"></p>
 <div class="margin-pair"><div>
 <p>The 32-bit block number \(B\) and the set-bit position \(i\) give the sample time. The FPGA obtains \(t_0\) from the start sequence and saves the channel timing calibration with the run.</p>
 <div class="equation">\[t_i=t_0+(32B+i)T_s,\quad T_s=100\,\mathrm{ns}.\]</div>
@@ -116,24 +128,35 @@
 <p>Each one marks a commanded charge return. The current source and its switching transients set the net packet \(q_c\) on channel \(c\). Calibrate that number over many returns with a known injected charge. Apply it to a different event.</p>
 <div class="equation">\[\widehat Q_c=q_c N_c,\qquad Q_c\simeq\widehat Q_c+C_{\rm eff}\,\Delta V_{\rm CSA}.\]</div>
 <p>The second term is the change of charge still stored by the integrator. The chip does not transmit its endpoint voltages. Choosing a longer integration window reduces the importance of the unknown endpoints relative to the measured charge.</p></div>
-<aside class="marginalia"><strong>Replay setting on AIN 57</strong><p>At the selected current and pulse width the extracted warm calibration is 0.964 fC, about 6,018 electrons. The 77 K model gives 1.133 fC, about 7,073 electrons, at its own bias and trim.</p><a href="isolation.html#quantum">How the return was measured</a></aside></div>
+<aside class="marginalia"><strong>Replay calibration</strong><p>On the factory die, a packet of 0.501 fC at room temperature represents about 3,126 electrons. The 77 K model gives 0.510 fC, about 3,185 electrons. The current and timing settings differ.</p><a href="receiver.html#tuning">Measure the return charge</a></aside></div>
 <h3>Choosing the charge per return</h3>
 <p>For the same 3.2 fC deposit a 0.5 fC setting gives roughly six or seven returns. At 1 fC it gives three or four. The smaller packet improves the charge granularity and gives more timing information. At 10 MHz it also halves the largest sustainable input current, from about 10 to 5 nA. Compare the <a href="receiver.html#tuning">two extracted responses</a> or vary the settings in the <a href="#rates">current calculator</a>.</p>
+<h3>Can the same charge give different timestamps?</h3>
+<div class="margin-pair"><div>
+<p>Pair the decisions from the two dies in order of arrival. At room temperature, 65 of 76 pairs occupy the same tick, ten differ by one tick and the last differs by two. At 77 K, 64 of 75 pairs coincide and ten differ by one tick. The last return occurs at 101.7 µs on the factory die and 102.7 µs on the project die.</p>
+<p>Only 0.018 fC arrives between those last two decisions. Both signals are close to a crossing. Small differences in the input load, calibrated packet and stored remainder can change which clock captures the decision. A universal one-tick correction would miss this behavior.</p></div>
+<aside class="marginalia"><strong>How to compare</strong><p>Select either temperature and inspect the last return or the first peak. Each panel uses the same input and 100 ns clock. The markers give the launch times. The voltage samples occur 85 ns later. Compare the voltage change after a return with the next rise.</p></aside></div>
+<div class="controls"><label>Temperature<select id="tail-temp"><option value="77">77 K · exploratory</option><option value="298.15">298.15 K · room</option></select></label><label>Time interval<select id="tail-range"><option value="tail">Last return</option><option value="early">First peak</option><option value="all">Full event</option></select></label></div>
+<figure><div class="plot" id="track-tail"></div><figcaption>The same simulated detector current drives both versions of AIN 57. The bottom row marks the decisions recovered from the serial data. The center panel is internal to the model. Differences here include the routed input and the board load. These two deterministic runs cannot determine a statistical timing spread.</figcaption></figure>
+<details><summary>Check the charge balance inside the simulation</summary>
+<p>In the circuit model the net feedback is measured by copying the return current onto a 100 fF capacitor and correcting its 1 GΩ bleed. This integral includes current on ticks with no return. The independent check below adds the stored charge change inferred from the CSA voltage before and after the event, using the small-signal gain. Both endpoints use the same phase of the clock.</p>
+<div class="scroll"><table><caption>All charges in fC · incident integral 38.24788 fC · one AIN 57 per die</caption><thead><tr><th>Die and model</th><th>Decoded</th><th>Net feedback</th><th>Stored change</th><th>Feedback + stored</th><th>Balance error</th></tr></thead><tbody id="track-balance"></tbody></table></div>
+<p>The decoded column uses packet counts and an independent calibration. The remaining columns use voltages and currents unavailable on the wire. Direct trapezoidal integration of the saved return current is less accurate at sharp switch edges. Its result is retained with the meter readings in the verification details.</p></details>
 <h3>Why a charge measurement can be better than its waveform</h3>
-<p>In the warm event the integrated error is +0.317 fC, or 0.83%. At 77 K it is +0.281 fC, or 0.73%. The RMS error in a sliding 1 µs window is 0.308 fC warm and 0.328 fC cold. These numbers answer different questions. One tests the area under the entire pulse. The other asks how much charge the digitizer places in each short interval.</p>
-<div class="margin-pair"><p>Switch the control above to <strong>Rescale to event total</strong>. This removes one gain factor by using the known integral. The 1 µs error barely changes, from 0.308 to 0.306 fC warm and from 0.328 to 0.325 fC cold. Return timing and the stored remainder dominate that comparison. A good calibration cannot make the reconstruction arbitrarily fast.</p>
+<p>On the factory die the 120 µs charge error is -0.188 fC warm and +0.028 fC cold. The corresponding 1 µs RMS errors are 0.173 and 0.179 fC. Long integration reduces the relative importance of the unknown charge on the feedback capacitor. For a short interval a single change of decision time can move a whole packet into the next bin. The table and plots above compare the error per 100 ns tick and over sliding 1 µs windows with the error over the full 120 µs.</p>
+<div class="margin-pair"><p>Select <strong>Rescale to event total</strong> above. The final integrated charges now agree by construction. A remaining error in a 1 µs window shows how well the digitized history follows the shape of the pulse. This comparison uses the known input to remove a single gain factor. For detector data use an independent charge calibration.</p>
 <aside class="marginalia"><strong>Making a track</strong><p>Combine the calibrated histories on neighboring electrodes. Relative drift distance is \(v_d\,\Delta t\) for uniform drift velocity \(v_d\). The electronics supplies relative times. Absolute drift distance also needs an event time and a field calibration.</p></aside></div>
 </section>
 <section id="rates">
 <h2>What sets the time and current resolution?</h2>
 <div class="margin-pair"><div>
-<p>A 100 ns bin locates a decision. At low current the interval between packets is usually much longer. At 1 nA the warm input accumulates one packet in about 0.96 µs. At 10 pA it takes about 96 µs. These intervals set the useful time scale for measuring a steady current on a single pixel.</p>
+<p>A 100 ns bin locates a decision. At low current the interval between packets is usually longer. For a 0.5 fC packet it is about 0.5 µs at 1 nA and 50 µs at 10 pA. These intervals set the useful time scale for measuring a steady current on a single pixel.</p>
 <div class="equation">\[\overline{\Delta t}\simeq q_c/I,\qquad I_{\rm max}\simeq q_c f_s.\]</div>
 <p>The second expression is the largest average current the loop can balance with one return per tick. Charge can accumulate during a short excursion above it. A long overload drives the amplifier out of range.</p></div>
 <aside class="marginalia"><strong>Two independent limits</strong><p>The analog loop can saturate even when the link is idle. A digital overflow can also discard a block while every analog loop keeps operating normally.</p><a href="direct-link.html#overflow">How to recognize data loss</a></aside></div>
 <div class="controls">
 <label>Assumed current (nA)<input id="rate-current" type="number" min="0.000001" max="100" step="any" value="1"></label>
-<label>Return charge (fC)<input id="rate-packet" type="number" min="0.01" max="10" step="any" value="0.96412"></label>
+<label>Return charge (fC)<input id="rate-packet" type="number" min="0.01" max="10" step="any" value="0.50078"></label>
 <label>Sampling frequency<select id="rate-fs"><option value="10">10 MHz</option><option value="5">5 MHz</option></select></label>
 <button id="rate-default" type="button">Use selected calibration</button>
 </div>
@@ -146,13 +169,17 @@
 <dl class="questions">
 <dt>Two adjacent ones</dt><dd>Count both. A decision may remain high for several cycles, but the current switch delivers a separate packet on each PHASE. Counting only rising edges loses charge. <a href="receiver.html#digitizer">See the latch timing.</a></dd>
 <dt>A small deposit</dt><dd>It may leave no immediate bit. The next threshold crossing depends on the residual charge. Changing the comparator threshold moves that crossing. Changing the replenishment current changes the charge scale. <a href="receiver.html#threshold">Compare the two settings.</a></dd>
-<dt>Bits just after power-up</dt><dd>Use an armed, masked run before recording. From an initially discharged pad, AIN 57 reached a stable window even without detector current. It then went quiet and detected both later injections. <a href="isolation.html#entry">Inspect all four startup cases.</a></dd>
-<dt>A simultaneous neighbor hit</dt><dd>Check the response to the same clock sequence without the deposit. The largest additional warm neighbor shift was 0.82 mV in the loaded control before the final change to top metal. A clock transient alone can be much larger outside the evaluation interval. <a href="receiver.html#coupling">Separate pickup from noise.</a></dd>
+<dt>Bits just after power-up</dt><dd>Keep recording masked during <a href="bringup.html#conditioning">conditioning</a>. Watch the rail currents and check repeated injections before enabling DATA. Exclude initial transients and any reported gaps from the physics analysis.</dd>
+<dt>A simultaneous neighbor hit</dt><dd>Compare otherwise identical clock sequences with and without the neighboring deposit. The <a href="die.html#events">shared well study</a> measures how much that hit changes the packet. Use repeated trials to separate deterministic pickup from random noise.</dd>
+<dt>Charge during a long gap</dt><dd>Current flowing out of the summing node can imitate hits. A small current in the other direction subtracts charge and can delay the next decision. <a href="leakage.html">Compare the signed offsets and the first pulse after a gap.</a></dd>
 <dt>A quiet part of a track</dt><dd>Check the record mask, status, sequence, CRC, gap markers and final block. A missing interval cannot be assigned zero charge. A real quiet interval still permits sub-packet charge to accumulate.</dd>
 </dl></section>
 <section id="research">
 <h2>Circuit studies and measurements</h2>
-<p>The chapters above describe the operating chip. These studies isolate the load, noise, feedback and timing choices behind it. Their bias settings and packet sizes belong to the named circuit.</p>
+<p>The operating chapters above cover the two installed layouts. The comparisons below isolate individual design choices. Use each study’s own load, bias, timing and calibration when interpreting its plots.</p>
+<p><a href="foundry.html">168-bond factory perimeter</a> · <a href="isolation.html">205-bond project perimeter</a>. These two references use the same MOS-isolated receiver. Their comparison separates the pad capacitance and supply layout from the channel circuit.</p>
+<p><a href="leakage.html">Leakage and dark counts</a> compares common-mode adjustment with the use of polysilicon isolation. The <a href="isolation.html#detector-field">four-channel Spectre replay</a> follows the same detector current at the larger packet setting on a different mask.</p>
+
 <div class="reading-list">
 <div><h3>Analog signal path</h3>
 <ul><li><a href="csa-v4.html">Charge amplifier, loop gain and bandwidth</a></li><li><a href="comparator-v1.html">Sensitivity and dynamic decision</a></li><li><a href="replenisher-v1.html">Charge steering and cancellation</a></li><li><a href="capture-control-v1.html">Decision retention and feedback control</a></li><li><a href="shared-bias-v1.html">Shared bias and reference loading</a></li></ul></div>

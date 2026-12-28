@@ -1,7 +1,7 @@
 body[data-report="toolchain"] #report pre {border:0;border-left:2px solid #d6d6d6;background:#f8f8f7;
  padding:.9rem 1.05rem;margin:.35rem 0 1.3rem;max-height:none;font-size:.81rem}
 body[data-report="toolchain"] #report pre code {font-size:1em;line-height:1.58;overflow-wrap:anywhere}
-body[data-report="toolchain"] #report :is(#method-proof,#rc-detail,#logic-identity,#logic-proofs) {max-height:28rem}
+body[data-report="toolchain"] #report :is(#native-results,#native-logs,#method-proof,#rc-detail,#logic-identity,#logic-proofs) {max-height:28rem}
 body[data-report="toolchain"] #report .host {font:600 .78rem/1.5 var(--sans);letter-spacing:.015em;
  margin-top:1.18rem;color:#72232a}
 body[data-report="toolchain"] #report h3 {margin-top:1.3em}

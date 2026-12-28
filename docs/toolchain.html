@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Q-Pix · From circuit sources to checked masks</title>
 <link rel="stylesheet" href="assets/evidence.css"><link rel="stylesheet" href="assets/toolchain.css">
-<script>window.QPIX_ISOLATION={};</script>
+<script>window.QPIX_ISOLATION={};window.QPIX_DIE={};</script>
 <script defer src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@latest/plotly.min.js"></script><script defer src="assets/plot-data.js"></script>
 <script defer src="data/physical-native.js"></script>
 <script defer src="data/physical-repeat.js"></script>
@@ -11,26 +11,28 @@
 <script defer src="data/physical-rcc.js"></script>
 <script defer src="data/physical-mapping.js"></script>
 <script defer src="data/physical-track.js"></script>
+<script defer src="data/die-mask167.js"></script><script defer src="data/die-mask196.js"></script>
+<script defer src="data/die-rc167.js"></script><script defer src="data/die-rc196.js"></script>
 <script defer src="assets/toolchain.js"></script><link rel="stylesheet" href="assets/report-nav.css">
 <script defer src="assets/reading.js"></script>
 </head>
 <body data-report="toolchain">
 <a class="skip-link" href="#report">Skip to text</a>
-<aside class="sidebar"><a class="brand" href="index.html">Q-Pix</a><div class="sidebar-meta">64-channel ASIC<br>TSMC 180 nm</div><details open class="local-index"><summary>On this page</summary><nav aria-label="Section index"><a href="#boundaries"><span>Source and layout</span></a><a href="#digital-flow"><span>Digital flow</span></a><a href="#recheck"><span>Reproduce LVS</span></a><a href="#ports"><span>Inspect native pins</span></a><a href="#source"><span>Circuit source</span></a><a href="#verify-rtl"><span>Verilator &amp; SBY</span></a><a href="#logic"><span>Yosys mapping</span></a><a href="#innovus"><span>Innovus routing</span></a><a href="#masks"><span>Assemble the die</span></a><a href="#physical"><span>Calibre checks</span></a><a href="#trial-archive"><span>Restore trial GDS</span></a><a href="#extract"><span>Extract RC</span></a><a href="#compare-rc"><span>Compare extractions</span></a><a href="#electrical"><span>Run Spectre</span></a><a href="#decode"><span>Decode the returns</span></a><a href="#site"><span>Rebuild the report</span></a></nav></details><div class="sidebar-foot"><a href="data/shared-pins.csv" download>Bond map ↓</a><a href="data/bringup-frames.csv" download>Setup frames ↓</a><a href="#report">Back to top ↑</a></div></aside>
+<aside class="sidebar"><a class="brand" href="index.html">Q-Pix</a><div class="sidebar-meta">64-channel ASIC<br>TSMC 180 nm</div><details open class="local-index"><summary>On this page</summary><nav aria-label="Section index"><a href="#boundaries"><span>Two source paths</span></a><a href="#digital-flow"><span>Digital flow</span></a><a href="#recheck"><span>Reproduce LVS</span></a><a href="#ports"><span>Inspect layout pins</span></a><a href="#source"><span>Electrical source</span></a><a href="#verify-rtl"><span>Verilator &amp; SBY</span></a><a href="#logic"><span>Yosys mapping</span></a><a href="#innovus"><span>Innovus routing</span></a><a href="#routed-signals"><span>Verify gate wiring</span></a><a href="#masks"><span>Layout and fill</span></a><a href="#physical"><span>Calibre checks</span></a><a href="#trial-archive"><span>Restore the masks</span></a><a href="#extract"><span>Extract RC</span></a><a href="#compare-rc"><span>Compare extractions</span></a><a href="#electrical"><span>Simulate AIN 57</span></a><a href="#decode"><span>Decode the returns</span></a><a href="#comparisons"><span>Reference studies</span></a><a href="#site"><span>Rebuild the report</span></a></nav></details><div class="sidebar-foot"><a href="data/well-167.csv" download>Factory · 167 bonds ↓</a><a href="data/well-196.csv" download>Project · 196 bonds ↓</a><a href="data/bringup-frames.csv" download>Setup frames ↓</a><a href="#report">Back to top ↑</a></div></aside>
 <main class="evidence" id="report">
-<nav class="report-nav" aria-label="Q-Pix chapters"><a href="index.html">Chip overview</a><a href="receiver.html">Circuits &amp; timing</a><a href="direct-link.html">Data &amp; control</a><a href="tapeout-64.html">Detector tile</a><a href="isolation.html">Physical design</a><a href="bringup.html">Bring-up</a><a href="toolchain.html" aria-current="page">Toolchain</a><a href="index.html#research">Circuit studies</a></nav>
+<nav class="report-nav" aria-label="Q-Pix chapters"><a href="index.html">Chip overview</a><a href="receiver.html">Circuits &amp; timing</a><a href="direct-link.html">Data &amp; control</a><a href="tapeout-64.html">Detector tile</a><a href="die.html">Layout &amp; pins</a><a href="bringup.html">Bring-up</a><a href="toolchain.html" aria-current="page">Toolchain</a><a href="index.html#research">Circuit studies</a></nav>
 <header id="boundaries"><div class="kicker">Implementation and verification</div>
 <h1>From circuit sources to checked masks</h1>
 <div class="margin-pair">
-<p class="lead">For Q-Pix, the layout and the electrical description meet at Calibre. Virtuoso holds the complete layout. The electrical reference combines xschem wiring, analog device descriptions and the routed digital gates. You can reproduce the chip comparison without opening the Virtuoso GUI.</p>
-<aside class="marginalia"><strong>Two names for the same top</strong><p>Open <code>Modules/QPIX_64/layout</code> in Virtuoso. Select <code>QPIX_FRAME_TRIAL</code> in the GDS and CDL. The top Cadence cell has a layout view only.</p><a href="isolation.html#die-sheets">Open the circuit sheets</a></aside>
+<div><p class="lead">Every channel has two descriptions. The xschem circuit and the routed digital netlists say which devices connect. The Virtuoso layout says where silicon, contacts and metal go. Calibre extracts a circuit from those masks and checks it against the electrical description.</p>
+<p>The factory die is the default. Set <code>name=project</code> for the other perimeter. This changes which top schematic, layout, pad devices and bond table travel together. It leaves the pixel address and digital protocol unchanged.</p></div>
+<aside class="marginalia"><strong>What to open</strong><p>For the factory die, open <code>Modules/QPIX_64_FACTORY/layout</code> in Virtuoso and <a href="figures/well-167.svg">qpix_factory_well.sch</a> in xschem. For the project ring use <code>Modules/QPIX_64_PROJECT/layout</code> and <a href="figures/well-196.svg">qpix_project_well.sch</a>.</p></aside></div>
+<div class="paths" aria-label="Two independent inputs to layout versus schematic comparison">
+<div><strong>Electrical description</strong><span>xschem · project and library devices · routed gates</span><span>Generate the top netlist and bind the subcircuits</span><b>lvs/source.cdl</b></div>
+<div><strong>Physical description</strong><span>OpenAccess · standard cells · pads · seal</span><span>Stream the installed layout and verify every terminal</span><b>frame.gds</b></div>
+<div class="comparison"><strong>Calibre LVS</strong><span>Compare ports, devices, interconnections and properties</span><b id="compare-result">Factory · 124 terminals · 326,908 nets · 532,670 transformed instances</b></div>
 </div>
-<div class="paths" aria-label="Two independent inputs to the layout versus schematic comparison">
-<div><strong>Electrical source</strong><span>xschem · analog CDL · routed gates</span><span>Project connectivity + external device definitions</span><b>lvs/source.cdl</b></div>
-<div><strong>Physical source</strong><span>Modules · referenced standard cells, pads and seal</span><span>XStream Out + checked layer and cell maps</span><b>frame.gds</b></div>
-<div class="comparison"><strong>Calibre LVS</strong> <span>Match terminals, devices, connectivity and properties</span><b id="compare-result">120 terminals · 326,871 nets · 532,515 transformed devices</b></div>
-</div>
-<p>Layout versus schematic (LVS) compares the circuit extracted from the masks with the supplied netlist. The independent check below also re-exports the two upper xschem sheets. It tests the actual ordered terminals, including bus expansion, before running LVS. The controller and serializer enter the main signal path as routed gates. A third digital macro controls the independent test strip.</p>
+<p>Both streams use the primary name <code>QPIX_FRAME_TRIAL</code>. Directory, design identity and file digests distinguish them. The complete design in Virtuoso is a layout hierarchy. The full-chip electrical comparison uses <a href="#source">xschem and CDL</a>. Selected blocks also have native Cadence schematics.</p>
 <h2 class="flow-heading" id="digital-flow">Where the digital logic enters</h2>
 <p>The controller distributes the sampling clock and applies the slow configuration. The 256-entry readout stores and serializes the channel decisions. Their Verilog sources follow the same path through verification, synthesis and physical implementation.</p>
 <ol class="logic-path" aria-label="Digital implementation and verification">
@@ -39,88 +41,77 @@
 <li><a href="#innovus">Innovus</a><span>Place, build the clock trees, route and check timing. Export GDS and gate netlists.</span></li>
 <li><a href="#decode">Gate replay</a><span>Compare Icarus gate outputs and Verilator RTL at the pins, then decode the bits.</span></li>
 </ol>
-<p>Innovus supplies the routed gate connections for CDL and the physical layout for GDS. Calibre compares the two. Its <a href="#extract">extracted resistance and capacitance</a> enter the <a href="#electrical">Spectre circuit model</a>. Measured receiver voltages from that simulation determine the decisions used in the digital replay.</p>
-<p>For a copy of the checked die, go straight to the <a href="#trial-archive">trial archive</a>. The complete design flow below is useful when modifying the chip.</p>
+<p>The routed cell connections enter CDL. Their mask geometry enters GDS. After device comparison the <a href="#extract">extracted resistances and capacitances</a> and the <a href="#compare-rc">round-trip comparison</a> feed a <a href="#electrical">transistor simulation</a>. Its EVENT sequence is the input to the <a href="#decode">digital replay</a>.</p>
+<p>Use the <a href="#trial-archive">handoff archives</a> to restore the checked GDS and summaries. Start with the <a href="#native-layout">installed export</a> to verify or change the design.</p>
 <p id="method-error" role="alert" hidden></p>
 </header>
-<section id="recheck"><h2>Reproduce the Q-Pix comparison</h2>
-<div class="margin-pair">
-<div><p>Use the same checkout from both hosts. Each command block names the machine that runs it. Start both shells in the project root. The local shell uses KLayout and xschem from OpenICEDA and the existing Python environment. ICDesignLinux0 supplies IC617 and Calibre. Both machines need the matching external process and library installations.</p>
-<p>The labels below are examples. Replace <code>oareview</code> and <code>pads-review</code> consistently on both machines for another run. Each new check starts in a fresh output directory. A completed run can be inspected without repeating it.</p></div>
-<aside class="marginalia"><strong>What a fresh checkout needs</strong><p>Keep <code>Modules/</code>, <code>analog/</code>, the scripts, configuration and report data together. This path uses the saved layout and project CDL. It needs neither a saved Spectre trace nor an active VIGIL session.</p><a href="../../../docs/cadence-setup.md">NFS paths and library setup</a></aside>
-</div>
-<h3>1. Set the two working directories</h3>
+<section id="recheck"><h2>Reproduce the comparison from the installed layouts</h2>
+<div class="margin-pair"><div>
+<p>Run the commands from a shared checkout. The local shell runs KLayout, xschem and Python. ICDesignLinux0 runs XStream, Calibre and Innovus. Both machines see the same files by NFS. Fresh output names protect earlier work. Keep the same die selection in both shells.</p></div>
+<aside class="marginalia"><strong>Requirements</strong><p>The <a href="../../../docs/cadence-setup.md">library paths</a>, OpenICEDA tools, appvenv and licensed installations must be available. The readback uses the files in Modules directly, with the Virtuoso GUI closed or idle. It needs no previous run directory.</p></aside></div>
+<h3>Set up the two shells</h3>
 <div class="host">Local workstation</div>
 <pre><code>cd "$HOME/Work/Neutrino/snrlab-ic-q-pix-v1"
 . /opt/OpenICEDA/env.sh
-export IC_TOOLS_ROOT="$HOME/Work/UltrafastImaging/snrlab-ic-tools"
 export PYTHONPATH="$(dirname "$(command -v klayout)")/pymod"
 py="$HOME/Applications/appvenv/bin/python3"
+name=factory
 p=analog/tsmc180/die
+island=analog/tsmc180/isolation
 d=T018/build/dnw
 j=T018/build/january
 mkdir -p "$d" "$j"
 make check</code></pre>
 <div class="host">ICDesignLinux0</div>
 <pre><code>cd /srv/ymei/Work/Neutrino/snrlab-ic-q-pix-v1
-export IC_TOOLS_ROOT=/srv/ymei/Work/UltrafastImaging/snrlab-ic-tools</code></pre>
-<p>The NFS mount changes <code>/home/ymei</code> to <code>/srv/ymei</code>. The scripts write into the shared <code>T018/build/</code> tree. <code>make check</code> checks project sources, links and file limits. The electrical checks start below.</p>
-<h3>2. Stream the saved layout</h3>
+name=factory
+p=analog/tsmc180/die</code></pre>
+<h3 id="native-layout">Export and read back a complete Q-Pix layout</h3>
 <div class="host">Local workstation</div>
-<pre><code>"$py" -B "$p/native_die.py" export "$d/oareview"</code></pre>
+<pre><code>"$py" -B "$p/well_native.py" export "$name" "$d/oa$name"</code></pre>
 <div class="host">ICDesignLinux0</div>
-<pre><code>sh etc/IC617/field-stream.sh export oareview</code></pre>
+<pre><code>sh etc/IC617/field-stream.sh export "oa$name"</code></pre>
 <div class="host">Local workstation</div>
-<pre><code>"$py" -B "$p/native_die.py" review "$d/oareview"
-"$py" -B "$p/checked_source.py" prepare "$d/oareview" "$j/pads-review"</code></pre>
-<p>The first step writes a run-local <code>cds.lib</code>, layer map and name map. The host streams the hierarchy into <code>out.gds</code>. The review verifies every project layout file against the published inventory, checks the pins, restores stable names for five generated vias and fixes the GDS timestamps. Its output is <code>frame.gds</code>. The resulting hash must equal the published Q-Pix hash. A design change requires a new comparison against its own reference layout.</p>
-<p>The next command creates a separate comparison directory. It exports both circuit sheets, checks their wiring, reads <a href="../../../analog/tsmc180/die/QPIX_64.cdl">QPIX_64.cdl</a>, binds the factory library and supplies <code>lvs/source.cdl</code>, <code>dnw.spi</code>, <code>native.rules</code> and <code>rules.svrf</code>. It also prepares the Q-Pix bond check and verifies the 205 pad locations.</p>
-<h3>3. Run and inspect the comparison</h3>
+<pre><code>"$py" -B "$p/well_native.py" review "$name" "$d/oa$name"
+"$py" -B "$p/well_native.py" compare "$d/oa$name" "$j/pads-$name"</code></pre>
+<p>The exporter binds the installed views and prepares the run’s library, layer and cell maps. The host translates that hierarchy into <code>out.gds</code>. The review examines native terminal attributes and supplier geometry before normalizing stream names and timestamps. It compares masks by layer, locations, hierarchy, labels and geometric XOR. <code>compare</code> passes this checked <code>frame.gds</code> unchanged and builds a separate CDL source from the <a href="#source">electrical hierarchy</a>.</p>
+<details><summary>XStream Out command inside the wrapper</summary>
+<pre><code>strmout -library Modules -topCell "$top" -view layout -strmFile out.gds \
+    -layerMap qpix.layermap -pinAttNum 126 -cellMap names.map \
+    -logFile out.log -summaryFile out.sum -strmTextNS verilog \
+    -gdsCellNameLength 128</code></pre>
+<p>The wrapper resolves <code>top</code> from the checked request. Import uses pin attribute 127 and export uses 126. This difference exposes lost native pins even if a translator passes arbitrary GDS properties unchanged. The map preserves the series resistor marker on 255/9 and the implementation boundary on 256/0.</p></details>
+<h3>Check device equivalence, bond geometry and continuity</h3>
 <div class="host">ICDesignLinux0</div>
-<pre><code>sh analog/tsmc180/die/pads_native.sh pads-review lvs
-sh analog/tsmc180/die/pads_native.sh pads-review bond</code></pre>
+<pre><code>sh "$p/pads_native.sh" "pads-$name" lvs
+sh "$p/pads_native.sh" "pads-$name" bond</code></pre>
 <div class="host">Local workstation</div>
-<pre><code>"$py" -B "$p/checked_source.py" collect "$j/pads-review"
-cat "$j/pads-review/identity.json"</code></pre>
-<p>Read <code>lvs/lvs.report</code> for the transformed counts and device properties, <code>lvs/lvs.report.ext</code> for substrate stamping and <code>lvs/calibre_erc.sum</code> for electrical warnings. The collector checks input hashes, successful completion, matching counts and the bond report. For this design the independent rerun gave the following results.</p>
-<div class="scroll"><table><caption>Same GDS, two independently prepared source files</caption>
-<thead><tr><th>Source</th><th>LVS</th><th>Ports</th><th>Nets</th><th>Transformed devices</th><th>Property errors</th></tr></thead><tbody id="run-compare"></tbody></table></div>
-<p>Calibre reports ambiguity resolution and unequal MOS reduction. The three substrate stamping warnings were localized using a separate seal control. The electrical rule report identifies the rail shunt fingers. See <a href="isolation.html#corners">supply continuity and the seal comparison</a>. The empty reserved rectangle in the Q-Pix-only stream makes that stream unsuitable for final density checks.</p>
-<details><summary>Hashes, tool version, source comparisons and warnings</summary><pre id="method-proof"></pre></details>
+<pre><code>"$py" -B "$p/well_check.py" "$j/pads-$name"</code></pre>
+<p>Read <code>lvs/lvs.report</code> for transformed counts and device properties, <code>lvs/lvs.report.ext</code> for substrate stamping and <code>lvs/calibre_erc.sum</code> for electrical warnings. The metal check probes the actual conductors independently of their labels, including all 65 steering wells, both electrodes of each of 80 local bypass units and the two receiver banks. The <a href="die.html#checks">electrical review</a> keeps the circuit findings separate from matching devices and <a href="#physical">full-field design rules</a>.</p>
+<div class="scroll"><table><caption>Complete Q-Pix domains · each with its own source and native layout</caption>
+<thead><tr><th>Die</th><th>LVS</th><th>Ports</th><th>Nets</th><th>Transformed devices</th><th>Property errors</th><th>Conductor probes</th></tr></thead><tbody id="die-compare"></tbody></table></div>
+<details><summary>Layout identities, translator, mask comparisons and device matches</summary><pre id="native-results"></pre></details>
 </section>
-<section id="ports"><h2>Inspect the terminal correspondence</h2>
-<p>Pick a master and a terminal. Coordinates are relative to that master’s own origin. The export records terminal direction and pin geometry. A pad terminal can use a pin-layer label on metal in the child. The check verifies that metal separately. Multiple bonds to a common rail account for the difference between 205 pad sites and 120 electrical terminals.</p>
-<div class="controls"><label>Layout master<select id="method-cell"></select></label><label>Terminal<select id="method-pin"></select></label></div>
+<section id="ports"><h2>Inspect a native layout pin</h2>
+<p>Select a layout, a master and a terminal. Coordinates are relative to the master’s own origin. The readback checks the metal beneath pin-layer labels, including pins on child geometry. Multiple bonds feed the same rail. That is why the electrical terminal count differs from the physical bond count.</p>
+<div class="controls"><label>Layout<select id="method-die"><option value="167">Factory · 167 bonds</option><option value="196">Project · 196 bonds</option></select></label>
+<label>Layout master<select id="method-cell"></select></label><label>Terminal<select id="method-pin"></select></label></div>
 <p class="scope-note" id="pin-fact" aria-live="polite"></p>
-<figure><div class="plot" id="pin-view"></div>
-<figcaption>Pin inventory from the native round trip. Click any point to see the corresponding name, direction, metal level and pin figure. Only the first location of each supply terminal is shown. Use the <a href="data/shared-pins.csv">bond map</a> to find every supply bond.</figcaption></figure>
+<figure><div class="plot" id="pin-view"></div><figcaption>Click a pin for the metal level and direction. Only the first location of a supply terminal is shown. The <a href="die.html#map">bond map</a> lists all locations.</figcaption></figure>
 </section>
-<section id="source"><h2>How the electrical source is assembled</h2>
-<div class="margin-pair"><div>
-<p>The checked-in <code>QPIX_64.cdl</code> records 33 project subcircuits, including mapped logic and decoupling cells by instance. It contains no process model cards or TSMC library definitions. The reconstruction reads the installed TCB018GBWP7T library, checks its revision and assigns the isolated NMOS device type to the logic in deep N-well. Five existing capture-controller master aliases keep the ordinary device definitions.</p>
-<p>The electrical source includes the routed controller, serializer and diagnostic logic, with their physical decoupling cells. In the xschem core, each logic symbol shows the interface of a complete macro. The wiring check expands its buses into individual pins. Calibre then compares the circuit all the way down to devices.</p></div>
-<aside class="marginalia"><strong>What changed between the two CDL files?</strong><p>The original source included five local master definitions from Virtuoso. The rerun resolved those same standard cells from the installed library and used relative includes. The file hashes differ. Both source comparisons used the same normalized GDS and strict device rules.</p></aside></div>
-<div class="scroll"><table><caption>Upper sheets independently exported from xschem</caption>
-<thead><tr><th>Sheet</th><th>Top pins</th><th>Child instances</th><th>Connections</th><th>Additional devices</th></tr></thead><tbody id="sheet-results"></tbody></table></div>
-<details><summary>Recover the project portion of the original assembly netlist</summary>
-<p>The file used for a clean rerun is already in the source tree. For an audit in the design workspace, this command verifies the digest of the original full-chip LVS source. It removes library includes and the five supplier definitions and writes a new project-only file. A successful comparison prints nothing.</p>
-<div class="host">Local workstation · original assembly data required</div>
-<pre><code>"$py" -B "$p/checked_source.py" snapshot "$j/pads-oa03/lvs/source.cdl" "$d/verify.cdl"
-cmp "$d/verify.cdl" "$p/QPIX_64.cdl"</code></pre>
-<p>A later design needs a separately reviewed reference. Do not use an old snapshot to establish the identity of changed circuit views.</p></details>
-<h3>Circuit and drawing checks</h3>
-<p><a href="../../../analog/tsmc180/die/field_sheets.py">field_sheets.py</a> constructs the <a href="figures/field-wiring.svg">bond interface</a> and <a href="figures/core-wiring.svg">core</a> from placement and connection maps. With no update flag it compares the existing sheets. The independent procedure above checks the exported nets directly against the saved CDL. An instance name, a permuted bus, a reversed diode or a changed MIM dimension can fail the test.</p>
-<div class="host">Local workstation · design workspace with placement maps and extraction</div>
-<pre><code>"$py" -B "$p/field_sheets.py" "$j/pads-nd19" "$d/sheetcheck"</code></pre>
-<p>The exporter writes <code>export.tcl</code>, <code>xschem.log</code>, a SPICE subcircuit and an SVG for each sheet. It runs xschem headlessly with <code>-x -q --rcfile</code> and <code>--script</code>. After netlisting it provides a unit-scale Tcl substitute only when Tk is absent, then prints the SVG. See the <a href="../../../docs/schematic-presentation.md#headless-xschem-netlist-and-svg-export">headless export procedure</a>.</p>
-<details><summary>Exact xschem invocation used by the exporter</summary>
-<p>The exporter creates a new output directory per sheet and writes the Tcl program first. The example below shows the call for the frame sheet. Use a fresh copy of the output directory for a separate inspection. The script contains the SVG destination as an absolute path.</p>
-<div class="host">Local workstation · command inside the Python exporter</div>
-<pre><code>out="$PWD/$j/pads-review/qpix_frame_trial"
+<section id="source"><h2>Trace the electrical source from the sensor to CDL</h2>
+<p>The <a href="../../../analog/tsmc180/die/die_source.py">source builder</a> exports the selected xschem top. Each symbol pin is matched by name to a formal electrical terminal. The reviewed instance list supplies ordering only. A missing or repeated instance, an unrecognized connection or a missing bulk terminal stops the build.</p>
+<div class="scroll"><table><caption>Independent xschem checks. Each sheet count includes its top.</caption>
+<thead><tr><th>Top sheet</th><th>Sheets</th><th>Calls at top</th><th>Connections at top</th><th>Native layout pins</th><th>Q-Pix mask XOR</th></tr></thead><tbody id="die-sheets"></tbody></table></div>
+<p>Follow the <a href="figures/qpix_tile_well.svg">tile</a> through a <a href="figures/qpix_four_well.svg">group of four</a> to <a href="figures/front_end_poly.svg">one input</a>. Each of the 64 channels and the WIT probe has two series polysilicon resistors on each steering branch and a dedicated body contact. The <a href="figures/qpix_lab_well.svg">north strip</a> also contains a MOS-isolated HOT control. The checker accounts for the two access wrappers, parallel diode banks, fanout devices and the implemented analog parameters.</p>
+<p>The <a href="../../../analog/tsmc180/die/QPIX_64.cdl">project CDL library</a> supplies device descriptions and routed logic. Its old top is discarded. The <a href="../../../analog/tsmc180/die/die_hierarchy.py">hierarchy checker</a> verifies the expanded interface order of three logic blocks and the pin count of each of 90,444 standard-cell calls. The net connections inside those blocks come from the gate implementation. A separate <a href="#routed-signals">comparison with Innovus</a> checks every signal assignment. The library device definitions are resolved from the installed releases. Calibre then compares the complete combined circuit to the geometry.</p>
+<details><summary>Headless xschem invocation and drawing scale</summary>
+<p>The exporter creates a separate directory and Tcl script for each sheet. This is the factory top invocation with the directory supplied by the exporter. The <a href="../../../docs/schematic-presentation.md">Tk scaling procedure</a> keeps the fonts and drawn symbols aligned in SVG.</p>
+<pre><code>out="$PWD/$j/pads-factory/sheets/qpix_factory_well"
 DISPLAY='' QPIX_RUN_DIR="$out" /opt/OpenICEDA/bin/xschem -x -q \
   --rcfile "$PWD/analog/tsmc180/Testbench/xschemrc" --script "$out/export.tcl" \
-  "$PWD/analog/tsmc180/Schematic/qpix_frame_trial.sch"</code></pre></details>
-<h3>Cadence schematic exports</h3>
+  "$PWD/analog/tsmc180/Schematic/qpix_factory_well.sch"</code></pre></details>
+<h3>Cadence schematic exports for individual blocks</h3>
 <p>VIGIL is the interface to the operator’s running Virtuoso session. <a href="../../../analog/tsmc180/die/native_variants.py">native_variants.py</a> prepares checked schematic and symbol plans for the protected mirror, the isolated transmitter and the diagnostic channel. VIGIL validates a plan, constructs the views and independently checks the saved result. Five native schematic exports cover sixteen masters. <a href="../../../analog/tsmc180/die/native_check.py">native_check.py</a> compares ports, device names, terminals and parameters. The isolated transmitter’s substrate contact AVSS comes first in the native export and last in the assembly CDL. It is matched by name.</p>
 <details><summary>Read a saved Cadence source through the existing session</summary>
 <p>Use the <a href="../../../docs/cadence-setup.md">project session procedure</a> to bind the active session first. Set <code>profile</code> to its private execution profile. Use fresh labels. This example requests a source export, which requires the writer. If an operation returns an uncertain result, inspect its original job before any further action.</p>
@@ -184,29 +175,80 @@ make -C rtl/die REV=ctrlfixed TEST=ctrlfixed-logic gates power</code></pre>
 <p>Compare <code>implementation/final.gds</code> to <code>readback/restored.gds</code> in each macro. The stream check also verifies pins and buses. Keep <code>implementation/netlist.v</code> for the <a href="#decode">event replay</a>. The published cases bind those files to <code>ctrl09/control</code> and <code>lb1d256/link64</code>. Remapping alone cannot reproduce placement, timing or the full electrical comparison. The <a href="../../../rtl/die/README.md#rebuilding-and-checking">implementation guide</a> continues with supply and clock routing, activity windows and analysis of the saved timing database.</p>
 <pre id="logic-identity"></pre></details>
 </section>
-<section id="masks"><h2>How the layout reaches GDS</h2>
-<p>Project layout generators place and route the analog banks and shielding, join the readout and control macros, and connect the perimeter and supply returns. <a href="../../../analog/tsmc180/die/pads.md#mask-and-extraction-checks">The assembly recipe</a> gives the full order, including the two stages of residual fill. <code>steer_fill.py</code> repeats an M6 pattern in each replenisher’s own coordinates. The resulting mask is the reference for the RC studies on the current design.</p>
-<p>To transfer these masks into the library, <code>native_die.py prepare</code> creates a detached candidate with the same logical library name. A comparison against all 339 original cell definitions checks every layer union by symmetric difference, label text, transform and placement multiplicity. Seventeen identical definitions now share masters, leaving 322 unique cells. The detached and working libraries give the same normalized Q-Pix stream.</p>
-<div class="host">ICDesignLinux0 · actual XStream Out arguments after the wrapper enters the run directory</div>
-<pre><code>strmout -library Modules -topCell QPIX_64 -view layout -strmFile out.gds \
-  -layerMap qpix.layermap -pinAttNum 126 -cellMap names.map \
-  -logFile out.log -summaryFile out.sum -strmTextNS verilog -gdsCellNameLength 128</code></pre>
-<p>The dedicated map preserves the series-resistor recognition marker on 255/9 and the implementation boundary on 256/0. Export uses pin attribute 126 after import used 127, so blindly carrying a GDS property forward cannot establish a saved native terminal. The 111 local layout masters reference the technology, TCB logic, TPB landings and outer seal from read-only libraries.</p>
-<details><summary>Build and compare a detached candidate after a mask change</summary>
-<div class="host">Local workstation · checked design inputs required</div>
-<pre><code>"$py" -B "$p/native_die.py" prepare "$d/oacandidate" --source "$j/pads-nd19"</code></pre>
-<div class="host">ICDesignLinux0</div>
-<pre><code>sh etc/IC617/field-stream.sh candidate oacandidate</code></pre>
+<section id="routed-signals"><h2>Which logic is in the masks?</h2>
+<p>The standard-cell CDL used in LVS includes the power terminals and physical bypass cells. A logic simulator needs the signal pins in Verilog. <a href="../../../rtl/die/routed_gates.py">routed_gates.py</a> reads the checked CDL and the installed TCB018 pin order to regenerate that logic on demand. It uses the RTL interface for bus widths and directions, then checks the expanded bits against CDL. No placement database is needed for this step.</p>
+<div class="scroll"><table><caption>Readback against all three Innovus exports · <a href="../../../rtl/die/routed_gates.json">comparison identities</a></caption>
+<thead><tr><th>Block</th><th>Signal cells including antennas</th><th>Signal terminals</th><th>Internal nets</th><th>Supply-only bypass cells</th></tr></thead>
+<tbody><tr><td>Controller</td><td>10,653</td><td>29,962</td><td>10,287</td><td>4,373</td></tr>
+<tr><td>Readout</td><td>48,777</td><td>174,959</td><td>48,770</td><td>26,407</td></tr>
+<tr><td>Diagnostics</td><td>234</td><td>807</td><td>131</td><td>0</td></tr></tbody></table></div>
+<p>All 205,728 named signal terminals and their connected nodes agree. The 30,780 supply-only cells remain in CDL, LVS and the physical design. The comparison includes the antenna diode on the repaired controller. Gate simulation checks the same event histories with both the original exports and the recovered nets.</p>
+<details><summary>Repeat the comparison if the original Innovus exports are available</summary>
+<pre><code>base=T018/build/january/digital
+"$py" -B rtl/die/routed_gates.py "$d/verify-gates" --compare \
+  "$base/ctrl09/control/implementation/netlist.v" \
+  "$base/lb1d256/link64/implementation/netlist.v" \
+  "$base/diag02/diag/implementation/netlist.v"
+cmp "$d/verify-gates/verified.json" rtl/die/routed_gates.json</code></pre>
+<p>The connectivity test accepts formatting differences, while the final comparison checks exact export identities including the generation header. The <a href="../../../rtl/die/README.md">replay procedure</a> also checks the complete pin trace against RTL.</p></details></section>
+<section id="masks"><h2>How the layout is built</h2>
+<div class="margin-pair"><div>
+<p>The geometry starts with the individual analog layouts, the routed macros and the installed pad and standard cells. Python layout generators use KLayout to place the two banks of 32, connect clock branches and guards, reinforce the supply grid and route the selected perimeter. <a href="../../../analog/tsmc180/die/well_die.py">well_die.py</a> joins the 65 steering wells to their own bias network and distributes 80 MIM capacitors. It leaves HOT on its own circuit. Each design has its own diagnostic routing, top metals and fill.</p>
+<p>Use the installed readback above for an unchanged chip. The following steps recover the common masters and analog fixtures for electrical work. A geometry edit also needs new fill and native readback.</p></div>
+<aside class="marginalia"><strong>Source boundary</strong><p>The 205-bond <code>QPIX_64</code> layout supplies common Q-Pix masters. Keep it separate from the two operational tops. The archive is an output. Independent circuits enter the field only in the <a href="#physical">final composition</a>.</p></aside></div>
+<h3 id="well">Rebuild the common receiver and I/O fixtures once</h3>
 <div class="host">Local workstation</div>
-<pre><code>"$py" -B "$p/native_die.py" review "$d/oacandidate" --source "$j/pads-nd19"</code></pre>
-<p>This creates a disposable library beneath the run directory with no-overwrite import. Review the affected parents before promoting any closed layout views. Repeat the export from the actual library. A new mask needs a new set of verification results.</p></details>
+<pre><code>make local-model
+"$py" -B "$p/native_die.py" export "$d/oabase"</code></pre>
+<div class="host">ICDesignLinux0</div>
+<pre><code>sh etc/IC617/field-stream.sh export oabase</code></pre>
+<div class="host">Local workstation</div>
+<pre><code>"$py" -B "$p/native_die.py" review "$d/oabase"
+"$py" -B "$p/native_basis.py" "$d/oabase" "$d/basis"
+basis="$d/basis/frame.gds"
+"$py" -B "$p/leakage_layout.py" "$basis" "$j/pads-fe"
+"$py" -B "$p/foundry_blocks.py" "$j/pads-blocks" --from-qpix "$basis"</code></pre>
+<div class="host">ICDesignLinux0</div>
+<pre><code>sh "$p/pads_native.sh" pads-fe channel
+sh "$p/pads_native.sh" pads-blocks interface</code></pre>
+<div class="host">Local workstation</div>
+<pre><code>"$py" -B "$p/leakage_layout.py" "$basis" "$j/pads-fe" --extract
+"$py" -B "$p/foundry_blocks.py" "$j/pads-blocks"</code></pre>
+<div class="host">ICDesignLinux0</div>
+<pre><code>sh "$p/pads_native.sh" pads-fe pex</code></pre>
+<div class="host">Local workstation</div>
+<pre><code>"$py" -B "$p/die_receiver.py" "$j/pads-fe" "$d/single"</code></pre>
+<p><code>native_basis.py</code> verifies the standalone hierarchy and its serialization. The channel run checks the poly layout against the device source and extracts it. The interface job supplies the protection and driver device models. <code>die_receiver.py</code> builds the electrical fixture from those receiver devices, the reviewed operating points and a static load for the three inactive branches. The selected die supplies its own wiring in the <a href="#extract">full extraction</a>.</p>
+<details><summary>After an edit · layout, functional bypass and final fill</summary>
+<p>Set the same file variables in both shells. Use a new output set for each layout. The project ring has the internal generator name <code>original</code>. The commands marked ICDesignLinux0 run on the host. The other commands run locally.</p>
+<pre><code>ring=factory
+raw=pads-new
+guide=pads-guide
+filled=pads-filled
+final=pads-final
+"$py" -B "$p/well_die.py" "$raw" --from-qpix "$basis" --poly "$j/pads-fe" --ring "$ring"
+sh "$p/pads_native.sh" "$raw" lvs                    # ICDesignLinux0
+"$py" -B "$p/finish_fill.py" "$j/$raw" "$j/$guide"
+sh "$p/pads_native.sh" "$guide" active                # ICDesignLinux0
+sh "$p/pads_native.sh" "$guide" metal                 # ICDesignLinux0
+"$py" -B "$p/finish_fill.py" "$j/$guide" "$j/$filled" --assemble
+sh "$p/pads_native.sh" "$filled" lvs                  # ICDesignLinux0
+"$py" -B "$p/steer_fill.py" "$j/$filled" "$j/$guide" "$j/$final"
+sh "$p/pads_native.sh" "$final" checks                # ICDesignLinux0
+"$py" -B "$p/well_check.py" "$j/$final"
+"$py" -B "$p/well_sheet.py" "$j/$final" "$d/check-sheet"</code></pre>
+<p>Check the electrical changes before using <code>--refresh</code> on the drawing generator. The fill steps first make room for driven guards, supply reinforcement and useful capacitance. The final residual fill includes a matched M6 pattern over the charge switches. A complete density check needs the rest of the field.</p>
+<pre><code>"$py" -B "$p/well_native.py" prepare "$j/$final" "$d/oacandidate"
+sh etc/IC617/field-stream.sh candidate oacandidate     # ICDesignLinux0
+"$py" -B "$p/well_native.py" review "$j/$final" "$d/oacandidate"</code></pre>
+<p>This step uses a separate library and <code>noOverwrite</code>. Inspect all referenced masters before admitting an edit. The <a href="../../../analog/tsmc180/die/pads.md#editing-a-die">installation procedure</a> protects occupied cells. Recheck both tops if a shared cell changes and repeat the installed readback, extraction and full-field checks. Keep the <a href="../../../analog/tsmc180/die/verification/factory.json">factory</a> and <a href="../../../analog/tsmc180/die/verification/project.json">project</a> records with their own source, geometry and electrical results.</p></details>
 </section>
 <section id="physical"><h2>What Calibre sees</h2>
 <p>Each row below gives the executable arguments inside the wrapper. The working directory determines which <code>rules.svrf</code> it reads. The main and bond deck inputs are separate from both the antenna rules and the device comparison.</p>
 <div class="scroll"><table class="commands"><caption>Calibre v2022.2_38.20 · paths relative to the selected run</caption>
 <thead><tr><th>Scope and directory</th><th>Calibre command</th><th>Outputs and checks</th></tr></thead><tbody>
 <tr><th>Q-Pix · <code>lvs/</code></th><td><code>calibre -lvs -hier -turbo 2 rules.svrf</code></td><td><code>lvs.report</code>, <code>lvs.report.ext</code>, electrical rule database and summary</td></tr>
-<tr><th>Q-Pix · <code>bond/</code></th><td><code>calibre -drc -hier -turbo 2 rules.svrf</code></td><td>1.9_2a, <code>PITCH_55_SINGLE</code> · 58 checks</td></tr>
+<tr><th>Q-Pix · <code>bond/</code></th><td><code>calibre -drc -hier -turbo 2 rules.svrf</code></td><td>1.9_2a, factory <code>PITCH_50_SINGLE</code> · 59 checks, project <code>PITCH_55_SINGLE</code> · 58 checks</td></tr>
 <tr><th>Whole field · <code>main/</code></th><td><code>calibre -drc -hier -turbo 4 rules.svrf</code></td><td>2.15_5a · 555 checks, one manual reminder</td></tr>
 <tr><th>Whole field · <code>bond/</code></th><td><code>calibre -drc -hier -turbo 4 rules.svrf</code></td><td>1.9_2a, <code>PITCH_50_SINGLE</code> · 59 checks</td></tr>
 <tr><th>Whole field · <code>plasma/</code></th><td><code>calibre -drc -hier -turbo 4 rules.svrf</code></td><td>2.15_5a · 397 antenna checks</td></tr>
@@ -225,44 +267,403 @@ LVS EXECUTE ERC YES
 INCLUDE "native.rules"</code></pre>
 <p>The 40K device deck uses the project’s distributed-poly property names and the corresponding factory MIM definitions. Virtual colon connections are disabled. The property resolution maximum is 65,536. The changes preserve the device equations and comparison tolerances.</p>
 </div><aside class="marginalia"><strong>Reading the decks</strong><p>Both main and bond write <code>results.db</code> and <code>summary.rpt</code>. The antenna run writes <code>drc.results</code> and <code>drc.summary</code>. Inspect every nonzero rule. A zero process exit is insufficient.</p><p>The active main switches include <code>MIX_MODE</code>, <code>THICK_40K</code>, <code>FULL_CHIP</code> and <code>WITH_SEALRING</code>. The bond runs use <code>UTM_30K_40K</code>. The antenna wrapper enables <code>CHECK_ALRDL</code> and <code>MIMCAP_1d5F_2F</code>.</p></aside></div>
-<h3>Assemble the field and repeat the physical checks</h3>
-<p>This step needs the separate, pinned external library and its verified exports. The composition adds the four independent interiors at 180° and keeps the six 84 µm streets clear. The Q-Pix hierarchy must stay identical. See the <a href="isolation.html#density">density controls</a> and <a href="isolation.html#assembly">assembly scope</a> for the conditions on these checks.</p>
+<h3>Compose the 5 × 5 mm field</h3>
+<p>Q-Pix occupies its own electrical domain. The four independent interiors come from the live external library at their reviewed revision. The composition step checks input identities, transforms, the original Q-Pix hierarchy and the six 84 µm streets. The electrical studies operate Q-Pix alone. Full-field density, antenna and wire-bond checks include all physical geometry.</p>
 <div class="host">Local workstation</div>
-<pre><code>make combine-field QPIX_GDS="$d/oareview/frame.gds" FIELD_RUN=field-review
-make check-field QPIX_GDS="$d/oareview/frame.gds" FIELD_RUN=field-review
-make check-field FIELD_RUN=field-review</code></pre>
-<p>The first check compares the inserted field to the actual Q-Pix input. The last check also requires the exact field digest recorded for this design. Run the latter only when reproducing this revision.</p>
+<pre><code>make shared-field DIE="$name" FIELD_RUN="field-$name"
+make check-field DIE="$name" FIELD_RUN="field-$name" FIELD_EVIDENCE="$j/field-$name/separation"</code></pre>
 <div class="host">ICDesignLinux0</div>
-<pre><code>sh analog/tsmc180/chip/check_frame.sh field-review
-sh analog/tsmc180/isolation/check_islands.sh field-review</code></pre>
+<pre><code>sh analog/tsmc180/chip/check_frame.sh "field-$name"
+sh analog/tsmc180/isolation/check_islands.sh "field-$name"</code></pre>
 <div class="host">Local workstation</div>
-<pre><code>"$py" -B analog/tsmc180/isolation/islands.py "$j/field-review" --collect
-grep 'TOTAL DRC' "$j/field-review/main/summary.rpt" "$j/field-review/bond/summary.rpt" \
-  "$j/field-review/plasma/drc.summary"</code></pre>
-<p>The <a href="../../../analog/tsmc180/isolation/README.md">composition procedure</a> verifies the external source, revision, geometry and transforms. Only the Q-Pix electrical domain is used for the readout simulation.</p>
+<pre><code>"$py" -B "$island/islands.py" "$j/field-$name" --collect
+grep 'TOTAL DRC' "$j/field-$name/main/summary.rpt" "$j/field-$name/bond/summary.rpt" \
+  "$j/field-$name/plasma/drc.summary"</code></pre>
+<p>The <a href="../../../analog/tsmc180/isolation/README.md">field procedure</a> checks each independent circuit against its own source. Only the reviewed reset pair in an independent interior carries a latch-up marker. Q-Pix has no such exception. Inspect the <a href="die.html#checks">full review</a> for supply shunts, taps and seal stamping.</p>
 </section>
-<section id="trial-archive"><h2>Restore the trial GDS and its three summaries</h2>
+<section id="trial-archive"><h2>Restore a complete mask and three matching reports</h2>
 <div class="margin-pair"><div>
-<p>The M19123 trial candidate occupies <strong>6.59 MiB</strong> for the complete layout in compressed OASIS. Its restored GDSII is <strong>323.89 MiB</strong>. Run the following from the repository root. The converter needs Python and gdstk 1.0.1. No prior runs, process files or active Cadence session are required.</p>
-</div><aside class="marginalia"><strong>Trial candidate</strong><p>These are the results on the restored file. Final release still needs a review of the <a href="isolation.html#die-checks">main-deck reminder</a>, <a href="isolation.html#density">density assumptions</a> and <a href="tapeout-64.html#delivery">submission details</a>.</p></aside></div>
-<div class="host">Local workstation · write to a fresh directory</div>
+<p>Choose a single directory under <code>tapeout/M19123/</code>. Each contains a compressed OASIS snapshot, three original Calibre summaries, a manifest and a transfer list. Restoration creates exactly the four files for the <a href="https://docs.google.com/spreadsheets/d/1o3uFCUwr-ueDOnqClOhqJYPCv6tuY9GFxA3I31MD_G8/edit?gid=601654365#gid=601654365">Muse worksheet</a>. The default is the factory die.</p></div>
+<aside class="marginalia"><strong>Trial packages</strong><p>Both await final review. Check the stack, I/O operating voltage, layer declarations and <a href="die.html#checks">manual findings</a> before release. Neither package has been submitted.</p></aside></div>
+<div class="host">Local workstation · fresh destinations</div>
 <pre><code>make check-muse
 make restore-muse
-(cd T018/build/M19123-trial &amp;&amp; sha1sum -c ../../../tapeout/M19123/trial/SHA1SUMS)</code></pre>
-<p>The command writes exactly four files locally. A second run can use <code>make restore-muse MUSE_OUT=T018/build/another-review</code>. Use the SHA-1 of each actual transfer file. B10 refers to the uncompressed GDS. The 180 MS RF G worksheet leaves B13 blank. Its antenna deck includes MIM checks.</p>
-<div class="scroll"><table class="checksums"><caption>M19123 trial · transfer checksums from the <a href="../../../tapeout/M19123/trial/manifest.json">archive manifest</a></caption>
-<thead><tr><th>Cell</th><th>File</th><th>Bytes</th><th>SHA-1</th></tr></thead><tbody><tr><td>B10</td><td><code>frame.gds</code></td><td>339,618,154</td><td><code>fa3a39777d5a1ef5119c865c7a05d1d1e8e92387</code></td></tr><tr><td>B11</td><td><code>main_drc.summary</code></td><td>49,410</td><td><code>8c7046f3f26675f44246107852bc6c84d1de6b95</code></td></tr><tr><td>B12</td><td><code>ant_drc.summary</code></td><td>38,795</td><td><code>8e1b3e5165703292ccdbe2e630dfab26c25d2e65</code></td></tr><tr><td>B14</td><td><code>bond_drc.summary</code></td><td>8,892</td><td><code>d60e59b2addbe43eafac8eb9d2152637ced88ccc</code></td></tr></tbody></table></div>
-<h3>How the two GDS files compare</h3>
-<p>KLayout writes OASIS and the archive uses XZ compression across cells. A text property records the original GDS label alignment, magnification, rotation and reflection. The <a href="../../../tapeout/muse.py">project converter</a> restores those attributes with gdstk and preserves coincident shapes. A generic format conversion can collapse repeated objects.</p>
-<p>The conversion changes record order and encoding. At zero coordinate tolerance the two layouts match across 2,063 cells and 93 layer and datatype pairs, including 5,537,528 placements. An independent check matched 262,851 labels with their display attributes. The source hierarchy, all four independent interiors and all six streets also passed readback.</p>
-<p>On the restored GDS, Calibre ran 555 main, 397 antenna and 59 wire-bond checks. Only the manual reminder <code>DRM.R.1</code> remained. The external circuits each passed a fresh LVS comparison. The <a href="#recheck">Q-Pix source comparison</a> applies to its unchanged hierarchy.</p>
-<details><summary>Stream identities and procedure for a new trial</summary>
-<p>Use SHA-256 internally to identify the two streams. The archived summaries belong to the recovered file. If a converter produces another stream, review it and repeat the checks before using that file.</p>
-<dl><dt>Original assembled GDS</dt><dd><code>028da9b0afbbc98c097c6256e6444b0098712a83b0e46f4c1ddb65ea90b6c23f</code></dd>
-<dt>GDS recovered from the archive</dt><dd><code>da1851f27538893531e6c513c6bd9bf4d7e7097aaa9bc28a171bfbf5b52ce515</code></dd></dl>
-<p>The <a href="../../../tapeout/README.md">archive procedure</a> gives the full prepare, Calibre, collect and restore commands. The <a href="../../../tapeout/M19123/trial/SHA1SUMS">transfer list</a> and conversion metadata stay with the archive.</p>
-</details></section>
-<section id="extract"><h2>Extract resistance and capacitance</h2>
+(cd T018/build/M19123-factory &amp;&amp; sha1sum -c ../../../tapeout/M19123/factory/SHA1SUMS)
+make restore-muse DIE=project
+(cd T018/build/M19123-project &amp;&amp; sha1sum -c ../../../tapeout/M19123/project/SHA1SUMS)</code></pre>
+<p>B10 refers to the uncompressed GDS. B11, B12 and B14 refer to the summaries run on that exact restored GDS. The antenna deck includes the MIM checks. Review the active worksheet at handoff and recompute SHA-1 over the four files actually being transferred. The checksums identify a transfer. Geometry equivalence has a separate test.</p>
+<h3>Factory · 167 bonds</h3>
+<p>Compressed OASIS <strong>6.48 MiB</strong> ·
+Restored GDSII <strong>312.82 MiB</strong>.
+The comparison matched 2,183 cells, 94 layer and datatype pairs,
+5,177,972 placements and 263,569 labels.</p>
+<div class="scroll"><table class="checksums"><caption>M19123 ·
+<a href="../../../tapeout/M19123/factory/manifest.json">Manifest</a> · <a href="../../../tapeout/M19123/factory/SHA1SUMS">Transfer list</a></caption>
+<thead><tr><th>Cell</th><th>File</th><th>Bytes</th><th>SHA-1</th></tr></thead>
+<tbody><tr><td>B10</td><td><code>frame.gds</code></td><td>328,018,808</td><td><code>f4d33bd207f37d647d636d712be4252647320db5</code></td></tr><tr><td>B11</td><td><code>main_drc.summary</code></td><td>49,425</td><td><code>4a6745b0c282919542f4211d246fdbdbe55c1d41</code></td></tr><tr><td>B12</td><td><code>ant_drc.summary</code></td><td>38,803</td><td><code>459f30ca86e38e6df5ca88d5326b95cc7388681f</code></td></tr><tr><td>B14</td><td><code>bond_drc.summary</code></td><td>8,896</td><td><code>425a8a838c138fcfe1be59461dc51611f3d2dba6</code></td></tr></tbody></table></div>
+<details><summary>Full-field GDS identities · SHA-256</summary>
+<dl><dt>Assembled stream</dt><dd><code>366b32e80c06297a2eb2c8a47406de561ee03195e01682fff80ca9eefe45468e</code></dd>
+<dt>Restored transfer stream</dt><dd><code>f619d2c8db054928af7957e82bb6026cdcfa86649b7361090285316d112d153b</code></dd></dl></details><h3>Project · 196 bonds</h3>
+<p>Compressed OASIS <strong>6.63 MiB</strong> ·
+Restored GDSII <strong>324.88 MiB</strong>.
+The comparison matched 2,056 cells, 93 layer and datatype pairs,
+5,568,026 placements and 262,880 labels.</p>
+<div class="scroll"><table class="checksums"><caption>M19123 ·
+<a href="../../../tapeout/M19123/project/manifest.json">Manifest</a> · <a href="../../../tapeout/M19123/project/SHA1SUMS">Transfer list</a></caption>
+<thead><tr><th>Cell</th><th>File</th><th>Bytes</th><th>SHA-1</th></tr></thead>
+<tbody><tr><td>B10</td><td><code>frame.gds</code></td><td>340,664,164</td><td><code>a73e35a7cb04fd3d9d44fe6d8144ee0888eff7f4</code></td></tr><tr><td>B11</td><td><code>main_drc.summary</code></td><td>49,417</td><td><code>14e1537a6ae50619ebb7075b27623e537398ba2b</code></td></tr><tr><td>B12</td><td><code>ant_drc.summary</code></td><td>38,800</td><td><code>c7f6128567c4f15663df12ba87e475897b8546c4</code></td></tr><tr><td>B14</td><td><code>bond_drc.summary</code></td><td>8,897</td><td><code>97d252e50ba5cfdb48c4c7cc1531415e99022b36</code></td></tr></tbody></table></div>
+<details><summary>Full-field GDS identities · SHA-256</summary>
+<dl><dt>Assembled stream</dt><dd><code>33439f3b0e1e9f8194ce605486765a004086fde051c61182ad7fe67ef5fff92f</code></dd>
+<dt>Restored transfer stream</dt><dd><code>a7345472bc5b940ed16274007624f5e334183460293d581dfb2be666af7bd602</code></dd></dl></details><details><summary>205-bond reference package</summary><h3>Archived trial</h3>
+<p>Compressed OASIS <strong>6.59 MiB</strong> ·
+Restored GDSII <strong>323.89 MiB</strong>.
+The comparison matched 2,063 cells, 93 layer and datatype pairs,
+5,537,528 placements and 262,851 labels.</p>
+<div class="scroll"><table class="checksums"><caption>M19123 ·
+<a href="../../../tapeout/M19123/trial/manifest.json">Manifest</a> · <a href="../../../tapeout/M19123/trial/SHA1SUMS">Transfer list</a></caption>
+<thead><tr><th>Cell</th><th>File</th><th>Bytes</th><th>SHA-1</th></tr></thead>
+<tbody><tr><td>B10</td><td><code>frame.gds</code></td><td>339,618,154</td><td><code>fa3a39777d5a1ef5119c865c7a05d1d1e8e92387</code></td></tr><tr><td>B11</td><td><code>main_drc.summary</code></td><td>49,410</td><td><code>8c7046f3f26675f44246107852bc6c84d1de6b95</code></td></tr><tr><td>B12</td><td><code>ant_drc.summary</code></td><td>38,795</td><td><code>8e1b3e5165703292ccdbe2e630dfab26c25d2e65</code></td></tr><tr><td>B14</td><td><code>bond_drc.summary</code></td><td>8,892</td><td><code>d60e59b2addbe43eafac8eb9d2152637ced88ccc</code></td></tr></tbody></table></div>
+<details><summary>Full-field GDS identities · SHA-256</summary>
+<dl><dt>Assembled stream</dt><dd><code>028da9b0afbbc98c097c6256e6444b0098712a83b0e46f4c1ddb65ea90b6c23f</code></dd>
+<dt>Restored transfer stream</dt><dd><code>da1851f27538893531e6c513c6bd9bf4d7e7097aaa9bc28a171bfbf5b52ce515</code></dd></dl></details></details>
+<details><summary>Recheck a new archive against its source</summary>
+<p>KLayout writes OASIS. XZ compresses across cells. A property records GDS label alignment, magnification, rotation and reflection. The <a href="../../../tapeout/muse.py">converter</a> restores those attributes with gdstk and preserves coincident objects. The GDS byte order can change. Compare layers, cells, placements, duplicate counts, shapes and labels with zero coordinate tolerance. Then check the restored stream with the original decks.</p>
+<pre><code>"$py" -B tapeout/muse.py prepare --design "$name" "$j/field-$name" "$j/pads-$name/frame.gds" "$j/field-review-muse"
+sh analog/tsmc180/chip/check_frame.sh field-review-muse         # ICDesignLinux0
+sh analog/tsmc180/isolation/check_islands.sh field-review-muse  # ICDesignLinux0
+"$py" -B tapeout/muse.py collect "$j/field-review-muse" T018/build/muse-candidate
+"$py" -B tapeout/muse.py restore T018/build/muse-files --archive T018/build/muse-candidate</code></pre>
+<p>Use a new destination for every candidate. The <a href="../../../tapeout/README.md">archive procedure</a> describes the necessary package review.</p></details>
+</section>
+<section id="extract"><h2>Measure capacitance and resistance on the installed layout</h2>
+<p>Run <a href="#recheck">the selected die comparison</a> first. The extraction uses the same GDS, CDL and deep-well devices. Supply and return conductors remain in the network. The selected 40 kÅ top-metal resistance table is accompanied by its separate via and contact table. Omitting the latter changes every path that crosses a metal level.</p>
+<div class="host">Local workstation</div>
+<pre><code>die="$j/pads-$name"
+"$py" -B "$p/foundry_extract.py" "$die"</code></pre>
+<div class="host">ICDesignLinux0 · allow several GiB</div>
+<pre><code>sh "$p/pads_native.sh" "pads-$name" pex</code></pre>
+<div class="host">Local workstation</div>
+<pre><code>"$py" -B "$p/foundry_extract.py" "$die" --collect
+case "$name" in
+    factory) "$py" -B "$p/foundry_rails.py" "$die" ;;
+    project) "$py" -B "$p/bond_extract.py" "$die" ;;
+esac</code></pre>
+<div class="host">ICDesignLinux0 · pad-center resistance probes</div>
+<pre><code>sh "$p/pads_native.sh" "pads-$name" bond-pex</code></pre>
+<details><summary>Calibre xRC arguments and outputs</summary>
+<p>From <code>pex/</code>, the wrapper first builds the physical database after another device comparison. It extracts coupled networks and formats each net. The rule wrapper defines <code>RC_DECK</code>, disables a redundant ERC run and removes both ideal-supply exclusions.</p>
+<pre><code>calibre -lvs -hier -turbo 4 -spice svdb/QPIX_FRAME_TRIAL.sp verification.rules
+calibre -xrc -pdb -rcc -turbo 4 verification.rules
+calibre -xrc -fmt -all verification.rules</code></pre>
+<p>Read the device and ground-capacitance data in <code>net.dist</code>, the per-net RC in <code>net.dist.pex</code> and the terminal and coupling information in <code>net.dist.QPIX_FRAME_TRIAL.pxi</code>. Review <code>phdb.log</code>, <code>pdb.log</code> and <code>fmt.log</code>. Both runs have 16 extraction warnings and four formatter warnings, with zero errors. The comparison below retains the individual messages.</p>
+<p>The separate <code>bond_pex/</code> job uses the same conductors with additional labeled contacts at the bonds. It asks for selected resistances.</p>
+<pre><code>calibre -lvs -hier -turbo 4 -spice svdb/QPIX_FRAME_TRIAL.sp verification.rules
+calibre -xrc -pdb -r -select -turbo 4 verification.rules
+calibre -xrc -fmt -r verification.rules</code></pre></details>
+<div class="host">Local workstation · use the <a href="#well">receiver and I/O fixtures</a></div>
+<pre><code>if test "$name" = factory; then "$py" -B "$p/foundry_rails.py" "$die" --analyze; fi
+loads="$d/load-$name"
+mesh="$d/mesh-$name"
+bias="$d/bias-$name"
+grid="$d/grid-$name"
+"$py" -B "$p/foundry_input.py" "$die" "$loads"
+"$py" -B "$p/foundry_input.py" "$die" "$loads" --electrical --blocks "$j/pads-blocks"
+"$py" -B "$p/foundry_grid.py" "$die" "$loads" "$grid"
+"$py" -B "$p/well_mesh.py" "$die" "$loads" "$d/single" "$mesh"
+"$py" -B "$p/well_bias.py" "$die" "$d/single" "$loads" "$mesh" "$bias" --wires-only
+"$py" -B "$p/die_rc.py" "$name" "$d/rc-$name.json" "$j/pads-blocks" "$d/single" \
+  --current "$die" "$loads" "$grid" "$mesh" "$bias" --installed-only</code></pre>
+<p>The first input step locates the detector paths by device terminals. The second includes both protection stages and measures the admittance from the pad and from SUM. The rail calculation uses 0.3 Ω per wire and three current distributions on each supply. The well calculation matches 21,580 device positions, locates 65 body contacts and solves for the voltage at every contact for a unit current at each one. Five additional networks supply the bias and reference paths.</p>
+<h3 id="compare-rc">Did the Virtuoso round trip change these quantities?</h3>
+<div class="scroll"><table><caption>Maximum absolute changes between procedural masks and installed exports of the same design</caption>
+<thead><tr><th>Layout</th><th>Input test points</th><th>Effective C (fF)</th><th>Input paths (Ω)</th><th>Well matrix (Ω)</th><th>Power grids (Ω)</th></tr></thead><tbody id="native-deltas"></tbody></table></div>
+<p>Each row covers 64 channels, two ports, two temperatures and 50 frequencies. The well comparison includes all 4,225 entries. To reproduce it from two new extractions, replace <code>--installed-only</code> with <code>--measurement</code> followed by the five corresponding paths for the verified procedural mask in the same order. The independent installed check binds the current extraction and reports no comparative deltas.</p>
+<details><summary>Extraction logs, source identities and measured differences</summary><pre id="native-logs"></pre></details>
+</section>
+<section id="electrical"><h2>Drive AIN 57 through the selected pad</h2>
+<details><summary>Other measurements on the selected die · pad timing, load range and shared-well interference</summary>
+<p>Use the shell variables and verified <a href="#extract">extraction</a> above. The following are separate experiments. They are optional for reproducing the detector event.</p>
+<div class="host">Local workstation · 40 MHz clock and DATA, then the six-pin CMOS configuration link</div>
+<pre><code>"$py" -B "$p/foundry_links.py" "$die" "$loads" "$d/fast-$name" --blocks "$j/pads-blocks" --fast
+"$py" -B "$p/foundry_links.py" "$die" "$loads" "$d/slow-$name" --blocks "$j/pads-blocks"
+set --
+if test "$name" = factory; then set -- --cold-pivot; fi
+"$py" -B "$p/foundry_traffic.py" "$die" "$d/fast-$name" "$d/tx-$name" --mhz 40 "$@"
+"$py" -B "$p/foundry_traffic.py" "$die" "$d/slow-$name" "$d/cfg-$name" --khz 1000 --pf 60</code></pre>
+<p>The first two commands extract the relevant drivers, protection, wiring and receiving gates from the whole die. The next two run the room and cold fixtures. The factory 77 K fast-link case uses the reviewed KLU pivot control described with the <a href="die.html#traffic">link measurements</a>. Keep its convergence comparison separate from the waveform tests.</p>
+<div class="host">Local workstation · calibration and the two board stackups</div>
+<pre><code>set -- "$die" "$d/single" "$loads" "$mesh"
+"$py" -B "$p/well_bias.py" "$@" "$d/cal-$name" --wires "$bias" --tight --solver sparse
+"$py" -B "$p/well_load.py" "$@" "$d/cal-$name" "$d/board-$name"</code></pre>
+<p>The first step solves for the external current that sets the mirror gate voltage. It uses the 3.5 pF stress load. The second compares the short and long routes on four and six layers and adds two explicit load controls. The <a href="figures/well-bias.svg">xschem bench</a> shows the factory 298.15 K circuit.</p>
+<div class="host">Local workstation · after the ramp experiment and with both dies verified</div>
+<pre><code>"$py" -B "$p/well_drive.py" "$@" "$d/drive-$name"
+"$py" -B "$p/well_drive.py" "$@" "$d/tied-$name" --tied
+"$py" -B "$p/well_replay.py" "$die" "$mesh" "$d/drive-$name" "$d/well-power01" "$d/pickup-$name"
+"$py" -B "$p/well_receiver.py" "$@" "$d/drive-$name" "$d/pickup-$name" "$d/return-$name"</code></pre>
+<p><a href="#ramp-test">well_start.py</a> supplies the pad model in <code>well-power01</code>. The drive runs measure the current at the well contact. The distributed network solver replays those currents at the physical contacts. The local receiver then sees the resulting voltage trace. This is a one-way estimate of interference. It does not solve all 65 receivers simultaneously.</p></details>
+<p>The <a href="../../../config/die_track.toml">detector fixture</a> uses the four-layer trace and wire estimate, the protection and wiring from the selected die, one extracted receiver and the shared mirrors. It applies the measured clock edges to the local logic. The other branches contribute steady loads. The full die supplies the parasitics, while a reduced circuit makes a 120 µs analog simulation practical.</p>
+<div class="margin-pair"><div><p>Run the following with ngspice at 298.15 K. For 77 K use a fresh tag and append <code>--cold</code> to each simulation command. Reuse the same logic build. The 77 K fit has unmeasured leakage, capacitance and noise parameters. Both modes set the initial state of the integrator explicitly. Neither injects a reset pulse.</p></div>
+<aside class="marginalia"><strong>Scope</strong><p>One 17-tick injection sets the gain. A second uses the same physical input with a smaller maximum time step. A separate 17-tick run measures the larger packet. Only the smaller setting drives the long replay.</p></aside></div>
+<div class="host">Local workstation · begin with the short controls</div>
+<pre><code>tag="$name-298"
+set -- "$die" "$d/single" "$loads" "$mesh" "$bias"
+"$py" -B "$p/die_track.py" "$name" control "$@" "$d/control-$tag"
+"$py" -B "$p/die_track.py" "$name" fine "$@" "$d/fine-$tag"
+"$py" -B "$p/die_pulses.py" large "$name" "$@" "$d/large-$tag"
+"$py" -B "$p/die_pulses.py" collect "$d/fine-$tag" "$d/large-$tag" "$d/pulses-$tag.json"</code></pre>
+<div class="host">Local workstation · long analog run</div>
+<pre><code>"$py" -B "$p/die_track.py" "$name" track "$@" "$d/track-$tag"
+"$py" -B "$p/die_response.py" "$d/track-$tag" "$d/control-$tag" "$d/fine-$tag" \
+  "$d/rc-$name.json" "$d/event-$tag.json"</code></pre>
+<p><code>die_response.py</code> checks the complete trace before display reduction. It integrates the applied current and return probes, measures EVAL through PHASE, samples EVENT 25 ns after launch and checks each EN pulse. The inclusive supply calculation averages upstream source work over 1,200 complete detector periods. The stored energy change of the two 100 pF reservoirs is reported separately. This fixture alone cannot give the <a href="die.html#heat">tile power</a>.</p>
+</section>
+<section id="decode"><h2>Did the timestamps and charge survive serialization?</h2>
+<div class="scroll"><table><caption>AIN 57 · 1,280 clock periods at 10 MHz · the 120 µs detector interval begins at tick 60</caption>
+<thead><tr><th>Case</th><th>ngspice points</th><th>Wall time</th><th>Peak CSA</th><th>CAPTURE to PHASE</th><th>Event returns</th><th>DATA + END</th><th>Lost blocks</th></tr></thead><tbody><tr><td>Factory · 298.15 K</td><td>1,753,120</td><td>73 min 43 s</td><td>12.65 mV</td><td>5.001 ns</td><td>76</td><td>17 + 1</td><td>0</td></tr><tr><td>Factory · 77 K</td><td>2,009,004</td><td>111 min 34 s</td><td>13.70 mV</td><td>4.985 ns</td><td>75</td><td>17 + 1</td><td>0</td></tr><tr><td>Project · 298.15 K</td><td>1,754,300</td><td>90 min 43 s</td><td>12.51 mV</td><td>5.001 ns</td><td>76</td><td>17 + 1</td><td>0</td></tr><tr><td>Project · 77 K</td><td>2,009,538</td><td>108 min 47 s</td><td>13.58 mV</td><td>4.985 ns</td><td>75</td><td>17 + 1</td><td>0</td></tr></tbody></table></div>
+<p>The driver checks the local decision over the same 17.878–25.458 ns aperture used in the routed timing study. It samples the output at +25 ns. The timing here is local to the receiver. Setup and hold at distant gates depend on the physical clock and data routes. Compare the <a href="isolation.html#connections">routed timing study</a> for that boundary.</p>
+<details><summary>Numerical checks on the track runs</summary>
+<p>All four use a maximum step of 250 ps, the SPARSE solver and second-order Gear integration. A separate 3.2 fC pulse is repeated at 100 ps maximum step. The active tick counts agree. The largest change in mean packet size was 0.0138 aC. The largest change in sampled CSA voltage was 1.715 µV. The gain for the event comes from the finer pulse run. There is no refit of gain or delay in the main result.</p>
+<p>The operating point search recorded a dynamic conductance stepping warning. The following continuation converged before the transient. The reader checks the reported row count and stop time against the raw binary, rechecks the input current against all 2,002 samples and independently verifies the charge integral. The factory room-temperature result comes from a complete rerun after an interruption. All 1,429,563 complete rows of the earlier trace matched the corresponding part of the rerun exactly. The <a href="index.html#charge">charge balance</a> also includes residual storage.</p>
+</details>
+<div class="host">Local workstation · compile once, then replay each event file</div>
+<pre><code>"$py" -B rtl/die/die_events.py "$d/ctrl-track"
+"$py" -B rtl/die/die_events.py "$d/ctrl-track" --pilot --out "$d/ctrl-pilot"
+"$py" -B rtl/die/die_events.py "$d/ctrl-track" --samples "$d/event-$tag.json" --out "$d/ctrl-event-$tag"</code></pre>
+<p>The <a href="../../../rtl/die/die_events.py">testbench driver</a> rebuilds the verified logic from the project CDL. Give <code>--control</code> and <code>--link</code> together on every invocation to replay the original Innovus exports instead. The pilot includes a hit at the final tick and hits on both sides of a block boundary. Each event replay writes and reads back the slow image, captures all 1,280 ticks with the other 63 inputs quiet, drains the FIFO and compares the Verilator and Icarus pin histories. Both take the same sampled input. This one-way replay checks transport independently of analog supply feedback or cable timing.</p>
+<p>Read <code>results.json</code> in the selected output directory. The decoder removes the quiet slots and wake pattern, checks synchronization, sequence, CRC and END, expands 32-bit masks and compares every tick with the applied history. The <a href="index.html#record">interactive decoder</a> shows the resulting records. The <a href="die.html#traffic">pad simulations</a> test a short burst electrically.</p>
+</section>
+<section id="comparisons"><h2>Reproduce a reference study</h2>
+<p>These studies explain the design choices and retain their original measurement conditions. Use the two <a href="#recheck">project shells</a> and the common <a href="#well">standalone Q-Pix masters</a>. Numbers, commands and output names inside each study belong to that design only.</p>
+<details id="ramp-test"><summary>Supply ramp and shunt sensitivity on both padframes</summary>
+<div class="host">Local workstation · after both layouts have passed device comparison</div>
+<pre><code>"$py" -B "$p/foundry_start.py" "$d/well-start01" --sensitivity
+"$py" -B "$p/foundry_start.py" "$d/well-control01" --controlled
+"$py" -B "$p/well_start.py" "$j/pads-factory" "$j/pads-project" "$d/well-power01"</code></pre>
+<p>The single-group test uses the release LPE devices. Only the diagnostic cases change the pull-down instances and timing resistor length. The full perimeter model uses both digital supply banks and the assembled clamp and pad inventory. These runs use lumped feeds and external capacitors representing on-chip bypass. The calculations on <a href="die.html#whole">both supply banks</a> exclude switching by the array.</p></details>
+<details id="factory"><summary>168-bond factory perimeter with MOS isolation</summary>
+<p>The <a href="foundry.html">168-bond study</a> uses the 205-bond reference core and the original MOS isolation. Use its separate <a href="data/foundry-pins.csv">bond table</a> for this comparison.</p>
+<p><code>foundry_trial.py</code> selects the reviewed Q-Pix interior, receivers, drivers, switches and secondary protection. It verifies the standalone Q-Pix GDS and project CDL hashes. <code>foundry_io.py</code> reads library masks and device netlists separately from the installed TSMC releases. <code>foundry_die.py</code> moves 21 north access points on a private copy, raises a shield and routes the new perimeter. It keeps all signal functions. The new layout and its circuit source are <code>frame.gds</code> and <code>lvs/source.cdl</code> inside the selected run.</p>
+<details><summary>Mask, residual fill, wiring and comparison commands</summary>
+<p>Use fresh output names. In these blocks, run lines marked <code># ICDesignLinux0</code> from the project root on that host. All other commands are local. The shared filesystem makes copies unnecessary.</p>
+<pre><code>basis="$d/basis/frame.gds"
+island=analog/tsmc180/isolation
+mask="$j/pads-fa04"
+field="$j/field-foundry03"
+"$py" -B "$p/foundry_die.py" pads-fl02 --from-qpix "$basis"
+sh analog/tsmc180/die/pads_native.sh pads-fl02 lvs   # ICDesignLinux0
+"$py" -B "$p/finish_fill.py" "$j/pads-fl02" "$j/pads-fg04"
+sh analog/tsmc180/die/pads_native.sh pads-fg04 active   # ICDesignLinux0
+sh analog/tsmc180/die/pads_native.sh pads-fg04 metal    # ICDesignLinux0
+"$py" -B "$p/finish_fill.py" "$j/pads-fg04" "$j/pads-ff04" --assemble
+sh analog/tsmc180/die/pads_native.sh pads-ff04 lvs   # ICDesignLinux0
+"$py" -B "$p/steer_fill.py" "$j/pads-ff04" "$j/pads-fg04" "$mask"
+sh analog/tsmc180/die/pads_native.sh pads-fa04 lvs   # ICDesignLinux0
+"$py" -B "$p/foundry_check.py" "$mask"
+"$py" -B "$p/foundry_sheet.py" "$mask" "$d/pads-sheet04"
+sh analog/tsmc180/die/pads_native.sh pads-fa04 bond      # ICDesignLinux0
+sh analog/tsmc180/die/pads_native.sh pads-fa04 plasma    # ICDesignLinux0
+sh analog/tsmc180/die/pads_native.sh pads-fa04 main      # ICDesignLinux0
+"$py" -B "$p/rim_results.py" "$mask" --make-seal-control "$j/pads-fseal04"
+sh analog/tsmc180/die/pads_native.sh pads-fseal04 lvs   # ICDesignLinux0
+"$py" -B "$p/foundry_erc.py" "$mask" "$j/pads-ferc04"
+sh analog/tsmc180/die/pads_native.sh pads-ferc04 lvs   # ICDesignLinux0
+"$py" -B "$p/foundry_erc.py" "$mask" "$j/pads-ferc04" --collect</code></pre>
+<p>Calibre runs <code>-lvs -hier -turbo 2 rules.svrf</code> on each comparison. Residual active and metal fill use <code>-drc -hier -turbo 4 rules.svrf</code> in the corresponding guide directories. The generated fill masks are applied to the design. Temporary keepouts stay in the guide. The final pass aligns the top-metal dummy pattern over every replenisher. Native masters must match their installed masks and labels. The seal-free copy tests stamping warnings only. The separate electrical control adds the four protection supplies to the power list while keeping the same physical stream.</p>
+<p>The Q-Pix-only controls use <code>-drc -hier -turbo 2 rules.svrf</code>. The 168-bond ring uses <code>PITCH_50_SINGLE</code> both alone and in the assembled field. The main deck sees the full die with the external sites left empty in this control. Compare its density results with the populated field before drawing conclusions.</p>
+<p>The xschem exporter checks <a href="../../../analog/tsmc180/Schematic/qpix_foundry.sch">qpix_foundry.sch</a> against the final 123-terminal Q-Pix netlist and creates <a href="figures/foundry-circuit.svg">the circuit drawing</a>. The comparison includes the switch and protection terminals. Only an intentional schematic revision calls for <code>--refresh</code>.</p>
+</details>
+<details><summary>Assemble and check the complete 5 × 5 mm field</summary>
+<pre><code>"$py" -B "$p/foundry_field.py" "$mask" "$field"
+sh analog/tsmc180/chip/check_frame.sh field-foundry03   # ICDesignLinux0
+sh analog/tsmc180/isolation/check_islands.sh field-foundry03   # ICDesignLinux0
+"$py" -B "$island/islands.py" "$field" --collect
+"$py" -B "$island/check_field.py" "$field/frame.gds" --qpix "$mask/frame.gds" --evidence "$field/separation"
+"$py" -B "$island/render.py" "$field/frame.gds" "$field/detail.png" 5200</code></pre>
+<p>A repeat build using the Q-Pix core gave the identical unfilled Q-Pix GDS and CDL. With the previously generated active and metal fills, repeating placement, M6 registration and composition also reproduced both final streams byte for byte. Use the SHA-256 identities below for this comparison. A changed provider, fill or mask requires fresh checks.</p>
+<pre><code>sha256sum "$mask/frame.gds" "$mask/lvs/source.cdl" "$field/frame.gds"</code></pre>
+<div class="scroll"><table><thead><tr><th>Comparison file</th><th>SHA-256</th></tr></thead><tbody>
+<tr><td>168-bond Q-Pix</td><td><code>4e444234201a42df61c090978ea365f1fe5c5497e3ba5fdd88270ac1036b3d38</code></td></tr>
+<tr><td>Q-Pix comparison CDL</td><td><code>fd5a11466cd5dfd0ade6d8098c6f8b56c53dcad3c7f8e3447fd881c0c0f6f814</code></td></tr>
+<tr><td>Populated field</td><td><code>1cca6fe69aff9d1c25288dfa7e5e03b19705893a18881675c4176e36a91857f0</code></td></tr>
+</tbody></table></div>
+<p>The composition reads the four independent circuits from their provider and checks both input and output hierarchies. Calibre sees the combined mask for main, antenna and wire-bond rules, and separate electrical domains for LVS. The single-row bond deck uses the smaller opening option. Keep all three full-field summaries, the electrical markers and the <a href="foundry.html#checks">scope of the results</a> together.</p>
+</details>
+<details><summary>Compare pad loading, protection, heat and communication</summary>
+<p>For the library comparison use the installed conventional TPB018V <code>wb/6lm</code> landings, TPA018NV and TPZ018NV <code>mt_2/6lm</code> cells. <code>foundry_precedent.py</code> reads <code>ic/Tapeout/gds_results_20260308a/M17396_UTA_20260308a.gds.bz2</code> from the imager project. It compares occupied master geometry, labels, paired origins, layer use and the possible M6 collisions with <code>mt/6lm</code>. It also runs the three isolated signal-cell DC and AC controls. The imager is a read-only reference for that step. No imager cell enters the build.</p>
+<pre><code>make local-model
+"$py" -B "$p/foundry_precedent.py" "$mask" "$d/pads-proven02"
+blocks="$j/pads-blocks01"
+loads="$d/pads-load04-recheck"
+"$py" -B "$p/foundry_blocks.py" "$blocks" --from-qpix "$basis"
+sh analog/tsmc180/die/pads_native.sh pads-blocks01 interface   # ICDesignLinux0
+"$py" -B "$p/foundry_blocks.py" "$blocks"
+"$py" -B "$p/foundry_extract.py" "$mask"
+sh analog/tsmc180/die/pads_native.sh pads-fa04 pex   # ICDesignLinux0
+"$py" -B "$p/foundry_extract.py" "$mask" --collect
+"$py" -B "$p/foundry_rails.py" "$mask"
+sh analog/tsmc180/die/pads_native.sh pads-fa04 bond-pex   # ICDesignLinux0
+"$py" -B "$p/foundry_rails.py" "$mask" --analyze
+"$py" -B "$p/foundry_input.py" "$mask" "$loads"
+"$py" -B "$p/foundry_input.py" "$mask" "$loads" --electrical --blocks "$blocks"
+"$py" -B "$p/foundry_grid.py" "$mask" "$loads" "$d/pads-grid05"
+"$py" -B "$p/foundry_links.py" "$mask" "$loads" "$d/pads-lines06" --fast --blocks "$blocks"
+"$py" -B "$p/foundry_links.py" "$mask" "$loads" "$d/pads-serial06" --blocks "$blocks"
+"$py" -B "$p/foundry_traffic.py" "$mask" "$d/pads-lines06" "$d/pads-live40-04" --mhz 40
+"$py" -B "$p/foundry_traffic.py" "$mask" "$d/pads-lines06" "$d/pads-live50-04" --mhz 50
+"$py" -B "$p/foundry_traffic.py" "$mask" "$d/pads-lines06" "$d/pads-spies50" --mhz 50 --spies
+"$py" -B "$p/foundry_traffic.py" "$mask" "$d/pads-lines06" "$d/pads-local40" --mhz 40 --local
+"$py" -B "$p/foundry_traffic.py" "$mask" "$d/pads-serial06" "$d/pads-live1-04" --khz 1000
+"$py" -B "$p/foundry_bench.py" "$d/pads-factory06" --blocks "$blocks"
+"$py" -B "$p/foundry_receiver.py" "$d/pads-tpz-check03"
+"$py" -B "$p/foundry_start.py" "$d/pads-start04"
+"$py" -B "$p/foundry_power.py" "$mask" "$d/pads-supply03"</code></pre>
+<p>The RC job runs <code>calibre -lvs -hier -turbo 4 -spice svdb/QPIX_FRAME_TRIAL.sp verification.rules</code>, <code>calibre -xrc -pdb -rcc -turbo 4 verification.rules</code> and <code>calibre -xrc -fmt -all verification.rules</code>. For the supplementary resistance-only job use <code>-pdb -r -select -turbo 4</code> and <code>-fmt -r</code>. The inputs include both the 40 kÅ metal tables and their contact resistance supplement. No part of the tool installation is a build destination.</p>
+<p>For an independent 205-bond control, run <code>"$py" -B "$p/foundry_control.py" "$basis" "$j/pads-compare" --from-qpix</code>. Run the LVS and RC steps above on that directory. Use <code>bond_extract.py</code> on that domain to prepare the resistance-only job. Run the same input, rail, fast and slow tests with separate output names. The recorded comparison used the original 205-bond stream before the archive conversion. Restored GDS can have a different byte order and instance numbering. Compare geometry, terminals and metrics before replacing any report evidence.</p>
+</details>
+</details>
+<details id="dark-method"><summary>MOS isolation and polysilicon leakage comparisons</summary>
+<p>The <a href="leakage.html">signed-current study</a> starts from the 168-bond extraction. One control keeps the original channel and changes existing settings. The other is an isolated layout experiment. Neither writes back to the array or the padframe. Reuse the variables from the previous section.</p>
+<pre><code>"$py" -B "$p/leakage_slice.py" "$mask" "$loads" "$d/pads-dark01"
+"$py" -B "$p/leakage_layout.py" "$basis" "$j/pads-dfe-ref01" --control
+"$py" -B "$p/leakage_layout.py" "$basis" "$j/pads-dfe02"
+sh analog/tsmc180/die/pads_native.sh pads-dfe-ref01 channel   # ICDesignLinux0
+sh analog/tsmc180/die/pads_native.sh pads-dfe02 channel   # ICDesignLinux0
+"$py" -B "$p/leakage_layout.py" "$basis" "$j/pads-dfe-ref01" --control --extract
+"$py" -B "$p/leakage_layout.py" "$basis" "$j/pads-dfe02" --extract
+sh analog/tsmc180/die/pads_native.sh pads-dfe-ref01 pex   # ICDesignLinux0
+sh analog/tsmc180/die/pads_native.sh pads-dfe02 pex   # ICDesignLinux0
+"$py" -B "$p/leakage_channel.py" "$d/pads-dark01" "$j/pads-dfe-ref01" "$j/pads-dfe02" "$d/dkch02"
+"$py" -B "$p/leakage_pulse.py" "$d/pads-dark01" "$d/dkch02" "$d/dktrain02"
+"$py" -B "$p/signed_leakage.py" "$d/pads-dark01" "$d/dktrain02" "$d/dkdc02"
+"$py" -B "$p/leakage_pulse.py" "$d/pads-dark01" "$d/dkch02" "$d/dkswitch02" --trained "$d/dktrain02"
+"$py" -B "$p/leakage_loop.py" --frame "$mask" "$d/dkch02" "$d/dktrain02" "$loads" "$d/cloop01"
+"$py" -B "$p/leakage_sheet.py" "$d/cloop01" "$d/dksheet04"
+"$py" -B "$island/render.py" "$j/pads-dfe02/frame.gds" "$d/dkch02/QPIX_FE_POLY/full.png" 3900
+"$py" -B "$p/leakage_noise.py" "$d/cloop01" "$d/dknoise07"
+"$py" -B "$p/leakage_bias.py" "$mask" "$d/pads-dark01" "$d/cloop01" "$d/dkbias03"
+"$py" -B "$p/leakage_trim.py" "$d/pads-dark01" "$d/cloop01" "$d/dkbias03" "$d/dkfine02"
+"$py" -B "$p/leakage_move.py" "$d/cloop01" "$d/dkbias03" "$d/dkfine02" "$d/dkmove01"
+"$py" -B "$p/leakage_noise.py" "$d/cloop01" "$d/dkrefnoise01" --refs "$d/dkbias03" "$d/dkfine02"</code></pre>
+<p>The two <code>channel</code> jobs use the module main deck, antenna and strict LVS. The native device graph and extracted wire couplings feed an initialized ngspice loop. <code>leakage_bias.py</code> follows the existing common-mode, threshold and current pins through the protection, normal-mode switches, reference mirrors and filters. The static tests keep a separate current meter at SUM and preserve the sign of each body current. The <a href="leakage.html#fine">fine scan</a> selects 100 µV steps near zero and then checks a moving reference without reinitializing the detector between steps.</p>
+<details><summary>Distributed receiver checks and independent signed-current measurements</summary>
+<p>The original channel and its passive alternative use the same clocks and AIN 57 load. The additional bias cases drive the external reference paths instead of prescribing internal gate voltages. Each case has an independent DC solve. The following example prepares the original warm channel. A line marked ICDesignLinux0 runs there.</p>
+<pre><code>"$py" -B "$p/leakage_rc.py" "$d/dkch02" "$d/cloop01" "$d/rcw2" --test wref
+sh etc/IC617/field-spectre.sh rcw2   # ICDesignLinux0
+"$py" -B "$p/leakage_rc.py" "$d/dkch02" "$d/cloop01" "$d/rcw2t" --test wref --seed "$d/rcw2"
+sh etc/IC617/field-spectre.sh rcw2t   # ICDesignLinux0</code></pre>
+<div class="scroll"><table><thead><tr><th>Channel</th><th>Warm test / DC label</th><th>Cold test / DC label</th><th>Additional argument for both stages</th></tr></thead><tbody>
+<tr><td>Present</td><td>wref / rcw2</td><td>cref / rcc2</td><td>None</td></tr>
+<tr><td>Passive</td><td>wpoly / rcwp2</td><td>cpoly / rccp2</td><td>None</td></tr>
+<tr><td>680 mV</td><td>wbias / rcbw1</td><td>cbias / rcbc1</td><td><code>--bias "$d/dkbias03"</code></td></tr>
+<tr><td>Fine trim</td><td>wbias / rfw1</td><td>cbias / rfc1</td><td><code>--bias "$d/dkfine02"</code></td></tr>
+</tbody></table></div>
+<p>Append <code>t</code> to each DC label for its transient. Each uses the measured MOM and MIM capacitance matrices, the extracted MOS geometry, and all channel conductor R and C. The installed 77 K Spectre card supplies the thin-oxide TT section alone. Other component sections use the factory deck. The native state comparison excludes exactly one DC helper. This also checks that all other states are restored within 1 µV or 1 µA in native units.</p>
+<pre><code>"$py" -B "$p/leakage_rc.py" "$d/dkch02" "$d/cloop01" "$d/dkrc04" --collect \
+  "$d/rcw2t" "$d/rcwp2t" "$d/rcc2t" "$d/rccp2t" "$d/rcbw1t" "$d/rcbc1t"
+"$py" -B "$p/leakage_rc.py" "$d/dkch02" "$d/cloop01" "$d/dkfrc01" --collect "$d/rfw1t" "$d/rfc1t"
+"$py" -B "$p/leakage_clocked.py" "$d/dkch02" "$d/mmw1" --parent "$d/rcw2t" --mode conductive
+sh etc/IC617/field-spectre.sh mmw1   # ICDesignLinux0</code></pre>
+<p>Repeat the monitor command with <code>--mode conductive</code>, <code>zero</code> and <code>noise</code> for the first three pairs. These use the matching parent checkpoint. Prefix the monitor label with <code>mm</code>, <code>mz</code> or <code>mn</code> respectively. The suffixes for warm and cold, in table order, are w1/c1, wp1/cp1, bw1/bc1 and fw1/fc1. Use all three modes for fine trim too. Run each prepared label on the shared host before collecting its measurements.</p>
+<pre><code>"$py" -B "$p/leakage_clocked.py" "$d/dkch02" "$d/dkmon02" --collect \
+  "$d/mmw1" "$d/mzw1" "$d/mnw1" "$d/mmwp1" "$d/mzwp1" "$d/mnwp1" \
+  "$d/mmc1" "$d/mzc1" "$d/mnc1" "$d/mmcp1" "$d/mzcp1" "$d/mncp1" \
+  "$d/mmbw1" "$d/mmbc1" "$d/mzbw1" "$d/mnbw1" "$d/mzbc1" "$d/mnbc1"
+"$py" -B "$p/leakage_clocked.py" "$d/dkch02" "$d/dkfmon01" --collect "$d/mmfw1" "$d/mmfc1"
+"$py" -B "$p/leakage_clocked.py" "$d/dkch02" "$d/dkrefclock01" --collect "$d/mzfw1" "$d/mnfw1" "$d/mzfc1" "$d/mnfc1"</code></pre>
+<p>The input-pair spread check uses only the two warm DC fixtures. The first label in each family has zero variation. The remaining twelve pair the same 16 input fingers between layouts. Run the three blocks in order.</p>
+<div class="host">Local</div>
+<pre><code>"$py" -B "$p/leakage_spread.py" "$d/dkch02" "$d/rfw1" "$d/rcwp2" lpair1
+"$py" -B "$p/leakage_spread.py" "$d/dkch02" "$d/rfw1" "$d/rcwp2" lpair1 --shifted</code></pre>
+<div class="host">ICDesignLinux0</div>
+<pre><code>for i in 0 1 2 3 4 5 6 7 8 9 10 11 12
+do
+    sh etc/IC617/field-spectre.sh "lpair1b$i" || break
+    sh etc/IC617/field-spectre.sh "lpair1p$i" || break
+    sh etc/IC617/field-spectre.sh "lpair1s$i" || break
+done</code></pre>
+<div class="host">Local</div>
+<pre><code>"$py" -B "$p/leakage_spread.py" "$d/dkch02" "$d/rfw1" "$d/rcwp2" lpair1 --collect "$d/dkspread01"
+"$py" -B "$p/leakage_spread.py" "$d/dkch02" "$d/rfw1" "$d/rcwp2" lpair1 --shifted --collect "$d/dkadvance01"</code></pre>
+<p>The third family lowers VCM and VTH by 400 µV together. Keep the same sixteen mismatch realizations within each draw and solve the complete DC point again. To test the largest and smallest offsets, <code>leakage_gap.py</code> releases the DC inductor from those checkpoints. A 100 ns charge pulse prepares the deficit calculated for a one-second gap. The pair of controls starts with zero deficit. The subsequent deposit is 0.55 or 3.2 fC.</p>
+<pre><code>"$py" -B "$p/leakage_gap.py" "$d/dkch02" "$d/dkadvance01" "$d/rfw1t" lgap1
+"$py" -B "$p/leakage_gap.py" "$d/dkch02" "$d/dkadvance01" "$d/rfw1t" lgap1 --paired
+# ICDesignLinux0
+for test in low0 low1 loh0 loh1 hiw0 hiw1 hih0 hih1
+do
+    sh etc/IC617/field-spectre.sh "lgap1$test" || break
+done
+for edge in lo hi
+do
+    for test in pair0 pair1 last0 last1 half0 half1
+    do
+        sh etc/IC617/field-spectre.sh "lgap1$edge$test" || break 2
+    done
+done
+# Local
+"$py" -B "$p/leakage_gap.py" "$d/dkch02" "$d/dkadvance01" "$d/rfw1t" lgap1 --collect "$d/dkgap01"
+"$py" -B "$p/leakage_gap.py" "$d/dkch02" "$d/dkadvance01" "$d/rfw1t" lgap1 --paired --collect "$d/dkretain01"</code></pre>
+<p>The paired cases use the same checkpoints. Repeat the first pulse at half the maximum time step, drive the second pulse alone, then compare both arrivals. For each run compare the restored state with the DC checkpoint and match every enabled return to EVENT.</p>
+</details>
+<details><summary>Discharged-input startup controls</summary>
+<p>These longer ngspice calculations start with discharged inputs. The startup control reduces the well voltage at 2 µs. The late and guard cases test a 20 µs hold with two different packet settings. The existing channel starts with the lower common mode from power-up in the last two tests. The extended warm run moves the deposits later, leaving the entire first 300 µs of conditioning unchanged. No full padframe power-ramp result follows from these local runs.</p>
+<pre><code>"$py" -B "$p/leakage_loop.py" --frame "$mask" "$d/dkch02" "$d/dktrain02" "$loads" "$d/clstart01" --series startup
+"$py" -B "$p/leakage_loop.py" --frame "$mask" "$d/dkch02" "$d/dktrain02" "$loads" "$d/cllate01" --series late
+"$py" -B "$p/leakage_loop.py" --frame "$mask" "$d/dkch02" "$d/dktrain02" "$loads" "$d/clguard01" --series guard
+"$py" -B "$p/leakage_move.py" "$d/cloop01" "$d/dkbias03" "$d/dkfine02" "$d/dkenter01" --startup
+"$py" -B "$p/leakage_move.py" "$d/cloop01" "$d/dkbias03" "$d/dkfine02" "$d/dksettle01" --extend</code></pre></details>
+</details>
+<details id="trial-source"><summary>205-bond trial · xschem, layout and extraction comparisons</summary>
+<p>Set the variables as above. This section applies only to <code>Modules/QPIX_64/layout</code>, the 205-bond reference with 120 terminals.</p>
+<h3>2. Stream the saved layout</h3>
+<div class="host">Local workstation</div>
+<pre><code>"$py" -B "$p/native_die.py" export "$d/oareview"</code></pre>
+<div class="host">ICDesignLinux0</div>
+<pre><code>sh etc/IC617/field-stream.sh export oareview</code></pre>
+<div class="host">Local workstation</div>
+<pre><code>"$py" -B "$p/native_die.py" review "$d/oareview"
+"$py" -B "$p/checked_source.py" prepare "$d/oareview" "$j/pads-review"</code></pre>
+<p>The first step writes a run-local <code>cds.lib</code>, layer map and name map. The host streams the hierarchy into <code>out.gds</code>. The review verifies every project layout file against the published inventory, checks the pins, restores stable names for five generated vias and fixes the GDS timestamps. Its output is <code>frame.gds</code>. The resulting hash must equal the published Q-Pix hash. A design change requires a new comparison against its own reference layout.</p>
+<p>The next command creates a separate comparison directory. It exports both circuit sheets, checks their wiring, reads <a href="../../../analog/tsmc180/die/QPIX_64.cdl">QPIX_64.cdl</a>, binds the factory library and supplies <code>lvs/source.cdl</code>, <code>dnw.spi</code>, <code>native.rules</code> and <code>rules.svrf</code>. It also prepares the Q-Pix bond check and verifies the 205 pad locations.</p>
+<h3>3. Run and inspect the comparison</h3>
+<div class="host">ICDesignLinux0</div>
+<pre><code>sh analog/tsmc180/die/pads_native.sh pads-review lvs
+sh analog/tsmc180/die/pads_native.sh pads-review bond</code></pre>
+<div class="host">Local workstation</div>
+<pre><code>"$py" -B "$p/checked_source.py" collect "$j/pads-review"
+cat "$j/pads-review/identity.json"</code></pre>
+<p>Read <code>lvs/lvs.report</code> for the transformed counts and device properties, <code>lvs/lvs.report.ext</code> for substrate stamping and <code>lvs/calibre_erc.sum</code> for electrical warnings. The collector checks input hashes, successful completion, matching counts and the bond report. For this design the independent rerun gave the following results.</p>
+<div class="scroll"><table><caption>Same GDS, two independently prepared source files</caption>
+<thead><tr><th>Source</th><th>LVS</th><th>Ports</th><th>Nets</th><th>Transformed devices</th><th>Property errors</th></tr></thead><tbody id="run-compare"></tbody></table></div>
+<p>Calibre reports ambiguity resolution and unequal MOS reduction. The three substrate stamping warnings were localized using a separate seal control. The electrical rule report identifies the rail shunt fingers. See <a href="isolation.html#corners">supply continuity and the seal comparison</a>. The empty reserved rectangle in the Q-Pix-only stream makes that stream unsuitable for final density checks.</p>
+<details><summary>Hashes, tool version, source comparisons and warnings</summary><pre id="method-proof"></pre></details>
+<h3>Project and device sources</h3>
+<div class="margin-pair"><div>
+<p>The checked-in <code>QPIX_64.cdl</code> records 33 project subcircuits, including mapped logic and decoupling cells by instance. It contains no process model cards or TSMC library definitions. The reconstruction reads the installed TCB018GBWP7T library, checks its revision and assigns the isolated NMOS device type to the logic in deep N-well. Five existing capture-controller master aliases keep the ordinary device definitions.</p>
+<p>The electrical source includes the routed controller, serializer and diagnostic logic, with their physical decoupling cells. In the xschem core, each logic symbol shows the interface of a complete macro. The wiring check expands its buses into individual pins. Calibre then compares the circuit all the way down to devices.</p></div>
+<aside class="marginalia"><strong>What changed between the two CDL files?</strong><p>The original source included five local master definitions from Virtuoso. The rerun resolved those same standard cells from the installed library and used relative includes. The file hashes differ. Both source comparisons used the same normalized GDS and strict device rules.</p></aside></div>
+<div class="scroll"><table><caption>Upper sheets independently exported from xschem</caption>
+<thead><tr><th>Sheet</th><th>Top pins</th><th>Child instances</th><th>Connections</th><th>Additional devices</th></tr></thead><tbody id="sheet-results"></tbody></table></div>
+<details><summary>Recover the project portion of the original assembly netlist</summary>
+<p>The file used for a clean rerun is already in the source tree. For an audit in the design workspace, this command verifies the digest of the original full-chip LVS source. It removes library includes and the five supplier definitions and writes a new project-only file. A successful comparison prints nothing.</p>
+<div class="host">Local workstation · original assembly data required</div>
+<pre><code>"$py" -B "$p/checked_source.py" snapshot "$j/pads-oa03/lvs/source.cdl" "$d/verify.cdl"
+cmp "$d/verify.cdl" "$p/QPIX_64.cdl"</code></pre>
+<p>A later design needs a separately reviewed reference. Do not use an old snapshot to establish the identity of changed circuit views.</p></details>
+<h3>Circuit and drawing checks</h3>
+<p><a href="../../../analog/tsmc180/die/field_sheets.py">field_sheets.py</a> constructs the <a href="figures/field-wiring.svg">bond interface</a> and <a href="figures/core-wiring.svg">core</a> from placement and connection maps. With no update flag it compares the existing sheets. The independent procedure above checks the exported nets directly against the saved CDL. An instance name, a permuted bus, a reversed diode or a changed MIM dimension can fail the test.</p>
+<div class="host">Local workstation · design workspace with placement maps and extraction</div>
+<pre><code>"$py" -B "$p/field_sheets.py" "$j/pads-nd19" "$d/sheetcheck"</code></pre>
+<p>The exporter writes <code>export.tcl</code>, <code>xschem.log</code>, a SPICE subcircuit and an SVG for each sheet. It runs xschem headlessly with <code>-x -q --rcfile</code> and <code>--script</code>. After netlisting it provides a unit-scale Tcl substitute only when Tk is absent, then prints the SVG. See the <a href="../../../docs/schematic-presentation.md#headless-xschem-netlist-and-svg-export">headless export procedure</a>.</p>
+<details><summary>Exact xschem invocation used by the exporter</summary>
+<p>The exporter creates a new output directory per sheet and writes the Tcl program first. The example below shows the call for the frame sheet. Use a fresh copy of the output directory for a separate inspection. The script contains the SVG destination as an absolute path.</p>
+<div class="host">Local workstation · command inside the Python exporter</div>
+<pre><code>out="$PWD/$j/pads-review/qpix_frame_trial"
+DISPLAY='' QPIX_RUN_DIR="$out" /opt/OpenICEDA/bin/xschem -x -q \
+  --rcfile "$PWD/analog/tsmc180/Testbench/xschemrc" --script "$out/export.tcl" \
+  "$PWD/analog/tsmc180/Schematic/qpix_frame_trial.sch"</code></pre></details>
+<h3>205-bond extraction</h3>
+<p class="notice">The original trial extraction describes its recorded deck. The <a href="foundry.html#paths">factory pad comparison</a> adds the installed process resistance file to the xRC rules. This changes conductor and contact resistance. Keep earlier supply, timing and dissipation predictions tied to their own extraction.</p>
 <div class="margin-pair"><div>
 <p>Calibre xRC reads only the Q-Pix circuit. Each net becomes a network of resistors, ground capacitors and capacitors to other nets. Keep the supply and return rails in that network. The comparator sees local voltage, including the voltage drops between the bond and its own supply contacts.</p>
 <p>The original extraction used the final M6 pattern on the layout assembled by the scripts. The second extraction used that same geometry exported from Virtuoso after consolidating 17 duplicate cell definitions. Before running xRC, the local procedure checks metal continuity at 205 bonds and 120 terminals, rebuilds the deck from the process inputs and verifies the rule hashes.</p></div>
@@ -284,7 +685,7 @@ calibre -xrc -fmt -all verification.rules</code></pre>
 </tbody></table></div>
 <p>In extraction mode the wrapper defines <code>RC_DECK</code>, uses <code>LVS EXECUTE ERC NO</code> after the separate electrical checks, and removes both ideal-supply exclusions. Intrinsic capacitance already represented by MOM and MIM models is excluded in the corresponding recognized device regions. Wiring and coupling outside those regions remain. The recorded capacitance order is</p>
 <pre><code>CAPACITANCE ORDER tndiff tpdiff poly gate metal1 metal2 metal3 metal4 mim_block metal5 ctm metal6</code></pre>
-<h3 id="compare-rc">What survives the round trip through Virtuoso?</h3>
+<h3 id="trial-rc">What survives the round trip through Virtuoso?</h3>
 <div class="margin-pair"><div>
 <p>On both runs the extraction-mode device comparison matches 120 ports, 519,992 nets and 1,035,780 instances. These counts come from the extraction deck. Use the smaller <a href="#recheck">strict LVS counts</a> when reporting the source comparison. The two modes transform devices differently.</p>
 <p><strong>The two wire models agree closely at the detector inputs.</strong> Over 64 channels, the largest change in the pad and SUM capacitance is about 0.000001 fF. All 896 resistance readings and the six steering capacitances per receiver agree at the saved precision. These checks compare the two computational representations of the design. Fabrication spread and cold model accuracy require independent measurements.</p>
@@ -326,8 +727,8 @@ calibre -xrc -fmt -all verification.rules</code></pre>
 "$py" -B "$p/joined_slice.py" "$domain" "$d/wx06" "$d/join04" --resolved</code></pre>
 <p><code>field_paths.py</code> finds device terminals on all 64 inputs. The other scripts tabulate signal paths and supply admittances, then select circuits for transient simulation. The bond-point resistance check uses <code>calibre -xrc -pdb -r -select -turbo 4 verification.rules</code> and <code>calibre -xrc -fmt -r verification.rules</code>. The logic pin study adds point probes with <code>port_extract.py</code>. It times between macro terminals, keeping internal macro delay separate. See the <a href="../../../analog/tsmc180/die/pads.md#electrical-checks-on-the-assembled-field">analysis guide</a>.</p>
 </details>
-</section>
-<section id="electrical"><h2>What runs in Spectre?</h2>
+</details>
+<details id="trial-spectre"><summary>205-bond Spectre simulations and earlier detector replay</summary>
 <p>These examples use the prepared extractions and matching model and bias fixtures from the design workspace. Each preparation writes <code>intent.json</code>, <code>inputs/bench.scs</code> and its circuit files. Each case has its own subdirectory under <code>T018/build/dnw/</code>. Use fresh names for a new experiment and propagate them to every dependent command.</p>
 <h3>1. Deliver all six edges to 64 channels</h3>
 <div class="host">Local workstation · registered M6 design</div>
@@ -368,8 +769,8 @@ sh etc/IC617/field-spectre.sh tgc05</code></pre>
 <p>The wrapper starts Spectre from <code>batch/</code> with an input file that includes the prepared bench. It captures the requested settings, model and file hashes, full log, native PSF trace, exit status and completion time. The reader requires the native trace to cover the requested time span and checks signal units and the recovered initial condition when one was supplied.</p>
 <pre><code>spectre -64 input.scs -raw psf +log spectre.log +aps +mt=8</code></pre>
 <p>Power uses upstream source work over whole cycles, including replenishment and recharging the bypass capacitors. The clock measurement uses two settled periods. The 15-cycle receiver measurement uses 13 after startup. The <a href="isolation.html#power-64">die estimate</a> counts the common services once.</p>
-</details></section>
-<section id="decode"><h2>Do the same decisions reach the data pair?</h2>
+</details>
+<h3>Digital replay on the reference circuit</h3>
 <p>The point of this comparison is to catch an indexing, timing or serialization error after a correct analog decision. For each supplied interval, sample the recovered EVENT voltages throughout the permitted aperture. Count a return on every active tick. Require agreement with the charge switch and with the mask decoded by a receiver that knows the allowed launch slots.</p>
 <div class="host">Local workstation · short tests with matched routed netlists</div>
 <pre><code>"$py" -B rtl/die/mask_events.py "$j/pads-nd19" "$d/ctrl-onehalf" ahwb ahcb
@@ -379,7 +780,7 @@ sh etc/IC617/field-spectre.sh tgc05</code></pre>
 <p>For the <a href="isolation.html#shared-supply">coupled supply test</a>, inspect <code>ctrl-joined/field-events/results.json</code>. The 3.2 fC input gives one block on AIN 57 with mask <code>000000F0</code> warm or <code>00000070</code> cold. Both are followed by END. The testbench reads <code>frames.txt</code> for slow-control writes and expected readback, then <code>hits.txt</code> for the sampled events. Compare <code>trace.txt</code> at the output with the decoded records in <code>results.json</code>.</p>
 <p>Each command compiles Verilator RTL and the two routed macro netlists with Icarus. The bench loads the slow configuration, reads it back, drives the measured samples, drains the FIFO, then compares the complete output traces. The decoder checks framing, the channel index, block number, time mask, CRC, loss indications and the final END. The electrical <a href="isolation.html#field-packet">cable test</a> is a separate loaded simulation.</p>
 <h3>The long detector replay</h3>
-<p>The <a href="index.html#detector">worked example</a> preserves all 2,002 current samples, 1,280 sampling periods and 1,200 event bins. This is an expensive, earlier-fill fixture with its own calibration. It needs the matching <code>recv03</code> network, <code>fcw19</code> and <code>fcc19</code> phase records, pulse tests and packet probes named in <a href="../../../config/field_track.toml">field_track.toml</a>. The short timing control must finish first.</p>
+<p>The <a href="isolation.html#detector-field">205-bond example</a> preserves all 2,002 current samples, 1,280 sampling periods and 1,200 event bins. This is an expensive, earlier-fill fixture with its own calibration. It needs the matching <code>recv03</code> network, <code>fcw19</code> and <code>fcc19</code> phase records, pulse tests and packet probes named in <a href="../../../config/field_track.toml">field_track.toml</a>. The short timing control must finish first.</p>
 <details><summary>Exact 77 K example and both processing steps</summary>
 <div class="host">Local workstation</div>
 <pre><code>"$py" -B "$p/track_replay.py" "$d/shortc3" --cold --control</code></pre>
@@ -397,7 +798,7 @@ sh etc/IC617/field-spectre.sh tgc05</code></pre>
 </details>
 <div class="scroll"><table><caption>Original 128.02 µs Spectre runs, including startup and drain time before the digital replay</caption>
 <thead><tr><th>Model</th><th>Requested / actual threads</th><th>Elapsed time</th><th>Native points</th><th>Event returns</th><th>Lost blocks</th></tr></thead><tbody id="track-check"></tbody></table></div>
-</section>
+</details></section>
 <section id="site"><h2>Rebuild the report</h2>
 <div class="host">Local workstation</div>
 <pre><code>make report
@@ -405,4 +806,4 @@ make test
 "$py" -B reports/qpix-tsmc180/tests/check_disposable_inputs.py</code></pre>
 <p>The <a href="../build_report.py">builder</a> checks available inputs and refreshes independently generated figures and data. If ignored input is absent, the existing published result stays intact. If present data fail a check, the build fails. Rebuilding the HTML does not rerun Cadence or certify an old simulation against a new layout. The <a href="../README.md">report guide</a> describes the asset limits and headless plotting procedure.</p>
 </section>
-<footer><a href="index.html">Chip overview</a> · <a href="isolation.html#die-checks">Layout checks</a> · <a href="bringup.html">Bring-up procedure</a></footer><p class="plot-policy">Zoom, pan or export plots as SVG. Waveform overviews retain selected samples and extrema. Reported metrics use the original numerical analysis.</p></main></body></html>
+<footer><a href="index.html">Chip overview</a> · <a href="die.html#checks">Layout checks</a> · <a href="bringup.html">Bring-up procedure</a></footer><p class="plot-policy">Zoom, pan or export plots as SVG. Waveform overviews retain selected samples and extrema. Reported metrics use the original numerical analysis.</p></main></body></html>

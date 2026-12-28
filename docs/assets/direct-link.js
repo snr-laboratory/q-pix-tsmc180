@@ -353,7 +353,7 @@ window.REPORT_LOAD_ALL=()=>Promise.resolve();
  }
  function details(){
    table('pad-floor',d.leakage.rows.filter(r=>!r.offset_mv).map(r=>[r.k,fmt(r.sum_v,6),
-      r.gmin_s.toExponential(0),fmt(r.numerical_a*1e15,3),fmt(r.measured_a*1e15,3)]));
+      r.gmin_s.toExponential(0),fmt(-r.numerical_a*1e15,3),fmt(-r.measured_a*1e15,3)]));
    for(const a of d.rtl.launch.rows)$('aperture-case').add(new Option(a.name,a.name));
    $('aperture-case').value='C-67';
    const base=budget.scenarios[0];
